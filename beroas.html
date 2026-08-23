@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="ginmargin.png">
+  <meta name="theme-color" content="#EE4D2D">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GinMargin">
+  <title>Break Even ROAS Calculator</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    @media (max-width: 480px) { .grid2, .grid3, .result-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+
+<body>
+    <div class="header-nav" style="position: fixed; top: 0; left: 0; right: 0; bottom: 60; overflow: visible; justify-content: space-between; backdrop-filter: blur(10px); z-index: 1000; margin: 0px; padding: 24px 24px; border-bottom: 1px solid transparent; transition: background 0.3s ease, border-color 0.3s ease;" id="headerNav">
+        <div style="max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; width: 100%; position: relative;">
+                    <a href="index.html" class="back-btn" style="transition: background-color 0.3s, border-color 0.3s, color 0.3s;">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                    </a>
+                    <a href="index.html"><img src="ginmargin.png" alt="GinMargin" class="header-logo" style="height: 36px;"></a>
+                    <a href="#" onclick="toggleMenu(); return false;" class="apps-btn" style="transition: background-color 0.3s, border-color 0.3s, color 0.3s;">
+                        <span class="material-symbols-outlined">apps</span>
+                    </a>
+            <div id="menuDropdown" style="display: none; position: absolute; top: 120%; right: 0; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); padding: 8px; min-width: 200px; z-index: 100; border: 1px solid var(--border); opacity: 1; transform: scale(1);">
+                <a href="kalkulator.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-decoration: none; color: var(--dark); border-radius: 8px;">
+                    <span class="material-symbols-outlined" style="color: #FF8060;">calculate</span>
+                    <span style="font-weight: 600; font-size: 14px;">Kalkulator Profit</span>
+                </a>
+                <a href="beroas.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-decoration: none; color: var(--dark); border-radius: 8px;">
+                    <span class="material-symbols-outlined" style="color: #EE4D2D;">trending_up</span>
+                    <span style="font-weight: 600; font-size: 14px;">Break Even ROAS</span>
+                </a>
+                <a href="hargajual.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-decoration: none; color: var(--dark); border-radius: 8px;">
+                    <span class="material-symbols-outlined" style="color: #00C896;">payments</span>
+                    <span style="font-weight: 600; font-size: 14px;">Cari Harga Jual</span>
+                </a>
+                <a href="adminfee.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-decoration: none; color: var(--dark); border-radius: 8px;">
+                    <span class="material-symbols-outlined" style="color: #8080FF;">receipt_long</span>
+                    <span style="font-weight: 600; font-size: 14px;">List Biaya Admin</span>
+                </a>
+                <a href="gox.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-decoration: none; color: var(--dark); border-radius: 8px;">
+                    <span class="material-symbols-outlined" style="color: #FFB800;">local_shipping</span>
+                    <span style="font-weight: 600; font-size: 14px;">Biaya GOX</span>
+                </a>
+            </div>
+        </div>
+    </div>
+  <div class="header-hero" style="text-align: center; background-color: #EE4D2D; color: white; margin-bottom: 10px; padding: 100px 40px 40px;">
+    <h1>Break Even ROAS Calculator</h1>
+    <p>Hitung titik impas iklan Shopee berdasarkan HPP, fee marketplace, dan target profit</p>
+  </div>
+
+  <div class="main">
+    <div class="tab-nav" style="display: flex; gap: 6px; margin-bottom: 1rem; justify-content: center;">
+      <button class="pill-btn active" onclick="switchTab('calc')">Kalkulator</button>
+      <button class="pill-btn" onclick="switchTab('sim')">Simulasi</button>
+      <button class="pill-btn" onclick="switchTab('table')">Tabel ROAS</button>
+    </div>
+
+    <div id="pane-calc" class="panel active">
+      <div class="glass-card" style="padding: 24px; margin-bottom: 16px;">
+        <h2 class="section-heading">Input Produk</h2>
+        <div class="grid2">
+          <div class="input-group">
+            <label class="input-label">Harga Jual (Rp)</label>
+            <div class="input-with-icon">
+              <span class="prefix">Rp</span>
+              <input class="input-field" type="number" id="hj" placeholder="0" oninput="calc()">
+            </div>
+          </div>
+          <div class="input-group">
+            <label class="input-label">HPP / Modal Produk (Rp)</label>
+            <div class="input-with-icon">
+              <span class="prefix">Rp</span>
+              <input class="input-field" type="number" id="hpp" placeholder="0" oninput="calc()">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card" style="padding: 24px; margin-bottom: 16px;">
+        <h2 class="section-heading">
+          <span style="display: flex; align-items: center; gap: 4px;">
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-size: 16px;">store</span>
+            Jenis Toko
+          </span>
+        </h2>
+        <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+          <button type="button" class="pill-btn store-type active" id="btn-star" onclick="setSellerType('star')" style="flex: 1;">
+            <span class="material-symbols-outlined" style="font-size: 18px;">storefront</span>
+            Star
+          </button>
+          <button type="button" class="pill-btn store-type" id="btn-mall" onclick="setSellerType('mall')" style="flex: 1; --btn-color: #d0011b;">
+            <span class="material-symbols-outlined" style="font-size: 18px;">verified</span>
+            Mall
+          </button>
+        </div>
+        <input type="hidden" id="sellerType" value="star">
+
+        <h2 class="section-heading" style="margin-top: 8px;">
+          <span style="display: flex; align-items: center; gap: 4px;">
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-size: 16px;">category</span>
+            Kategori Produk <span style="color: #EE4D2D;">*</span>
+          </span>
+        </h2>
+        <div class="search-dropdown-wrap">
+          <input type="text" id="adminSearch" class="input-field" placeholder="Ketik nama produk..." autocomplete="off">
+          <div class="dropdown-list" id="adminDropdown"></div>
+        </div>
+        <div class="rate-badges-wrap" style="margin-top: 8px;">
+          <span class="admin-rate-badge" id="adminRateBadge"></span>
+          <span class="gox-rate-badge" id="goxRateBadge"></span>
+        </div>
+        <input type="hidden" id="adminPercent" value="0">
+        <input type="hidden" id="goxPercent" value="0">
+        <input type="hidden" id="goxPercentSpecial" value="0">
+        <input type="hidden" id="goxPercentDisc" value="0">
+        <input type="hidden" id="goxPercentDiscSpecial" value="0">
+        <p style="margin-top: 8px; font-size: 10px; color: var(--mid); font-style: italic;">
+          Ketik nama produk untuk mencari biaya admin & GOX
+        </p>
+
+        <h2 class="section-heading" style="margin-top: 16px;">Program Promo</h2>
+        <div>
+          <div class="toggle-item">
+            <div class="toggle-left">
+              <div class="toggle-icon" style="background: #FFF5F1; color: var(--orange);">
+                <span class="material-symbols-outlined">local_shipping</span>
+              </div>
+              <div>
+                <span class="toggle-name">Gratis Ongkir Xtra</span>
+                <span id="goxInfo" style="display: block; font-size: 10px; color: #A0AEC0;">Pilih kategori dulu</span>
+              </div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="freeShippingToggle" onchange="calc()">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-item">
+            <div class="toggle-left">
+              <div class="toggle-icon" style="background: #FEF3C7; color: #D69E2E;">
+                <span class="material-symbols-outlined">sell</span>
+              </div>
+              <div>
+                <span class="toggle-name">Ads 3%</span>
+                <span style="display: block; font-size: 10px; color: #A0AEC0;">Diskon Gratis Ongkir 1,5%</span>
+              </div>
+              <button type="button" class="tooltip-info-btn" onclick="openAdsGuide()" title="Cara cek Ads Take Rate">
+                <span class="material-symbols-outlined" style="font-size: 15px;">help</span>
+              </button>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="goxDiscToggle" onchange="calc()">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-item">
+            <div class="toggle-left">
+              <div class="toggle-icon" style="background: #EBF8FF; color: #3182CE;">
+                <span class="material-symbols-outlined">percent_discount</span>
+              </div>
+              <span class="toggle-name">Promo XTRA</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="promoXtra" onchange="calc()">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-item">
+            <div class="toggle-left">
+              <div class="toggle-icon" style="background: #FAF5FF; color: #805AD5;">
+                <span class="material-symbols-outlined">bolt</span>
+              </div>
+              <span class="toggle-name">Promo XTRA+</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="promoXtraPlus" onchange="calc()">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-item">
+            <div class="toggle-left">
+              <div class="toggle-icon" style="background: #FFF5F1; color: var(--orange);">
+                <span class="material-symbols-outlined">videocam</span>
+              </div>
+              <span class="toggle-name">Live/Video XTRA</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="liveVideo" onchange="calc()">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-item">
+            <div class="toggle-left">
+              <div class="toggle-icon" style="background: #EBF8FF; color: #3182CE;">
+                <span class="material-symbols-outlined">calendar_clock</span>
+              </div>
+              <span class="toggle-name">Produk Pre-Order (3%)</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="preOrder" onchange="calc()">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-item">
+            <div class="toggle-left">
+              <div class="toggle-icon" style="background: #F0FFF4; color: #00B14F;">
+                <span class="material-symbols-outlined">verified</span>
+              </div>
+              <span class="toggle-name">Premi Asuransi</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="premi" onchange="calc()">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-item">
+            <div class="toggle-left">
+              <div class="toggle-icon" style="background: #FEF3C7; color: #D69E2E;">
+                <span class="material-symbols-outlined">account_balance</span>
+              </div>
+              <span class="toggle-name">PPh 22 (0,5%)</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="pphToggle" onchange="calc()">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card" style="padding: 24px; margin-bottom: 16px;">
+        <h2 class="section-heading">Biaya Lain per Unit (Rp)</h2>
+        <div class="grid2">
+          <div class="input-group">
+            <label class="input-label">Packaging</label>
+            <div class="input-with-icon">
+              <span class="prefix">Rp</span>
+              <input class="input-field" type="number" id="packaging" placeholder="0" oninput="calc()">
+            </div>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Operasional Lain</label>
+            <div class="input-with-icon">
+              <span class="prefix">Rp</span>
+              <input class="input-field" type="number" id="ops" placeholder="0" oninput="calc()">
+            </div>
+          </div>
+        </div>
+        <p style="margin-top: 8px; font-size: 11px; color: var(--mid);">
+          <span class="material-symbols-outlined" style="font-size: 14px; vertical-align: middle;">info</span>
+          Biaya proses pesanan Rp 1.250/trx sudah termasuk dalam perhitungan.
+        </p>
+      </div>
+
+      <div class="glass-card" style="padding: 24px; margin-bottom: 16px;">
+        <h2 class="section-heading">Target Profit</h2>
+        <div class="input-group">
+          <label class="input-label">Target Profit Bersih per Unit (Rp)</label>
+          <div class="input-with-icon">
+            <span class="prefix">Rp</span>
+            <input class="input-field" type="number" id="target_profit" placeholder="0" oninput="calc()">
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card" style="padding: 24px; margin-bottom: 16px;">
+        <h2 class="section-heading">Breakdown Biaya per Unit</h2>
+        <div id="breakdown"></div>
+
+        <div class="result-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px;">
+          <div class="result-card" style="background: #EFF6FF; border-color: #BFDBFE;">
+            <span style="font-size: 11px; color: #1E40AF;">BEP ROAS — Titik Impas</span>
+            <strong id="bep_roas" style="display: block; font-size: 22px; font-weight: 800; margin-top: 4px; color: #1E40AF;">—</strong>
+            <span style="font-size: 11px; color: #1E40AF; margin-top: 4px; display: block;">Minimum ROAS agar tidak rugi</span>
+          </div>
+          <div class="result-card" style="background: #F0FDF4; border-color: #BBF7D0;">
+            <span style="font-size: 11px; color: #166534;">Target ROAS — incl. Profit</span>
+            <strong id="target_roas" style="display: block; font-size: 22px; font-weight: 800; margin-top: 4px; color: #166534;">—</strong>
+            <span style="font-size: 11px; color: #166534; margin-top: 4px; display: block;">ROAS agar profit sesuai target</span>
+          </div>
+          <div class="result-card" style="background: #FFFBEB; border-color: #FDE68A;">
+            <span style="font-size: 11px; color: #92400E;">Contribution Margin</span>
+            <strong id="cm_val" style="display: block; font-size: 22px; font-weight: 800; margin-top: 4px; color: #92400E;">—</strong>
+            <span id="cm_pct" style="font-size: 11px; color: #92400E; margin-top: 4px; display: block;"></span>
+          </div>
+          <div class="result-card">
+            <span style="font-size: 11px; color: var(--mid);">Budget Iklan Maks per Unit</span>
+            <strong id="budget_iklan" style="display: block; font-size: 22px; font-weight: 800; margin-top: 4px; color: var(--dark);">—</strong>
+            <span style="font-size: 11px; color: var(--mid); margin-top: 4px; display: block;">Setelah dikurangi target profit</span>
+          </div>
+        </div>
+
+        <div class="insight-card insight-amber" style="margin-top: 16px;">
+          <span class="material-symbols-outlined">info</span>
+          <div class="insight-info">
+            <p class="insight-title" style="font-weight: 700;">Perhatian</p>
+            <p>Biaya iklan Shopee Ads dikenakan <strong>PPN 11%</strong>. Rp 1.000 spend = Rp 1.110 tagihan aktual. Simulasi sudah memperhitungkan ini.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pane-sim" class="panel">
+      <div class="glass-card" style="padding: 24px; margin-bottom: 16px;">
+        <h2 class="section-heading">Actual ROAS dari Dashboard Iklan</h2>
+        <div class="input-group">
+          <label class="input-label">Actual ROAS</label>
+          <div class="input-with-icon">
+            <span class="prefix">×</span>
+            <input class="input-field" type="number" id="custom_roas" value="3" step="0.1" min="0.1" oninput="updateSim()">
+          </div>
+        </div>
+        <div style="margin-top: 12px;">
+          <input type="range" id="roas_slider" min="0.5" max="20" step="0.1" value="3" oninput="syncSlider()" style="width: 100%; accent-color: var(--orange);">
+          <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--mid); margin-top: 4px;">
+            <span>0.5×</span>
+            <span>10×</span>
+            <span>20×</span>
+          </div>
+        </div>
+      </div>
+      <div id="sim_result"></div>
+    </div>
+
+    <div id="pane-table" class="panel">
+      <div class="glass-card" style="padding: 0; overflow-x: auto;">
+        <table class="roas-table" style="width: 100%; border-collapse: collapse; font-size: 13px;">
+          <thead>
+            <tr style="background: var(--light); border-bottom: 1px solid var(--border);">
+              <th style="padding: 12px; text-align: left; font-size: 11px; font-weight: 700; color: var(--mid); text-transform: uppercase; letter-spacing: 0.5px;">ROAS</th>
+              <th style="padding: 12px; text-align: right; font-size: 11px; font-weight: 700; color: var(--mid); text-transform: uppercase; letter-spacing: 0.5px;">Biaya Iklan/Unit (incl. PPN 11%)</th>
+              <th style="padding: 12px; text-align: right; font-size: 11px; font-weight: 700; color: var(--mid); text-transform: uppercase; letter-spacing: 0.5px;">Profit Bersih/Unit</th>
+              <th style="padding: 12px; text-align: center; font-size: 11px; font-weight: 700; color: var(--mid); text-transform: uppercase; letter-spacing: 0.5px;">Status</th>
+            </tr>
+          </thead>
+          <tbody id="roas_table"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+    <script src="fee-data.js"></script>
+  <script>
+    var state = { hj: 0, hpp: 0, fee_admin: 2, fee_go: 0, fee_promo: 0, biaya_proses: 1250, packaging: 0, ops: 0, target_profit: 0, fee_pph: 0, fee_premi: 0 };
+
+    const RATES = {
+      handling: 1250,
+      preOrder: 0.03,
+      promoXtra: { rate: 0.045, cap: 60000 },
+      promoXtraPlus: { rate: 0.065, cap: 80000 },
+      freeShipping: { cap: 40000 },
+      liveVideo: { rate: 0.03, cap: 20000 },
+      premi: 350
+    };
+
+    const adminSearch = document.getElementById('adminSearch');
+    const adminDropdown = document.getElementById('adminDropdown');
+    const adminRateBadge = document.getElementById('adminRateBadge');
+    const goxRateBadge = document.getElementById('goxRateBadge');
+
+    adminSearch.addEventListener('input', updateSearchResults);
+    adminSearch.addEventListener('focus', updateSearchResults);
+
+    function setSellerType(type) {
+      document.getElementById('sellerType').value = type;
+      document.getElementById('btn-star').classList.toggle('active', type === 'star');
+      document.getElementById('btn-mall').classList.toggle('active', type === 'mall');
+      // Terapkan ulang pilihan subkategori untuk tipe seller baru
+      if (typeof window.__selIdx === 'number' && FEE_ITEMS[window.__selIdx]) {
+          applySelection(FEE_ITEMS[window.__selIdx]);
+      } else {
+          adminSearch.value = '';
+          adminRateBadge.textContent = '';
+          document.getElementById('goxRateBadge').textContent = '';
+          document.getElementById('adminPercent').value = 0;
+          document.getElementById('goxPercent').value = 0;
+          document.getElementById('goxPercentSpecial').value = 0;
+          document.getElementById('goxPercentDisc').value = 0;
+          document.getElementById('goxPercentDiscSpecial').value = 0;
+      }
+      adminDropdown.style.display = 'none';
+      calc();
+    }
+
+    function itemTitle(it) {
+        return (it.i && it.i.toLowerCase() !== it.s.toLowerCase()) ? it.i : it.s;
+    }
+
+    function applySelection(it) {
+        if (!it) return;
+        window.__selIdx = FEE_ITEMS.indexOf(it);
+        const sellerType = document.getElementById('sellerType').value;
+        const isMall = sellerType === 'mall';
+        const rate = (isMall ? it.ml : it.st) || 0;
+
+        adminSearch.value = itemTitle(it);
+        adminRateBadge.textContent = rate.toFixed(2).replace('.', ',') + '%';
+        adminRateBadge.style.background = isMall ? 'var(--mall-bg)' : 'var(--star-bg)';
+        adminRateBadge.style.color = isMall ? 'var(--mall-color)' : '#B8860B';
+        document.getElementById('adminPercent').value = rate;
+
+        // goxr=GOX reguler, goxk=GOX khusus (tak dipakai di halaman ini), goxdcr/goxdck=rate diskon iklan
+        const goxr = it.goxr || 0;
+        const goxk = it.goxk || goxr;
+        const goxdcr = it.goxdcr || 0;
+        const goxdck = it.goxdck || goxdcr;
+        document.getElementById('goxPercent').value = goxr;
+        document.getElementById('goxPercentSpecial').value = goxk;
+        document.getElementById('goxPercentDisc').value = goxdcr;
+        document.getElementById('goxPercentDiscSpecial').value = goxdck;
+
+        const goxRateBadge = document.getElementById('goxRateBadge');
+        const goxInfo = document.getElementById('goxInfo');
+        if (goxr > 0) {
+            goxRateBadge.textContent = 'GOX ' + goxr.toFixed(1).replace('.', ',') + '%';
+            goxRateBadge.style.background = 'var(--orange-bg)';
+            goxRateBadge.style.color = 'var(--orange)';
+            goxInfo.textContent = 'GOX ' + goxr.toFixed(1).replace('.', ',') + '%';
+            goxInfo.style.color = '#A0AEC0';
+        } else {
+            goxRateBadge.textContent = '-';
+            goxRateBadge.style.background = '#E2E8F0';
+            goxRateBadge.style.color = '#A0AEC0';
+            goxInfo.textContent = 'Pilih kategori dulu';
+            goxInfo.style.color = '#A0AEC0';
+            document.getElementById('freeShippingToggle').checked = false;
+        }
+    }
+
+    function showDropdown(list) {
+        const sellerType = document.getElementById('sellerType').value;
+        const isMall = sellerType === 'mall';
+        const rateColor = isMall ? 'var(--mall-bg)' : 'var(--star-bg)';
+        const rateTextColor = isMall ? 'var(--mall-color)' : '#B8860B';
+        const maxShow = 12;
+        const shown = list.slice(0, maxShow);
+        const hasMore = list.length > maxShow;
+
+        if (!list.length) {
+            adminDropdown.innerHTML = '<div class="dropdown-item no-results">Tidak ada hasil</div>';
+        } else {
+            let html = shown.map(idx => {
+                const it = FEE_ITEMS[idx];
+                const rate = isMall ? it.ml : it.st;
+                return `<div class="dropdown-item" data-idx="${idx}" onclick="selectItem(this)">
+                    <div class="dropdown-info">
+                        <span class="dropdown-sub">${itemTitle(it)}</span>
+                        <span class="dropdown-jenis">${it.s} &middot; ${it.c}</span>
+                    </div>
+                    <span class="dropdown-rate" style="background: ${rateColor}; color: ${rateTextColor};">${rate}%</span>
+                </div>`;
+            }).join('');
+
+            if (hasMore) {
+                html += `<div class="dropdown-more">+${list.length - maxShow} hasil lainnya...</div>`;
+            }
+
+            adminDropdown.innerHTML = html;
+        }
+        adminDropdown.style.display = 'block';
+    }
+
+    function selectItem(el) {
+        const idx = parseInt(el.dataset.idx, 10);
+        if (!isNaN(idx) && FEE_ITEMS[idx]) {
+            applySelection(FEE_ITEMS[idx]);
+            calc();
+        }
+        adminDropdown.style.display = 'none';
+    }
+
+    function updateSearchResults() {
+        const q = adminSearch.value.toLowerCase().trim();
+        if (!q) {
+            adminDropdown.style.display = 'none';
+            return;
+        }
+        const scored = [];
+        for (let idx = 0; idx < FEE_ITEMS.length; idx++) {
+            const it = FEE_ITEMS[idx];
+            const iL = it.i.toLowerCase(), sL = it.s.toLowerCase(), cL = it.c.toLowerCase();
+            let sc = 0;
+            if (iL === q) sc = 100;
+            else if (iL.startsWith(q)) sc = 80;
+            else if (iL.includes(q)) sc = 60;
+            else if (sL.startsWith(q)) sc = 50;
+            else if (sL.includes(q)) sc = 40;
+            else if (cL.includes(q)) sc = 20;
+            if (sc > 0) scored.push([sc, idx]);
+        }
+        scored.sort((a, b) => b[0] - a[0]);
+        showDropdown(scored.map(x => x[1]));
+    }
+
+    const headerNav = document.getElementById('headerNav');
+    const backBtn = document.querySelector('.back-btn');
+    const appsBtn = document.querySelector('.apps-btn');
+    const headerLogo = document.querySelector('.header-logo');
+
+    function handleScroll() {
+      if (window.scrollY > 10) {
+        headerNav.style.background = 'rgba(255,255,255,0.80)';
+        headerNav.style.borderBottomColor = 'var(--border)';
+        backBtn.style.backgroundColor = 'rgba(255,255,255,0.9)';
+        backBtn.style.borderColor = 'var(--border)';
+        backBtn.style.color = 'var(--orange)';
+        appsBtn.style.backgroundColor = 'rgba(255,255,255,0.9)';
+        appsBtn.style.borderColor = 'var(--border)';
+        appsBtn.style.color = 'var(--orange)';
+        headerLogo.src = 'ginmarginoren.png';
+      } else {
+        headerNav.style.background = 'transparent';
+        headerNav.style.borderBottomColor = 'transparent';
+        backBtn.style.backgroundColor = 'rgba(255,255,255,0.2)';
+        backBtn.style.borderColor = 'rgba(255,255,255,0.4)';
+        backBtn.style.color = 'white';
+        appsBtn.style.backgroundColor = 'rgba(255,255,255,0.2)';
+        appsBtn.style.borderColor = 'rgba(255,255,255,0.4)';
+        appsBtn.style.color = 'white';
+        headerLogo.src = 'ginmargin.png';
+      }
+    }
+
+    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+
+    function toggleMenu() {
+      const menu = document.getElementById('menuDropdown');
+      if (menu.style.display === 'none' || menu.style.display === '') {
+        menu.style.display = 'block';
+        menu.style.opacity = '0';
+        menu.style.transform = 'translateY(-8px) scale(0.95)';
+        requestAnimationFrame(() => {
+          menu.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+          menu.style.opacity = '1';
+          menu.style.transform = 'translateY(0) scale(1)';
+        });
+      } else {
+        menu.style.opacity = '0';
+        menu.style.transform = 'translateY(-8px) scale(0.95)';
+        setTimeout(() => {
+          menu.style.display = 'none';
+        }, 200);
+      }
+    }
+
+    document.addEventListener('click', function(e) {
+      const menu = document.getElementById('menuDropdown');
+      if (menu && !e.target.closest('#menuDropdown') && !e.target.closest('.apps-btn')) {
+        menu.style.display = 'none';
+      }
+    });
+
+    function idr(n) { return 'Rp ' + Math.round(n).toLocaleString('id-ID'); }
+    function roasStr(n) { if (!isFinite(n) || isNaN(n)) return '—'; return n.toFixed(2) + '×'; }
+
+    function getVals() {
+      const hj = parseFloat(document.getElementById('hj').value) || 0;
+      const adminPct = parseFloat(document.getElementById('adminPercent').value) || 2;
+      const goxBase = parseFloat(document.getElementById('goxPercent').value) || 0;
+      const isGoxDisc = document.getElementById('goxDiscToggle').checked;
+      let goxRate = goxBase;
+      if (isGoxDisc) {
+        const goxDiscRate = parseFloat(document.getElementById('goxPercentDisc').value) || 0;
+        if (goxDiscRate > 0) goxRate = goxDiscRate;
+      }
+      const goxPct = document.getElementById('freeShippingToggle').checked ? Math.max(0, goxRate) : 0;
+      const promoXtra = document.getElementById('promoXtra').checked;
+      const promoXtraPlus = document.getElementById('promoXtraPlus').checked;
+      const liveVideo = document.getElementById('liveVideo').checked;
+      const preOrder = document.getElementById('preOrder').checked;
+      const pphPct = document.getElementById('pphToggle').checked ? 0.5 : 0;
+      const premiFee = document.getElementById('premi').checked ? RATES.premi : 0;
+      
+      let promoPct = 0;
+      if (promoXtra) promoPct += 4.5;
+      if (promoXtraPlus) promoPct += 6.5;
+      if (liveVideo) promoPct += 3;
+      if (preOrder) promoPct += 3;
+      
+      const biayaProsesFixed = 1250;
+      
+      return {
+        hj: hj,
+        hpp: parseFloat(document.getElementById('hpp').value) || 0,
+        fee_admin: adminPct,
+        fee_go: goxPct,
+        fee_promo: promoPct,
+        biaya_proses: biayaProsesFixed,
+        packaging: parseFloat(document.getElementById('packaging').value) || 0,
+        ops: parseFloat(document.getElementById('ops').value) || 0,
+        target_profit: parseFloat(document.getElementById('target_profit').value) || 0,
+        fee_pph: pphPct,
+        fee_premi: premiFee,
+      };
+    }
+
+    function computeCM(v) {
+      var totalFee = v.hj * (v.fee_admin + v.fee_go + v.fee_promo) / 100;
+      var pphFee = v.hj * (v.fee_pph || 0) / 100;
+      var cm = v.hj - v.hpp - totalFee - pphFee - (v.fee_premi || 0) - v.biaya_proses - v.packaging - v.ops;
+      return { cm: cm, totalFee: totalFee, pphFee: pphFee };
+    }
+
+    function calc() {
+      var v = getVals();
+      state = v;
+      var r = computeCM(v);
+      var cm = r.cm;
+      var budget_max = cm - v.target_profit;
+      var bep = cm > 0 ? v.hj / cm : Infinity;
+      var troas = budget_max > 0 ? v.hj / budget_max : Infinity;
+
+      document.getElementById('bep_roas').textContent = roasStr(bep);
+      document.getElementById('target_roas').textContent = budget_max > 0 ? roasStr(troas) : 'Margin < Target';
+      document.getElementById('cm_val').textContent = idr(cm);
+      document.getElementById('cm_pct').textContent = v.hj > 0 ? (cm / v.hj * 100).toFixed(1) + '% dari harga jual' : '';
+      document.getElementById('budget_iklan').textContent = idr(Math.max(0, budget_max));
+
+      var items = [
+        { label: 'Harga Jual', val: v.hj, neg: false },
+        { label: '(-) HPP / Modal Produk', val: -v.hpp, neg: true },
+        { label: '(-) Fee Admin Shopee (' + v.fee_admin + '%)', val: -(v.hj * v.fee_admin / 100), neg: true },
+        { label: '(-) Fee GO XTRA (' + v.fee_go + '%)', val: -(v.hj * v.fee_go / 100), neg: true },
+        { label: '(-) Fee Promo XTRA (' + v.fee_promo + '%)', val: -(v.hj * v.fee_promo / 100), neg: true },
+        { label: '(-) PPh 22 (0,5%)', val: -(v.hj * (v.fee_pph || 0) / 100), neg: true },
+        { label: '(-) Premi Asuransi', val: -(v.fee_premi || 0), neg: true },
+        { label: '(-) Biaya Proses Pesanan', val: -v.biaya_proses, neg: true },
+        { label: '(-) Packaging', val: -v.packaging, neg: true },
+        { label: '(-) Operasional Lain', val: -v.ops, neg: true },
+      ];
+
+      var html = '';
+      items.forEach(function(item) {
+        var cls = item.neg ? (item.val < 0 ? 'neg' : '') : '';
+        html += '<div class="breakdown-row">'
+              + '<span>' + item.label + '</span>'
+              + '<span class="' + cls + '" style="font-weight: 600;">' + idr(item.val) + '</span>'
+              + '</div>';
+      });
+      html += '<div class="breakdown-total">'
+            + '<span style="color: var(--dark);">Contribution Margin</span>'
+            + '<span class="' + (cm >= 0 ? 'pos' : 'neg') + '" style="font-weight: 800;">' + idr(cm) + '</span>'
+            + '</div>';
+      document.getElementById('breakdown').innerHTML = html;
+
+      updateSim();
+      buildTable();
+    }
+
+    function updateSim() {
+      var v = state;
+      var r = computeCM(v);
+      var cm = r.cm;
+      var bep = cm > 0 ? v.hj / cm : Infinity;
+      var actual_roas = parseFloat(document.getElementById('custom_roas').value) || 1;
+      document.getElementById('roas_slider').value = actual_roas;
+
+      var biaya_iklan = (v.hj / actual_roas) * 1.11;
+      var profit = cm - biaya_iklan;
+      var is_bep = Math.abs(profit) < 500;
+      var badge = is_bep ? '<span class="admin-pill low-rate">Titik Impas</span>' : profit > 0 ? '<span class="admin-pill" style="background: #D1FAE5; color: #065F46;">Untung</span>' : '<span class="admin-pill high-rate">Rugi</span>';
+
+      var html = '<div class="result-card" style="padding: 20px;">'
+               + '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">'
+               + '<strong style="font-size: 18px;">ROAS ' + actual_roas.toFixed(2) + '×</strong>'
+               + badge
+               + '</div>';
+
+      html += '<div class="breakdown-row"><span>Biaya Iklan per Unit (sebelum pajak)</span><span style="font-weight: 600;">' + idr(v.hj / actual_roas) + '</span></div>';
+      html += '<div class="breakdown-row"><span>(+) PPN 11% atas biaya iklan</span><span style="font-weight: 600; color: var(--red);">' + idr((v.hj / actual_roas) * 0.11) + '</span></div>';
+      html += '<div class="breakdown-row"><span>Total Biaya Iklan Aktual</span><span style="font-weight: 600; color: var(--red);">' + idr(biaya_iklan) + '</span></div>';
+      html += '<div class="breakdown-total"><span>Profit Bersih per Unit</span><span style="font-weight: 800; color: var(--dark);">' + idr(profit) + '</span></div>';
+      html += '</div>';
+
+      if (profit < 0 && !is_bep) {
+        html += '<div class="insight-card insight-amber">'
+              + '<span class="material-symbols-outlined">info</span>'
+              + '<div class="insight-info">'
+              + '<p class="insight-title" style="font-weight: 700;">Saran</p>'
+              + '<p>BEP ROAS kamu: <strong>' + roasStr(bep) + '</strong>. Naikkan ROAS di atas angka ini agar tidak rugi.</p>'
+              + '</div>'
+              + '</div>';
+      }
+
+      document.getElementById('sim_result').innerHTML = html;
+    }
+
+    function syncSlider() {
+      var val = parseFloat(document.getElementById('roas_slider').value);
+      document.getElementById('custom_roas').value = val.toFixed(1);
+      updateSim();
+    }
+
+    function buildTable() {
+      var v = state;
+      var r = computeCM(v);
+      var cm = r.cm;
+      var bep = cm > 0 ? v.hj / cm : Infinity;
+      var html = '';
+
+      for (var i = 1; i <= 20; i++) {
+        var biaya = (v.hj / i) * 1.11;
+        var profit = cm - biaya;
+        var rowCls = profit > 0 ? 'background: #F0FDF4;' : (i === Math.ceil(bep) ? 'background: #FFFBEB;' : '');
+        var badge = profit >= 0 ? '<span class="admin-pill low-rate">Untung</span>' : '<span class="admin-pill high-rate">Rugi</span>';
+
+        html += '<tr style="' + rowCls + '">'
+              + '<td style="padding: 12px; border-bottom: 1px solid var(--border);"><strong>' + i + '×</strong></td>'
+              + '<td style="padding: 12px; border-bottom: 1px solid var(--border); text-align: right;">' + idr(biaya) + '</td>'
+              + '<td style="padding: 12px; border-bottom: 1px solid var(--border); text-align: right;' + (profit >= 0 ? 'color: #065F46;' : 'color: #C0392B;') + ' font-weight: 600;">' + idr(profit) + '</td>'
+              + '<td style="padding: 12px; border-bottom: 1px solid var(--border); text-align: center;">' + badge + '</td>'
+              + '</tr>';
+      }
+
+      document.getElementById('roas_table').innerHTML = html;
+    }
+
+    function switchTab(id) {
+      document.querySelectorAll('.tab-nav .pill-btn').forEach(function(btn, i) {
+        btn.classList.toggle('active', ['calc', 'sim', 'table'][i] === id);
+      });
+      document.querySelectorAll('.panel').forEach(function(pane) {
+        pane.classList.remove('active');
+      });
+      document.querySelectorAll('.panel').forEach(function(pane) {
+        if (pane.id === 'pane-' + id) pane.classList.add('active');
+      });
+    }
+
+    calc();
+  </script>
+
+  <!-- Guide Modal: Ads Take Rate -->
+  <div class="guide-modal-overlay" id="adsGuideModal">
+    <div class="guide-modal">
+      <div class="guide-modal-header">
+        <span class="guide-modal-title">Cara Cek Ads Take Rate</span>
+        <button type="button" class="guide-modal-close" onclick="closeAdsGuide()">
+          <span class="material-symbols-outlined" style="font-size: 18px;">close</span>
+        </button>
+      </div>
+      <img src="ads-takerate-guide.png" alt="Tutorial Ads Take Rate">
+      <p>
+        <strong>Ads Take Rate (ATR)</strong> = Total biaya iklan &divide; Total nilai penjualan (omzet) pada periode tertentu.
+      </p>
+      <p style="margin-top: 8px;">
+        Langkah cek: buka <strong>Shopee Seller Centre</strong> &rarr; menu <strong>Shopee Ads / Iklan Shopee</strong> &rarr; lihat metrik <strong>&ldquo;Ads Take Rate&rdquo;</strong> di ringkasan performa iklan. Jika ATR &gt; 3%, kamu memenuhi syarat diskon GOX 1,5%.
+      </p>
+    </div>
+  </div>
+  <script>
+    function openAdsGuide() {
+      document.getElementById('adsGuideModal').classList.add('active');
+    }
+
+    function closeAdsGuide() {
+      document.getElementById('adsGuideModal').classList.remove('active');
+    }
+
+    document.getElementById('adsGuideModal').addEventListener('click', function(e) {
+      if (e.target === this) closeAdsGuide();
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeAdsGuide();
+    });
+  </script>
+</body>
+</html>

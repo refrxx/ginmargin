@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="ginmargin.png">
+    <meta name="theme-color" content="#EE4D2D">
+    <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="GinMargin">
+    <title>Cari Harga Jual - GinMargin</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+
+<body>
+
+    <div class="header-nav" style="position: fixed; top: 0; left: 0; right: 0; bottom: 60; overflow: visible; justify-content: space-between; backdrop-filter: blur(10px); z-index: 1000; margin: 0px; padding: 24px 24px; border-bottom: 1px solid transparent; transition: background 0.3s ease, border-color 0.3s ease;" id="headerNav">
+        <div style="max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; width: 100%; position: relative;">
+                    <a href="index.html" class="back-btn" style="transition: background-color 0.3s, border-color 0.3s, color 0.3s;">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                    </a>
+                    <a href="index.html"><img src="ginmargin.png" alt="GinMargin" class="header-logo" style="height: 36px;"></a>
+                    <a href="#" onclick="toggleMenu(); return false;" class="apps-btn" style="transition: background-color 0.3s, border-color 0.3s, color 0.3s;">
+                        <span class="material-symbols-outlined">apps</span>
+                    </a>
+            <div id="menuDropdown" style="display: none; position: absolute; top: 120%; right: 0; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); padding: 8px; min-width: 200px; z-index: 100; border: 1px solid var(--border); opacity: 1; transform: scale(1);">
+                <a href="kalkulator.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-decoration: none; color: var(--dark); border-radius: 8px;">
+                    <span class="material-symbols-outlined" style="color: #FF8060;">calculate</span>
+                    <span style="font-weight: 600; font-size: 14px;">Kalkulator Profit</span>
+                </a>
+                <a href="beroas.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-decoration: none; color: var(--dark); border-radius: 8px;">
+                    <span class="material-symbols-outlined" style="color: #EE4D2D;">trending_up</span>
+                    <span style="font-weight: 600; font-size: 14px;">Break Even ROAS</span>
+                </a>
+                <a href="hargajual.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-decoration: none; color: var(--dark); border-radius: 8px;">
+                    <span class="material-symbols-outlined" style="color: #00C896;">payments</span>
+                    <span style="font-weight: 600; font-size: 14px;">Cari Harga Jual</span>
+                </a>
+                <a href="adminfee.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-decoration: none; color: var(--dark); border-radius: 8px;">
+                    <span class="material-symbols-outlined" style="color: #8080FF;">receipt_long</span>
+                    <span style="font-weight: 600; font-size: 14px;">List Biaya Admin</span>
+                </a>
+                <a href="gox.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-decoration: none; color: var(--dark); border-radius: 8px;">
+                    <span class="material-symbols-outlined" style="color: #FFB800;">local_shipping</span>
+                    <span style="font-weight: 600; font-size: 14px;">Biaya GOX</span>
+                </a>
+            </div>
+        </div>
+    </div>
+        <div class="header-hero" style="text-align: center; background-color: #EE4D2D; color: white; margin-bottom: 10px; padding: 100px 40px 40px;">
+            <h1>Cari Harga Jual</h1>
+            <p>Temukan harga jual ideal berdasarkan HPP dan target margin</p>
+        </div>
+        <div class="main">
+        <div class="grid-2">
+            <!-- Left: Inputs -->
+            <div class="card-stack">
+                <!-- Seller Config -->
+                <div class="glass-card" style="padding: 24px;">
+
+                    <div class="input-group" style="margin-bottom: 16px;">
+                        <label class="input-label">
+                            <span style="display: flex; align-items: center; gap: 4px;">
+                                <span class="material-symbols-outlined" aria-hidden="true" style="font-size: 16px;">store</span>
+                                Jenis Toko
+                            </span>
+                        </label>
+                        <div style="display: flex; gap: 8px;">
+                            <button type="button" class="pill-btn store-type active" id="btn-star" onclick="setSellerType('star')" style="flex: 1;">
+                                <span class="material-symbols-outlined" style="font-size: 18px;">storefront</span>
+                                Star
+                            </button>
+                            <button type="button" class="pill-btn store-type" id="btn-mall" onclick="setSellerType('mall')" style="flex: 1; --btn-color: #d0011b;">
+                                <span class="material-symbols-outlined" style="font-size: 18px;">verified</span>
+                                Mall
+                            </button>
+                        </div>
+                        <input type="hidden" id="sellerType" value="star">
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label" for="adminSearch" style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="display: flex; align-items: center; gap: 4px;">
+                                <span class="material-symbols-outlined" aria-hidden="true" style="font-size: 16px;">category</span>
+                                Kategori Produk <span style="color: #EE4D2D;">*</span>
+                            </span>
+                            <a href="adminfee.html" style="font-size: 11px; color: var(--orange); text-decoration: none; font-weight: 600;">Lihat semua</a>
+                        </label>
+                        <div class="search-dropdown-wrap">
+                            <input type="text" id="adminSearch" class="input-field" placeholder="Ketik nama produk..." autocomplete="off">
+                            <div class="dropdown-list" id="adminDropdown"></div>
+                        </div>
+                        <div class="rate-badges-wrap" style="margin-top: 8px;">
+                            <span class="admin-rate-badge" id="adminRateBadge" style="min-width: 80px; text-align: center;"></span>
+                            <span class="gox-rate-badge" id="goxRateBadge" style="min-width: 80px; text-align: center;"></span>
+                        </div>
+                        <input type="hidden" id="adminPercent" value="0">
+                        <input type="hidden" id="goxPercent" value="0">
+                        <p style="margin-top: 8px; font-size: 10px; color: var(--mid); font-style: italic;">
+                            Ketik nama produk untuk mencari biaya admin & GOX
+                        </p>
+                    </div>
+
+                    <!-- Program Toggles -->
+                    <div>
+                        <div class="toggle-item">
+                            <div class="toggle-left">
+                                <div class="toggle-icon" style="background: #FFF5F1; color: var(--orange);">
+                                    <span class="material-symbols-outlined">local_shipping</span>
+                                </div>
+                                <div>
+                                    <span class="toggle-name">Gratis Ongkir Xtra</span>
+                                    <span id="goxInfo" style="display: block; font-size: 10px; color: #A0AEC0;">Pilih kategori dulu</span>
+                                </div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="freeShippingToggle" onchange="calculate()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-item">
+                            <div class="toggle-left">
+                                <div class="toggle-icon" style="background: #FEF3C7; color: #D69E2E;">
+                                    <span class="material-symbols-outlined">sell</span>
+                                </div>
+                                <div>
+                                    <span class="toggle-name">Ads 3%</span>
+                                    <span style="display: block; font-size: 10px; color: #A0AEC0;">Diskon Gratis Ongkir 1,5%</span>
+                                </div>
+                                <button type="button" class="tooltip-info-btn" onclick="openAdsGuide()" title="Cara cek Ads Take Rate">
+                                    <span class="material-symbols-outlined" style="font-size: 15px;">help</span>
+                                </button>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="goxDiscToggle" onchange="calculate()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-item">
+                            <div class="toggle-left">
+                                <div class="toggle-icon" style="background: #EBF8FF; color: #3182CE;">
+                                    <span class="material-symbols-outlined">percent_discount</span>
+                                </div>
+                                <span class="toggle-name">Promo XTRA</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="promoXtra" onchange="calculate()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-item">
+                            <div class="toggle-left">
+                                <div class="toggle-icon" style="background: #FAF5FF; color: #805AD5;">
+                                    <span class="material-symbols-outlined">bolt</span>
+                                </div>
+                                <span class="toggle-name">Promo XTRA+</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="promoXtraPlus" onchange="calculate()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-item">
+                            <div class="toggle-left">
+                                <div class="toggle-icon" style="background: #FFF5F1; color: var(--orange);">
+                                    <span class="material-symbols-outlined">videocam</span>
+                                </div>
+                                <span class="toggle-name">Live/Video XTRA</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="liveVideo" onchange="calculate()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-item">
+                            <div class="toggle-left">
+                                <div class="toggle-icon" style="background: #EBF8FF; color: #3182CE;">
+                                    <span class="material-symbols-outlined">calendar_clock</span>
+                                </div>
+                                <span class="toggle-name">Produk Pre-Order (3%)</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="preOrder" onchange="calculate()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-item">
+                            <div class="toggle-left">
+                                <div class="toggle-icon" style="background: #F0FFF4; color: #00B14F;">
+                                    <span class="material-symbols-outlined">verified</span>
+                                </div>
+                                <span class="toggle-name">Premi Asuransi</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="premi" onchange="calculate()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-item">
+                            <div class="toggle-left">
+                                <div class="toggle-icon" style="background: #FEF3C7; color: #D69E2E;">
+                                    <span class="material-symbols-outlined">account_balance</span>
+                                </div>
+                                <span class="toggle-name">PPh 22 (0,5%)</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="pphToggle" onchange="calculate()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                                <!-- Basic Info -->
+                <div class="glass-card" style="padding: 24px;">
+
+                    <div class="input-group">
+                        <label class="input-label" for="hpp">HPP (Harga Pokok Penjualan)</label>
+                        <div class="input-with-icon">
+                            <span class="prefix">Rp</span>
+                            <input type="number" id="hpp" class="input-field" oninput="calculate()" placeholder="0">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label" for="ops">Biaya Ops / Packing</label>
+                        <div class="input-with-icon">
+                            <span class="prefix">Rp</span>
+                            <input type="number" id="ops" class="input-field" oninput="calculate()" placeholder="0">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label" for="targetMargin">
+                            <span class="material-symbols-outlined" aria-hidden="true" style="font-size: 16px;">trending_up</span>
+                            Target Margin
+                            <span style="margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--mid);">
+                                <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;">
+                                    <input type="radio" name="marginType" value="nominal" checked onchange="toggleMarginType()"> Nominal
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;">
+                                    <input type="radio" name="marginType" value="percent" onchange="toggleMarginType()"> Persen
+                                </label>
+                            </span>
+                        </label>
+                        <div class="input-with-icon">
+                            <span class="prefix" id="marginPrefix">Rp</span>
+                            <input type="number" id="targetMargin" class="input-field" oninput="calculate()" placeholder="0">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label" for="affiliatePercent">
+                            <span class="material-symbols-outlined" aria-hidden="true" style="font-size: 16px;">groups</span>
+                            Komisi Affiliate (%)
+                        </label>
+                        <div class="input-with-icon">
+                            <span class="prefix" aria-hidden="true">%</span>
+                            <input type="number" id="affiliatePercent" class="input-field" oninput="calculate()" placeholder="0.00">
+                        </div>
+                    </div>
+
+                    <div class="toggle-item" style="border: 1px solid #E2E8F0;">
+                        <div class="toggle-left">
+                            <div class="toggle-icon" style="background: #F7FAFC; color: #718096;">
+                                <span class="material-symbols-outlined">inventory_2</span>
+                            </div>
+                            <span class="toggle-name">Ukuran Khusus >5kg</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="specialSize" onchange="calculate()">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Results -->
+            <div class="card-stack" style="position: sticky; top: 80px;">
+                <!-- Main Result Card -->
+                <div class="settlement-card">
+                    <div
+                        style="position: absolute; right: -32px; top: -32px; width: 128px; height: 128px; background: rgba(255, 255, 255, 0.1); border-radius: 50%;">
+                    </div>
+                    <p style="color: rgba(255, 255, 255, 0.82); font-size: 13px; font-weight: 500; margin-bottom: 4px;">
+                        Harga Jual yang Kamu Butuhin</p>
+                    <h3 id="sellingPrice">Rp 0</h3>
+
+                    <div class="result-grid">
+                        <div class="result-chip">
+                            <span>Target Margin</span>
+                            <strong id="targetMarginDisplay">Rp 0</strong>
+                        </div>
+                        <div class="result-chip">
+                            <span>Profit Bersih</span>
+                            <strong id="netProfit">Rp 0</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Breakdown -->
+                <div class="result-card">
+                    <h2 class="section-heading" style="margin-bottom: 16px;">Rincian Breakdown</h2>
+                    <div class="breakdown-row">
+                        <span>HPP (Harga Pokok)</span>
+                        <span id="breakdownHpp" style="font-weight: 600; color: var(--dark);">Rp 0</span>
+                    </div>
+                    <div class="breakdown-row">
+                        <span>Biaya Ops / Packing</span>
+                        <span id="breakdownOps" style="font-weight: 600; color: var(--dark);">Rp 0</span>
+                    </div>
+                    <div class="breakdown-row">
+                        <span>Biaya Administrasi</span>
+                        <span id="breakdownAdmin" style="font-weight: 600; color: var(--dark);">Rp 0</span>
+                    </div>
+                    <div class="breakdown-row" id="rowHandling">
+                        <div style="display: flex; align-items: center; gap: 4px;">
+                            <span>Biaya Proses Pesanan</span>
+                            <span class="material-symbols-outlined" style="font-size: 14px; color: #CBD5E0;"
+                                title="Biaya flat per pesanan">help</span>
+                        </div>
+                        <span id="breakdownHandling" style="font-weight: 600; color: var(--dark);">Rp 0</span>
+                    </div>
+                    <div class="breakdown-row">
+                        <span>Biaya Promo XTRA/XTRA+</span>
+                        <span id="breakdownPromo" style="font-weight: 600; color: var(--dark);">Rp 0</span>
+                    </div>
+                    <div id="rowLive" class="breakdown-row">
+                        <span>Biaya Live/Video XTRA</span>
+                        <span id="breakdownLive" style="font-weight: 600; color: var(--dark);">Rp 0</span>
+                    </div>
+                    <div id="rowFreeShipping" class="breakdown-row hidden">
+                        <span>Biaya Gratis Ongkir</span>
+                        <span id="breakdownGox" style="font-weight: 600; color: var(--dark);">Rp 0</span>
+                    </div>
+                    <div id="rowPreOrder" class="breakdown-row hidden">
+                        <span>Biaya Pre-Order (3%)</span>
+                        <span id="breakdownPreOrder" style="font-weight: 600; color: var(--dark);">Rp 0</span>
+                    </div>
+                    <div id="rowPremi" class="breakdown-row hidden">
+                        <span>Biaya Premi Asuransi</span>
+                        <span id="breakdownPremi" style="font-weight: 600; color: var(--dark);">Rp 0</span>
+                    </div>
+                    <div id="rowPph" class="breakdown-row hidden">
+                        <span>PPh 22 (0,5%)</span>
+                        <span id="breakdownPph" style="font-weight: 600; color: var(--dark);">Rp 0</span>
+                    </div>
+
+                    <div class="breakdown-total">
+                        <span style="color: var(--dark);">Total Biaya Platform</span>
+                        <span id="totalFees" style="color: var(--red);">Rp 0</span>
+                    </div>
+                    <div class="breakdown-total" style="border-top: 2px solid #E2E8F0; margin-top: 8px; padding-top: 8px;">
+                        <span style="color: var(--dark); font-weight: 700;">Total (Harga Jual)</span>
+                        <span id="breakdownTotal" style="color: var(--green); font-weight: 700;">Rp 0</span>
+                    </div>
+                </div>
+
+                <!-- Alert/Insights -->
+                <div id="insightCard" class="insight-card insight-emerald">
+                    <span class="material-symbols-outlined" id="insightIcon">info</span>
+                    <div class="insight-info">
+                        <p class="insight-title">Insight</p>
+                        <p id="insightText">Masukkan HPP, biaya ops, dan target margin untuk menghitung harga jual optimal.</p>
+                    </div>
+                </div>
+
+                <button type="button" class="pill-btn" onclick="openProductNameModal()" style="width: 100%; justify-content: center; margin-top: 16px; background: var(--orange); border-color: var(--orange); color: white; box-shadow: 0 2px 8px rgba(238, 77, 45, 0.3);">
+                    <span class="material-symbols-outlined" style="font-size: 18px;">download</span>
+                    Export JPG
+                </button>
+            </div>
+        </div>
+        </div>
+
+        <!-- Footer Info -->
+        <p style="margin-top: 48px; text-align: center; font-size: 11px; color: var(--mid); line-height: 1.6;">
+            Dihitung berdasarkan kebijakan biaya Shopee Indonesia terbaru (April 2026).<br>
+            Biaya Admin & Layanan sudah termasuk PPN 11%.
+        </p>
+    </div>
+
+    <script>
+        const FEE_DATA = [
+  { sub: "Aksesoris Rambut", jenis: "Bando & Bandana, Ikat Rambut, Pita & Scrunchie, Jepitan & Pin Rambut, Rambut Palsu & Extension, Hiasan Kepala, Tiara & Mahkota Bunga, Aksesoris Rambut Lainnya", star: 9, mall: 10.2 },
+  { sub: "Aksesoris Tambahan", jenis: "Bros & Pin, Bordir, Liontin, Kancing Manset, Tato Temporer, Sapu Tangan, Aksesoris Tambahan Lainnya", star: 9, mall: 9.95 },
+  { sub: "Anting", jenis: "Anting", star: 9, mall: 7.7 },
+  { sub: "Cincin", jenis: "Cincin", star: 9, mall: 7.7 },
+  { sub: "Dasi", jenis: "Dasi", star: 9, mall: 10.2 },
+  { sub: "Gelang Kaki", jenis: "Gelang Kaki", star: 9, mall: 7.7 },
+  { sub: "Gelang Tangan & Bangle", jenis: "Gelang Tangan & Bangle", star: 9, mall: 7.7 },
+  { sub: "Ikat Pinggang", jenis: "Ikat Pinggang", star: 9, mall: 10.2 },
+  { sub: "Kacamata & Aksesoris", jenis: "Kacamata Hitam, Frame & Lensa Kacamata, Tempat Kacamata & Aksesoris, Aksesoris Kacamata Lainnya", star: 9, mall: 10.2 },
+  { sub: "Kalung", jenis: "Kalung", star: 9, mall: 7.7 },
+  { sub: "Sarung Tangan", jenis: "Sarung Tangan", star: 9, mall: 10.2 },
+  { sub: "Set & Paket Aksesoris", jenis: "Set & Paket Aksesoris", star: 9, mall: 7.7 },
+  { sub: "Syal & Selendang", jenis: "Syal & Selendang", star: 9, mall: 10.2 },
+  { sub: "Topi", jenis: "Topi", star: 9, mall: 10.2 },
+  { sub: "Aksesoris Tambahan", jenis: "Masker", star: 8.25, mall: 10.45 },
+  { sub: "Logam Mulia", jenis: "Platinum & Emas, Perak, Berlian, Permata, Logam Mulia Lainnya", star: 4.25, mall: 3.2 },
+  { sub: "Perhiasan Berharga", jenis: "Kalung, Gelang Tangan, Cincin, Anting, Gelang Kaki, Liontin, Bros & Pin, Set Perhiasan, Perhiasan Berharga Lainnya", star: 4.25, mall: 3.2 },
+  { sub: "Aksesoris Fashion Lainnya", jenis: "Aksesoris Fashion Lainnya", star: 9, mall: 10.2 },
+  { sub: "Aksesoris Bayi & Anak", jenis: "Ransel, Tas Selempang & Bahu, Tas Troli, Dompet, Tas & Koper Lainnya, Jam Tangan, Topi, Kacamata, Aksesoris Rambut, Sarung Tangan, Ikat Pinggang, Kaos Kaki, Syal, Alat Penutup Telinga, Aksesoris Bayi & Anak Lainnya, Jas Hujan, Sepatu Boot Hujan, Perlengkapan Hujan Lainnya", star: 9, mall: 10.2 },
+  { sub: "Pakaian Anak Laki-Laki", jenis: "Kostum, Pakaian Dalam, Pakaian Tidur, Baju Renang, Kaos, Kaos Polo, Kemeja, Jaket & Coat Reguler, Outerwear Musim Dingin, Rompi, Sweater & Kardigan, Blazer, Hoodie, Outerwear Lainnya, Jeans, Celana, Celana Pendek, Overall, Jas & Setelan, Pakaian Anak Laki-Laki Lainnya, Atasan Lainnya, Bawahan Lainnya", star: 9, mall: 10.2 },
+  { sub: "Pakaian Anak Perempuan", jenis: "Kostum, Pakaian Dalam, Baju Tidur, Baju Renang, Kaos, Kaos Polo, Kemeja & Blouse, Jaket & Coat Reguler, Outerwear Musim Dingin, Rompi, Sweater & Kardigan, Blazer, Hoodie, Outerwear Lainnya, Jeans, Celana Panjang, Celana Pendek, Rok, Legging, Romper, Jumpsuit & Overall, Dress, Jas & Setelan, Pakaian Anak Perempuan Lainnya, Atasan Lainnya, Bawahan Lainnya", star: 9, mall: 10.2 },
+  { sub: "Pakaian Bayi", jenis: "Outerwear Reguler, Outerwear Musim Dingin, Dress, Celana Panjang & Legging, Celana Pendek, Rok, Bawahan Lainnya, Baju Tidur, Atasan, Bodysuit & Jumper, Set, Baju Renang, Pakaian Bayi Lainnya", star: 9, mall: 10.2 },
+  { sub: "Sepatu Anak Laki-Laki", jenis: "Sepatu Boot, Sandal, Sepatu Sneaker, Flip Flop, Sepatu Formal, Loafers, Sepatu Anak Laki-Laki Lainnya", star: 9, mall: 10.2 },
+  { sub: "Sepatu Anak Perempuan", jenis: "Sepatu Boot, Sandal, Sepatu Sneaker, Loafers, Flip Flop, Flats, Sepatu Anak Perempuan Lainnya", star: 9, mall: 10.2 },
+  { sub: "Sepatu Bayi", jenis: "Sepatu Bayi", star: 9, mall: 10.2 },
+  { sub: "Aksesoris Bayi & Anak", jenis: "Gelang, Anting, Kalung, Cincin, Perhiasan Lainnya", star: 9, mall: 9.95 },
+  { sub: "Fashion Bayi & Anak Lainnya", jenis: "Fashion Bayi & Anak Lainnya", star: 9, mall: 10.2 },
+  { sub: "Pakaian Muslim Wanita", jenis: "Baju Olahraga Muslim, Baju Renang Muslim", star: 9, mall: 11.7 },
+  { sub: "Mukena & Perlengkapan Sholat", jenis: "Set Perlengkapan Sholat, Sajadah, Peci, Songkok & Kopiah, Mukena, Mukena Travel, Mukena & Perlengkapan Sholat Lainnya", star: 9, mall: 9.95 },
+  { sub: "Outerwear", jenis: "Rompi, Jaket, Mantel, Cardigan, Outerwear Lainnya", star: 9, mall: 9.95 },
+  { sub: "Pakaian Muslim Anak", jenis: "Mukena, Hijab, Pakaian & Set Muslim, Pakaian Muslim Anak Perempuan Lainnya, Pakaian Muslim Anak Laki-Laki, Pakaian Muslim Anak Lainnya", star: 9, mall: 9.95 },
+  { sub: "Pakaian Muslim Pria", jenis: "Atasan, Gamis Pria, Celana, Sarung, Baju Melayu, Pakaian Muslim Pria Lainnya", star: 9, mall: 9.95 },
+  { sub: "Pakaian Muslim Wanita", jenis: "Khimar, Hijab Instan, Hijab Segi Empat, Pashmina, Ciput, Pin Hijab, Hijab Lainnya, Aksesoris Hijab Lainnya, Kaos Kaki, Handsock, Aksesoris Lainnya, Tunik, Kemeja, Blus, & Inner, Atasan Menyusui, Atasan Muslim Lainnya, Gamis, Abaya, Dress Menyusui, Kaftan, Baju Kelelawar, Baju Kurung, Set Baju Muslim, Jumpsuit, Dress Lainnya, Rok, Celana Panjang, Legging, Celana Palazzo, Bawahan Lainnya, Pakaian Muslim Wanita Lainnya", star: 9, mall: 9.95 },
+  { sub: "Set", jenis: "Set", star: 9, mall: 9.95 },
+  { sub: "Fashion Muslim Lainnya", jenis: "Fashion Muslim Lainnya", star: 9, mall: 9.95 },
+  { sub: "Aksesoris Jam Tangan", jenis: "Strap, Alat Servis Jam Tangan, Pengait Jam Tangan, Baterai Jam Tangan, Kotak Jam Tangan, Aksesoris Jam Tangan lainnya", star: 9, mall: 10.2 },
+  { sub: "Jam Tangan Couple", jenis: "Jam Tangan Couple", star: 9, mall: 10.2 },
+  { sub: "Jam Tangan Pria", jenis: "Jam Tangan Pria", star: 9, mall: 10.2 },
+  { sub: "Jam Tangan Wanita", jenis: "Jam Tangan Wanita", star: 9, mall: 10.2 },
+  { sub: "Jam Tangan Lainnya", jenis: "Jam Tangan Lainnya", star: 9, mall: 10.2 },
+  { sub: "Tas Travel", jenis: "Tas Duffel", star: 10, mall: 11.7 },
+  { sub: "Aksesoris Travel", jenis: "Passport Cover, Organizer Travel, Pelindung & Sarung Koper, Tag Koper, Strap Koper, Gembok Koper, Timbangan Koper, Bantal Leher & Penutup Mata, Botol & Wadah Isi Ulang, Aksesoris Travel Lainnya", star: 9, mall: 10.2 },
+  { sub: "Koper", jenis: "Koper", star: 9, mall: 10.2 },
+  { sub: "Tas Travel", jenis: "Tas Serut, Tas Lipat, Tas Travel Lainnya", star: 9, mall: 10.2 },
+  { sub: "Koper & Tas Travel Lainnya", jenis: "Koper & Tas Travel Lainnya", star: 9, mall: 10.2 },
+  { sub: "Kaos Kaki", jenis: "Kaos Kaki", star: 10, mall: 10.2 },
+  { sub: "Atasan", jenis: "Kemeja, Kaos Polo, Kaos, Tanktop, Atasan Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Celana Panjang", jenis: "Celana Panjang, Celana Panjang Lainnya, Cargo, Jogger", star: 8.25, mall: 9.95 },
+  { sub: "Celana Panjang Jeans", jenis: "Celana Panjang Jeans", star: 8.25, mall: 9.95 },
+  { sub: "Celana Pendek", jenis: "Celana Pendek", star: 8.25, mall: 9.95 },
+  { sub: "Hoodie & Sweatshirt", jenis: "Hoodie, Sweatshirt, Hoodie & Sweatshirt Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Jaket, Mantel, & Rompi", jenis: "Jaket, Rompi, Jaket & Mantel Musim Dingin, Jaket, Mantel, & Rompi Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Jas Formal", jenis: "Set Jas Formal, Jas & Blazer Formal, Celana Formal, Rompi Formal, Jas Formal Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Kostum", jenis: "Kostum", star: 8.25, mall: 9.95 },
+  { sub: "Pakaian Dalam", jenis: "Celana Dalam, Kaos Dalam, Pakaian Dalam Termal, Pakaian Dalam Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Pakaian Kerja", jenis: "Pakaian Kerja", star: 8.25, mall: 9.95 },
+  { sub: "Pakaian Tidur", jenis: "Pakaian Tidur", star: 8.25, mall: 9.95 },
+  { sub: "Pakaian Tradisional", jenis: "Atasan Tradisional, Bawahan Tradisional, Set Pakaian Tradisional, Pakaian Tradisional Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Set Pakaian Pria", jenis: "Set Pakaian Pria", star: 8.25, mall: 9.95 },
+  { sub: "Sweater & Cardigan", jenis: "Sweater & Cardigan", star: 8.25, mall: 9.95 },
+  { sub: "Pakaian Pria Lainnya", jenis: "Pakaian Pria Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Kaos Kaki & Stocking", jenis: "Kaos Kaki", star: 10, mall: 10.2 },
+  { sub: "Kaos Kaki & Stocking", jenis: "Stocking, Kaos Kaki & Stocking Lainnya", star: 9, mall: 10.2 },
+  { sub: "Atasan", jenis: "Tanktop & Kamisol, Kemben, Kaos, Kemeja & Blouse, Kaus Polo, Bodysuit, Atasan Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Baju Hamil", jenis: "Bra Menyusui, Dress Hamil, Atasan Hamil, Baju Menyusui, Set Baju Hamil, Celana Hamil, Baju Hamil Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Celana Jeans", jenis: "Celana Jeans", star: 8.25, mall: 9.95 },
+  { sub: "Celana Panjang & Legging", jenis: "Legging & Tregging, Celana Panjang, Celana Panjang & Legging Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Celana Pendek", jenis: "Celana Pendek, Rok Celana, Celana Pendek Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Dress", jenis: "Dress", star: 8.25, mall: 9.95 },
+  { sub: "Hoodie & Sweatshirt", jenis: "Sweatshirt, Hoodie, Hoodie & Sweatshirt Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Jaket, Mantel, & Rompi", jenis: "Jaket & Mantel Musim Dingin, Cape, Blazer, Jaket, Rompi, Jaket, Mantel, & Rompi Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Jumpsuit, Playsuit, & Overall", jenis: "Jumpsuit, Playsuit, Overall, Jumpsuit, Playsuit, & Overall Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Kain", jenis: "Batik, Kebaya, Katun, Wol, Beludru, Sutra, & Satin, Kulit, Vinil & Nilon, Denim, Kanvas, Songket, Kain Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Kostum", jenis: "Kostum", star: 8.25, mall: 9.95 },
+  { sub: "Pakaian Dalam", jenis: "Set Pakaian Dalam, Bra, Celana Dalam, Pakaian Dalam Termal, Strap, Padding, Stiker Nipple, Aksesoris Bra Lainnya, Korset, Celana Stretch, Sexy Lingerie, Pakaian Dalam Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Pakaian Tidur & Piyama", jenis: "Piyama, Daster, Kimono, Pakaian Tidur & Piyama Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Pakaian Tradisional", jenis: "Atasan Tradisional, Bawahan Tradisional, Set Pakaian Tradisional, Dress Tradisional, Pakaian Tradisional Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Rok", jenis: "Rok", star: 8.25, mall: 9.95 },
+  { sub: "Set", jenis: "Set Pakaian Couple, Set Pakaian Keluarga, Set Wanita, Set Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Sweater & Cardigan", jenis: "Sweater & Cardigan", star: 8.25, mall: 9.95 },
+  { sub: "Wedding Dress", jenis: "Wedding Dress", star: 8.25, mall: 9.95 },
+  { sub: "Pakaian Wanita Lainnya", jenis: "Pakaian Wanita Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Aksesoris & Perawatan Sepatu", jenis: "Alat Perawatan & Pembersih Sepatu, Parfum Sepatu, Shoe Tree & Horns, Insole Sepatu, Aksesoris & Perawatan Sepatu Lainnya, Tali Sepatu", star: 9, mall: 10.2 },
+  { sub: "Boot", jenis: "Boot Fashion, Sepatu Boot Hujan, Safety Boot, Boot Lainnya", star: 9, mall: 10.2 },
+  { sub: "Loafer", jenis: "Loafer", star: 9, mall: 10.2 },
+  { sub: "Oxford", jenis: "Oxford", star: 9, mall: 10.2 },
+  { sub: "Sandal", jenis: "Sandal Jepit, Sandal Slide, Sandal Rumah, Sandal Kesehatan, Sandal Lainnya", star: 9, mall: 10.2 },
+  { sub: "Slip-On & Mules", jenis: "Slip-On & Mules", star: 9, mall: 10.2 },
+  { sub: "Sneakers", jenis: "Sneakers", star: 9, mall: 10.2 },
+  { sub: "Sepatu Pria Lainnya", jenis: "Sepatu Pria Lainnya", star: 9, mall: 10.2 },
+  { sub: "Aksesoris & Perawatan Sepatu", jenis: "Parfum Sepatu, Sol Dalam Sepatu, Shoe Tree & Horns, Perawatan Sepatu, Tali Sepatu, Aksesoris & Perawatan Sepatu Lainnya", star: 9, mall: 10.2 },
+  { sub: "Boots", jenis: "Sepatu Boot Hujan, Sepatu Boot Fashion, Boots Lainnya", star: 9, mall: 10.2 },
+  { sub: "Heels", jenis: "Heels", star: 9, mall: 10.2 },
+  { sub: "Sandal Jepit & Sandal Lainnya", jenis: "Sandal Flat, Sandal Jepit, Sandal Kesehatan, Sandal Rumah, Sandal Lainnya", star: 9, mall: 10.2 },
+  { sub: "Sepatu Flat", jenis: "Flat & Ballerina, Loafer, Sepatu Oxford, Slip-On, Mules & Mary Janes, Sepatu Flat Lainnya", star: 9, mall: 10.2 },
+  { sub: "Sneakers", jenis: "Sneakers", star: 9, mall: 10.2 },
+  { sub: "Wedges", jenis: "Wedges", star: 9, mall: 10.2 },
+  { sub: "Sepatu Wanita Lainnya", jenis: "Sepatu Wanita Lainnya", star: 9, mall: 10.2 },
+  { sub: "Clutch", jenis: "Clutch", star: 9, mall: 10.2 },
+  { sub: "Dompet", jenis: "Dompet Kartu, Dompet Koin, Dompet Kunci & Handphone, Dompet Lipat, Dompet Panjang, Dompet Lainnya", star: 9, mall: 10.2 },
+  { sub: "Ransel Pria", jenis: "Ransel Pria", star: 9, mall: 10.2 },
+  { sub: "Tas Kerja", jenis: "Tas Kerja", star: 9, mall: 10.2 },
+  { sub: "Tas Laptop", jenis: "Tas & Case Laptop, Sarung Laptop, Ransel Laptop, Tas Laptop Lainnya", star: 9, mall: 10.2 },
+  { sub: "Tas Pinggang Pria", jenis: "Tas Pinggang Pria", star: 9, mall: 10.2 },
+  { sub: "Tas Selempang & Bahu Pria", jenis: "Tas Selempang & Bahu Pria", star: 9, mall: 10.2 },
+  { sub: "Tote Bag", jenis: "Tote Bag", star: 9, mall: 10.2 },
+  { sub: "Tas Pria Lainnya", jenis: "Tas Pria Lainnya", star: 9, mall: 10.2 },
+  { sub: "Aksesoris Tas", jenis: "Tali Tas, Gantungan Tas, Hiasan & Gantungan Kunci, Organizer Tas, Produk Perawatan & Pembersih Tas, Aksesoris Tas Wanita Lainnya", star: 9, mall: 10.2 },
+  { sub: "Clutch", jenis: "Clutch", star: 9, mall: 10.2 },
+  { sub: "Dompet Wanita", jenis: "Dompet Kartu, Dompet Koin, Dompet Kunci & Handphone, Dompet Lipat, Dompet Panjang, Dompet Wanita Lainnya", star: 9, mall: 10.2 },
+  { sub: "Ransel Wanita", jenis: "Ransel Wanita", star: 9, mall: 10.2 },
+  { sub: "Tas Laptop", jenis: "Tas & Case Laptop, Sarung Laptop, Ransel Laptop, Tas Laptop Lainnya", star: 9, mall: 10.2 },
+  { sub: "Tas Pinggang Wanita", jenis: "Tas Pinggang Wanita", star: 9, mall: 10.2 },
+  { sub: "Tas Selempang & Bahu Wanita", jenis: "Tas Selempang & Bahu Wanita", star: 9, mall: 10.2 },
+  { sub: "Top Handle Bag", jenis: "Top Handle Bag", star: 9, mall: 10.2 },
+  { sub: "Tote Bag", jenis: "Tote Bag", star: 9, mall: 10.2 },
+  { sub: "Tas Wanita Lainnya", jenis: "Tas Wanita Lainnya", star: 9, mall: 10.2 },
+  { sub: "Mainan", jenis: "Inflatable & Perosotan", star: 10, mall: 10 },
+  { sub: "Keamanan Bayi", jenis: "Baby Monitor, Kelambu, Bumper, Rail, & Guard, Pelindung Sudut, Pintu & Pagar Bayi, Pengaman Laci & Lemari, Alat Keamanan Bayi Lainnya", star: 9.5, mall: 9.5 },
+  { sub: "Kesehatan Kehamilan", jenis: "Susu Ibu Hamil, Vitamin & Suplemen Ibu Hamil, Pelembab & Cream, Kesehatan Kehamilan Lainnya", star: 9.5, mall: 9.5 },
+  { sub: "Mainan", jenis: "Mainan Balok, Puzzle, Mainan Slime & Squishy", star: 9.5, mall: 9.5 },
+  { sub: "Perlengkapan Ibu Hamil", jenis: "Penyangga Perut, Bantal Ibu Hamil, Perlengkapan Ibu Hamil Lainnya", star: 9.5, mall: 9.5 },
+  { sub: "Perlengkapan Makan Bayi", jenis: "Pompa ASI & Aksesoris, Breast Pad, Shell, & Shield, Apron Menyusui, Kantong ASI, Perlengkapan Menyusui Lainnya", star: 9.5, mall: 9.5 },
+  { sub: "Perlengkapan Travelling Bayi", jenis: "Gendongan Bayi, Stroller & Perlengkapan Travelling, Aksesoris Stroller, Dudukan Mobil & Motor, Aksesoris Dudukan Mobil & Motor, Tas Perlengkapan Bayi, Sabuk Pengaman Anak, Perlengkapan Travelling Bayi Lainnya", star: 9.5, mall: 9.5 },
+  { sub: "Popok & Pispot", jenis: "Perlak, Pispot, Popok Sekali Pakai, Popok Kain & Aksesoris, Popok & Pispot Lainnya", star: 9, mall: 9 },
+  { sub: "Kamar Bayi", jenis: "Boks & Matras Tidur Bayi, Ayunan Bayi, Baby Walker, Selimut & Bedong, Bantal & Guling, Sprei, Tempat Penyimpanan, Kamar Bayi Lainnya, Matras & Sprei Lainnya", star: 8.25, mall: 8.25 },
+  { sub: "Kesehatan Bayi", jenis: "Perawatan Hidung & Pernafasan, Baby Lotion & Cream, Minyak, Bedak, Perawatan Mulut Bayi, Sun Care Bayi, Kesehatan Bayi Lainnya, Perawatan Kulit Bayi Lainnya", star: 8.25, mall: 8.25 },
+  { sub: "Mainan", jenis: "Mainan & Playmat Bayi, Pagar Mainan Bayi, Mainan Saat Mandi, Crib Mobile & Rattle, Gigitan Bayi, Boneka & Aksesoris, Rumah Boneka & Aksesoris, Mainan Boneka, Mainan Peran, Kendaraan Mainan, Sepeda, Skuter, & Ride-On, Tenda Mainan, Terowongan Mainan, & Ball Pit, Kolam, Pelampung, & Mainan Pasir, Mainan Olahraga, Mainan Terbang, Layang-layang, & Kincir Angin, Pistol Mainan, Mainan Matematika, Mainan Ilmu Pengetahuan Alam & Teknologi, Shape Sorter, Mainan Musik, Mainan Tablet & Komputer, Seni & Kerajinan, Kartu Edukasi Anak, Poster Edukatif, Mainan Robot, Mainan Lainnya, Mainan Bayi & Anak Lainnya, Mainan Outdoor Lainnya, Mainan Edukatif Lainnya, Boneka & Mainan Boneka Lainnya", star: 8.25, mall: 8.25 },
+  { sub: "Perlengkapan Makan Bayi", jenis: "Kursi Makan Bayi, Celemek Bayi, Dot Bayi, Food Processor, Gelas Bayi, Peralatan Makan Bayi, Tempat Makan Bayi, Peralatan Makan Lainnya, Perlengkapan Makan Bayi Lainnya, Tas Pendingin Botol Susu, Botol Susu & Aksesoris, Penghangat Botol, Sterilizer, Perlengkapan Botol Susu Lainnya, Pembersih Botol Susu", star: 8.25, mall: 8.25 },
+  { sub: "Perlengkapan Mandi", jenis: "Perawatan Rambut & Sabun Mandi, Parfum Bayi, Tisu, Detergen Pakaian Bayi, Bak Mandi & Dudukan, Jas Mandi, Handuk, & Lap Mandi, Penutup Rambut, Alat & Aksesoris Mandi, Alat Perawatan Bayi, Perlengkapan Mandi Lainnya", star: 8.25, mall: 8.25 },
+  { sub: "Set & Paket Hadiah", jenis: "Set & Paket Hadiah", star: 8.25, mall: 8.25 },
+  { sub: "Susu Formula & Makanan Bayi", jenis: "Susu Formula, Bubur & Sereal Bayi, Camilan Bayi, Susu Formula & Makanan Bayi Lainnya", star: 6.75, mall: 6.75 },
+  { sub: "Kesehatan Bayi", jenis: "Vitamin & Suplemen Bayi", star: 6.5, mall: 6.5 },
+  { sub: "Ibu & Bayi Lainnya", jenis: "Ibu & Bayi Lainnya", star: 8.25, mall: 8.25 },
+  { sub: "Perawatan Diri", jenis: "Hand Sanitizer", star: 10, mall: 10.2 },
+  { sub: "Obat-obatan & Alat Kesehatan", jenis: "Obat Bebas (OTC), Obat Tradisional, Timbangan & Alat Ukur Kadar Lemak, Stetoskop, Obat Pereda Nyeri, Alat Laboratorium, Sarung Tangan & Masker Medis, Alat Medis Lainnya, Plester & Perban, Alat P3K, Salep & Krim, Antiseptik & Disinfektan, P3K Lainnya, Obat Resep", star: 9.5, mall: 7.7 },
+  { sub: "Perawatan Diri", jenis: "Alat Pijat & Terapi, Popok Dewasa, Perawatan Telinga, Cairan Lensa & Obat Tetes Mata", star: 9.5, mall: 7.7 },
+  { sub: "Kesehatan Seksual", jenis: "Kondom, Pelumas, Penunjang Performa, Kesehatan Seksual Lainnya", star: 9, mall: 7.7 },
+  { sub: "Obat-obatan & Alat Kesehatan", jenis: "Alat Ukur Tekanan Darah, Alat Ukur Gula Darah, Oximeter, Termometer, Alat Tes & Monitor Lainnya, Alat Bantu Jalan, Kursi Roda, Alat Penopang Tubuh, Alat Bantu Dengar, Alat Bantu Cedera & Disabilitas Lainnya, Perawatan Hidung & Pernafasan", star: 9, mall: 7.2 },
+  { sub: "Perawatan Diri", jenis: "Anti Nyamuk & Serangga, Sikat Gigi, Sikat Gigi Elektrik, Pasta Gigi, Dental Floss, Obat Kumur, Perawatan Gigi Palsu, Pemutih Gigi, Alat Ortodontik, Kesehatan Mulut Lainnya, Pembalut & Panty Liner, Tampon, Tes Kehamilan & Kesuburan, Menstrual Cup, Pembersih Kewanitaan, Cream Kewanitaan, Kewanitaan Lainnya, Perawatan Diri Lainnya, Lensa Kontak, Kesehatan Mata Lainnya", star: 9, mall: 7.2 },
+  { sub: "Suplemen Makanan", jenis: "Diet & Detoks, Suplemen Kecantikan, Kebugaran, Kesejahteraan, Suplemen Makanan Lainnya", star: 9, mall: 7.2 },
+  { sub: "Kesehatan Lainnya", jenis: "Kesehatan Lainnya", star: 9, mall: 7.2 },
+  { sub: "Makanan Ringan", jenis: "Biskuit, Kue, & Wafer, Keripik & Kerupuk, Biji-bijian, Popcorn, Rumput Laut, Kacang, Puding, Jeli, & Marshmallow, Dendeng, Buah Kering, Snack Seafood, Makanan Ringan Kering Lainnya, Abon, Makanan Ringan Lainnya", star: 10, mall: 10.2 },
+  { sub: "Makanan Ringan", jenis: "Permen, Cokelat", star: 9.5, mall: 10.2 },
+  { sub: "Bahan Pokok", jenis: "Buah Kaleng, Daging Kaleng, Seafood Kaleng, Sayur Kaleng, Sup Kaleng, Makanan Kaleng Lainnya", star: 9.5, mall: 10.2 },
+  { sub: "Minuman", jenis: "Kopi, Teh, Minuman Cokelat, Minuman Energi & Isotonik, Air Mineral, Jus & Sirup, Cordial & Sirup, Minuman Bersoda, Minuman Bubuk Instan, Minuman Pencuci Mulut, Minuman Tradisional & Herbal, Topping Minuman, Susu Non-Dairy, Minuman Lainnya", star: 9.5, mall: 10.2 },
+  { sub: "Minuman Alkohol", jenis: "Bir & Cider, Wine & Champagne, Liquor & Spirits, Sake, Soju, & Umeshu, Minuman Alkohol Lainnya", star: 9.5, mall: 10.2 },
+  { sub: "Set Hadiah & Hampers", jenis: "Set Hadiah & Hampers", star: 9.5, mall: 10.2 },
+  { sub: "Makanan Instan", jenis: "Makanan Siap Saji, Nasi & Bubur Instan, Hotpot Instan, Mie & Pasta Instan, Makanan Instan Lainnya", star: 9, mall: 7.2 },
+  { sub: "Roti & Kue", jenis: "Roti, Kue & Pie, Pastry, Roti & Kue Lainnya", star: 9, mall: 10.2 },
+  { sub: "Susu & Olahan", jenis: "Susu Segar, Susu UHT, Susu Kental Manis & Evaporasi, Susu Bubuk, Yoghurt, Krimer, Mentega & Margarin, Keju, Tahu, Susu & Olahan Lainnya, Susu Lainnya", star: 8.25, mall: 10.2 },
+  { sub: "Bahan Baking", jenis: "Tepung Premix Instan, Tepung, Penyedap Kue, Baking Powder & Soda Kue, Bahan Baking Lainnya, Pewarna Makanan, Bahan Dekorasi Kue", star: 6.75, mall: 6.2 },
+  { sub: "Bahan Pokok", jenis: "Biji-bijian & Kacang-kacangan, Seafood Kering, Makanan Herbal & Tradisional, Mie, Beras, Pasta, Acar Sayuran, Makanan Kering Lainnya, Bahan Pokok Lainnya", star: 6.75, mall: 6.2 },
+  { sub: "Kebutuhan Memasak", jenis: "Minyak, Lada, Garam, Rempah-rempah, Kecap & Saus Lainnya, Dressing, Saus Cabai & Sambal, Cuka, Anggur Masak, Gula, Pemanis, Penambah Rasa, Tepung Bumbu, Bumbu Masak Lainnya, Kebutuhan Memasak Lainnya, Kaldu, Saus, & Sup Instan, Bumbu Masak Instan", star: 6.75, mall: 6.2 },
+  { sub: "Makanan Segar & Beku", jenis: "Daging Sapi, Daging Ayam, Daging Babi, Daging Kambing, Ikan, Udang, Kepiting, Daging Vegetarian, Kol & Kubis, Rempah Segar, Sayuran Daun, Terong & Labu, Brokoli & Kembang Kol, Cabai & Paprika, Bawang & Jahe, Kacang-kacangan & Jagung, Umbi-umbian & Sayuran Batang, Kecambah, Sayuran Salad, Sayur Potong & Paket Aneka Sayur, Sayuran Lainnya, Apel & Pir, Pisang, Buah Beri, Jeruk, Lemon & Limau, Anggur, Melon & Semangka, Buah Berbiji Tengah (Alpukat, Kurma, Ceri, dll), Buah Tropis & Eksotis, Buah Potong & Paket Aneka Buah, Buah Lainnya, Jamur, Makanan Beku Olahan, Daging & Seafood Beku, Daging Lainnya, Makanan Segar & Beku Lainnya, Seafood Lainnya", star: 6.75, mall: 6.2 },
+  { sub: "Menu Sarapan", jenis: "Madu & Olesan, Selai & Olesan, Sereal, Granola, & Oat, Bar Sereal, Menu Sarapan Lainnya", star: 6.75, mall: 10.2 },
+  { sub: "Susu & Olahan", jenis: "Es Krim", star: 6.75, mall: 9.95 },
+  { sub: "Susu & Olahan", jenis: "Telur", star: 6.5, mall: 6.2 },
+  { sub: "Makanan & Minuman Lainnya", jenis: "Makanan & Minuman Lainnya", star: 9.5, mall: 10.2 },
+  { sub: "Alat Kecantikan", jenis: "Aksesoris Make Up Lainnya, Kapas, Tas Make Up, Kaca / Cermin, Pembersih Make Up Brush, Make Up Brush, Make Up Sponge & Applicator, Penjepit Bulu Mata, Eyebrow Template, Bulu Mata Palsu, Skot Mata, Rautan, Facial Steamer, Alat Pelangsing & Pijat Wajah, Alat Pembersih Wajah, Alat Perawatan Wajah Lainnya, Alat Pelangsing Tubuh, Alat Penghilang Bulu Rambut, Sisir, Hair Dryer, Peralatan Styling Rambut, Alat Styling Heatless, Alat Rambut Lainnya, Alat Kecantikan Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Kosmetik", jenis: "Make Up Base & Primer, Foundation, BB & CC Cream, Bedak, Concealer & Corrector, Bronzer, Contour & Highlighter, Setting & Finishing Spray, Blush, Kosmetik Wajah Lainnya, Eyeshadow, Primer Mata, Eyeliner, Maskara, Eyebrow, Kosmetik Mata Lainnya, Lipstik, Lip Gloss, Lip Liner, Lip Tint, Lip Plumper, Kosmetik Bibir Lainnya, Pembersih Make Up, Kosmetik Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Paket & Set Kecantikan", jenis: "Paket & Set Kecantikan", star: 8.25, mall: 9.95 },
+  { sub: "Parfum & Wewangian", jenis: "Parfum & Wewangian", star: 8.25, mall: 9.95 },
+  { sub: "Perawatan Pria", jenis: "Perawatan Tubuh, Pembersih Wajah, Pelembab & Treatment, Perawatan Setelah Bercukur, Cream, Foam & Gel, Pisau Cukur, Alat Cukur, Sikat Cukur, Trimmers, Gunting & Groomer Multi-fungsi, Aksesoris Cukur, Perawatan Rambut, Perawatan Pria Lainnya, Perawatan Wajah Lainnya, Shaving & Grooming Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Perawatan Rambut", jenis: "Shampo, Pewarna Rambut, Treatment Rambut, Kondisioner Rambut dan Kulit Kepala, Hair Styling, Perawatan Rambut Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Perawatan Tangan, Kaki & Kuku", jenis: "Masker Tangan, Lotion, Cream & Scrub, Sabun Cuci Tangan, Perawatan Tangan Lainnya, Deodoran Kaki, Masker Kaki, Lotion, Cream & Scrub, Perawatan Kaki Lainnya, Base & Top Coat, Cat Kuku, Pembersih Cat Kuku, Treatment Kuku, Kuku Palsu, Nail Art & Sticker, Alat & Mesin Manicure, Perawatan Kuku Lainnya, Perawatan Tangan, Kaki & Kuku Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Perawatan Tubuh", jenis: "Sabun Mandi, Scrub & Peel Tubuh, Masker Tubuh, Minyak Tubuh, Body Cream, Body Lotion & Body Butter, Deodoran, Minyak Pijat, Cream & Wax Penghilang Bulu Rambut, Sunscreen & Aftersun Tubuh, Tanning Oil & Self Tanners, Perawatan Payudara, Perawatan Tubuh Lainnya, Sun Care Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Perawatan Wajah", jenis: "Pembersih Wajah, Toner, Pelembab Wajah, Minyak Wajah, Facial Mist, Serum & Essence Wajah, Scrub & Peel Wajah, Masker Wajah, Sunscreen Wajah, Perawatan Wajah After Sun, Kertas Minyak, Treatment Jerawat, Perawatan Wajah Lainnya, Cream Mata, Masker Mata, Serum Alis & Bulu Mata, Treatment Mata Lainnya, Pelembab Bibir, Scrub & Exfoliator Bibir, Masker Bibir, Treatment Bibir Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Perawatan & Kecantikan Lainnya", jenis: "Perawatan & Kecantikan Lainnya", star: 8.25, mall: 9.95 },
+  { sub: "Media Player", jenis: "MP3 & MP4 Player, CD, DVD, & Blu-ray Player, Voice Recorders, Radio & Pemutar Kaset, Media Player Lainnya", star: 9.5, mall: 7.7 },
+  { sub: "Amplifier & Mixer", jenis: "Amplifier & Mixer", star: 9, mall: 7.2 },
+  { sub: "Kabel & Konverter Audio & Video", jenis: "Kabel & Konverter Audio & Video", star: 9, mall: 9.95 },
+  { sub: "Mikrofon & Aksesoris", jenis: "Mikrofon & Aksesoris", star: 9, mall: 7.2 },
+  { sub: "Perangkat Audio & Speaker", jenis: "Speaker, Home Theater & Karaoke, AV Receiver, Perangkat Audio & Speaker Lainnya", star: 9, mall: 7.2 },
+  { sub: "Earphone, Headphone, & Headset", jenis: "Earphone, Headphone, & Headset", star: 6.75, mall: 7.2 },
+  { sub: "Audio Lainnya", jenis: "Audio Lainnya", star: 9, mall: 7.2 },
+  { sub: "Kelistrikan", jenis: "Stop Kontak & Sambungan Kabel, Pengaman Stop Kontak, Penghemat Listrik, Bel, Saklar, Alarm, Anti Petir, Kelistrikan Lainnya", star: 10, mall: 10.2 },
+  { sub: "Baterai", jenis: "Baterai", star: 9.5, mall: 7.7 },
+  { sub: "Peralatan Listrik Besar", jenis: "Water Heater", star: 9.5, mall: 7.7 },
+  { sub: "Peralatan Listrik Kecil", jenis: "Foot Bath & Spa", star: 9.5, mall: 10.2 },
+  { sub: "Peralatan Listrik Besar", jenis: "Pengering Sepatu, Penghangat Ruangan, Peralatan Listrik Besar Lainnya", star: 9, mall: 7.2 },
+  { sub: "Peralatan Listrik Kecil", jenis: "Flosser Elektrik, Telepon Kabel, Telepon Wireless, Mesin Fax, Telepon Lainnya, Perlengkapan Listrik Kecil Lainnya", star: 9, mall: 7.2 },
+  { sub: "Remot Kontrol", jenis: "Remot Kontrol", star: 9, mall: 7.2 },
+  { sub: "Rokok Elektronik & Shisha", jenis: "Pods, Mods, & Hookah, Liquid & Perasa Rokok Elektronik/Shisha, Aksesoris Rokok Elektronik/Shisha, Perlengkapan Rokok Elektronik/Shisha, Rokok Elektronik Lainnya", star: 9, mall: 7.2 },
+  { sub: "Peralatan Listrik Besar", jenis: "Mesin Cuci, Pengering Pakaian, Mesin Cuci & Pengering Lainnya, AC, AC Portable, Kipas Angin, Pendingin Ruangan Lainnya", star: 6.5, mall: 7.2 },
+  { sub: "Peralatan Listrik Kecil", jenis: "Mesin Jahit & Aksesoris, Setrika & Mesin Uap, Purifier, Dehumidifier, Purifier & Humidifier Lainnya, Penyedot Debu & Peralatan Perawatan Lantai", star: 6.5, mall: 6.2 },
+  { sub: "Perangkat Dapur", jenis: "Dispenser & Filter Air, Kompor & Regulator Gas, Pemanas Air, Kulkas Wine, Juicer, Blender & Mesin Kacang Kedelai, Mesin Kopi & Aksesoris, Mixer, Dishwashers, Air Fryer, Deep Fryer, Microwave, Oven, Pemanggang Roti, Food Processor & Penggiling Daging, Alat Masak Serbaguna, Panci Presto, Slow Cooker & Mesin Sous Vide, Penanak Nasi, Pembuat Waffle & Crepe, Perebus Telur, Pembuat Roti, Pembuat Takoyaki, Pembuat Dessert, Pembuat Soda, Peralatan Masak Khusus Lainnya, Kulkas, Freezer, Penghisap Asap Dapur, Perangkat Dapur Lainnya", star: 6.5, mall: 7.2 },
+  { sub: "TV & Aksesoris", jenis: "TV, Antena TV, TV Box & Receiver TV, Bracket TV, TV & Aksesoris Lainnya", star: 6.5, mall: 7.2 },
+  { sub: "Proyektor & Aksesoris", jenis: "Proyektor & Layar Proyektor, Pointer, Proyektor & Aksesoris Lainnya", star: 5.25, mall: 4.2 },
+  { sub: "Elektronik Lainnya", jenis: "Elektronik Lainnya", star: 9, mall: 7.2 },
+  { sub: "Konsol Game", jenis: "Playstation, Xbox, Wii, Nintendo 3DS & DS, Gameboy, Switch, PS Vita, PSP, Konsol Game Lainnya", star: 9.5, mall: 7.7 },
+  { sub: "Video Game", jenis: "Playstation, Xbox, Wii, Nintendo 3DS & DS, Gameboy, Switch, PS Vita, PSP, Game PC, Video Game Lainnya", star: 9.5, mall: 7.7 },
+  { sub: "Aksesoris Konsol", jenis: "Aksesoris Konsol", star: 9, mall: 7.2 },
+  { sub: "Gaming & Konsol Lainnya", jenis: "Gaming & Konsol Lainnya", star: 9, mall: 7.2 },
+  { sub: "Aksesoris", jenis: "Tongsis, Tomsis, Flash & Lampu Selfie Handphone, Aksesoris Selfie Lainnya, Lensa Tambahan Handphone, Lazypod, Phone Holder, Tali & Gantungan Handphone, Pouch Handphone, Aksesoris Lainnya, Casing, Penggulung, & Pengikat Kabel, Travel Adaptor, Kabel & Adaptor Handphone, Charger, Charger Docking, Kabel, Charger & Adaptor Lainnya, Casing & Skin Tablet, Casing & Skin Handphone, Pelindung Layar Handphone, Casing & Skin Lainnya, Casing & Skin Earphone", star: 10, mall: 10.2 },
+  { sub: "Perangkat Wearable", jenis: "Perangkat VR", star: 10, mall: 10.2 },
+  { sub: "Aksesoris", jenis: "Aksesoris Perangkat Wearable, Kipas USB, Stylus, Baterai, Powerbank, Powercase, Powerbank & Baterai Lainnya", star: 9.5, mall: 7.7 },
+  { sub: "Perangkat Wearable", jenis: "Smartwatch & Fitness Tracker, Pelacak GPS, Perangkat Wearable Lainnya", star: 9.5, mall: 7.7 },
+  { sub: "Aksesoris", jenis: "Alat Casting, Kartu Memori", star: 9, mall: 7.2 },
+  { sub: "Kartu Perdana", jenis: "Kartu Perdana", star: 9, mall: 7.2 },
+  { sub: "Walkie Talkie", jenis: "Walkie Talkie", star: 9, mall: 7.2 },
+  { sub: "Aksesoris", jenis: "Modem, USB & Lampu Handphone", star: 6.75, mall: 7.7 },
+  { sub: "Handphone", jenis: "Handphone", star: 5.25, mall: 4.7 },
+  { sub: "Tablet", jenis: "Tablet", star: 5.25, mall: 4.7 },
+  { sub: "Handphone & Aksesoris Lainnya", jenis: "Handphone & Aksesoris Lainnya", star: 10, mall: 10.2 },
+  { sub: "Aksesoris Kamera", jenis: "Lighting & Perlengkapan Studio Foto, Roll Film & Kertas Foto, Printer Foto, Charger Baterai, Baterai & Battery Grip, Tripod, Monopod, & Aksesoris, Aksesoris Kamera Lainnya, Gimbal & Stabilizer", star: 9.5, mall: 10.2 },
+  { sub: "Kamera Keamanan", jenis: "Kamera CCTV, DVR, Kamera Dummy, Kamera Pengintai, Kamera Keamanan Lainnya", star: 9.5, mall: 7.7 },
+  { sub: "Perawatan Kamera", jenis: "Dry Box & Cabinet, Cleaning Kit, Silica Gel, Blower, Lenspen & Brush, Perawatan Kamera Lainnya", star: 9.5, mall: 7.7 },
+  { sub: "Aksesoris Drone", jenis: "Aksesoris Drone", star: 6.5, mall: 7.2 },
+  { sub: "Aksesoris Kamera", jenis: "Flash, Flash Trigger, Flash Diffuser, Aksesoris Flash Lainnya, Tas & Casing Kamera", star: 6.5, mall: 10.2 },
+  { sub: "Aksesoris Lensa", jenis: "Mount & Adaptor Lensa, Cap Lensa, Filter Lensa, Hood Lensa, Aksesoris Lensa Lainnya", star: 6.5, mall: 7.2 },
+  { sub: "Drone", jenis: "Drone", star: 6.5, mall: 7.2 },
+  { sub: "Kamera", jenis: "Kamera Pocket, Kamera Mirrorless, Kamera Action, Camcorder, Kamera Instan, Kamera Analog, DSLR, Kamera Lainnya", star: 6.5, mall: 7.2 },
+  { sub: "Lensa", jenis: "Lensa", star: 6.5, mall: 7.2 },
+  { sub: "Kamera & Drone Lainnya", jenis: "Kamera & Drone Lainnya", star: 9.5, mall: 10.2 },
+  { sub: "Aksesoris Desktop & Laptop", jenis: "USB HUB & Card Reader, Webcam, Pelindung Laptop & Skin Laptop, Cooling Pad, Meja & Stand Laptop, Pelindung Keyboard & Trackpad, Baterai Laptop, Charger & Adaptor Laptop, Perangkat Video Conference, Aksesoris Desktop & Laptop Lainnya, Mouse Pad", star: 6.75, mall: 10.2 },
+  { sub: "Keyboard & Mouse", jenis: "Mouse, Keyboard, Drawing Tablet, Keyboard & Mouse Lainnya", star: 6.75, mall: 7.2 },
+  { sub: "Komponen Network", jenis: "Modem & Router Wireless, Repeater, Wireless Adapter & Kartu Network, Powerline Adapter, Switch Internet & PoE, Kabel Network & Konektor, KVM Switch, Print Server, Komponen Network Lainnya", star: 6.75, mall: 7.7 },
+  { sub: "Software", jenis: "Software", star: 6.75, mall: 10.2 },
+  { sub: "Komponen Desktop & Laptop", jenis: "Sound Card", star: 6.5, mall: 4.7 },
+  { sub: "Desktop", jenis: "PC Desktop, PC Mini, Server PC, All-in-One Desktop, Desktop Lainnya", star: 5.25, mall: 4.2 },
+  { sub: "Komponen Desktop & Laptop", jenis: "Fan & Heatsink, Processor, Motherboard, VGA Card, Thermal Paste, Power Supply, Memory RAM, UPS & Stabilizer, Casing Komputer, Optical Drive, Komponen Desktop & Laptop Lainnya", star: 5.25, mall: 4.2 },
+  { sub: "Laptop", jenis: "Laptop", star: 5.25, mall: 4.2 },
+  { sub: "Monitor", jenis: "Monitor", star: 5.25, mall: 4.2 },
+  { sub: "Penyimpanan Data", jenis: "SSD, Hard Disk, Network Attached Storage (NAS), Flashdisk & Flashdisk OTG, Casing Hard Disk & Docking, Compact Disc (CD), Penyimpanan Data Lainnya", star: 5.25, mall: 4.2 },
+  { sub: "Peralatan Kantor", jenis: "Mesin Ketik, Mesin Absensi, Penghancur Kertas, Penghitung Uang, Peralatan Kantor Lainnya", star: 5.25, mall: 4.2 },
+  { sub: "Printer & Scanner", jenis: "Printer, Scanner & Mesin Fotokopi, Printer Thermal & Barcode, Tinta Printer, 3D Printer, Printer & Scanner Lainnya", star: 5.25, mall: 4.2 },
+  { sub: "Komputer & Aksesoris Lainnya", jenis: "Komputer & Aksesoris Lainnya", star: 6.75, mall: 10.2 },
+  { sub: "Perlengkapan Menggambar", jenis: "Pensil Warna, Krayon & Pastel, Cat Air & Cat Poster, Cat Minyak, Cat Akrilik, Kuas Lukis, Palet Lukis, Kanvas Lukis & Easel, Buku Gambar & Sketsa, Perlengkapan Menggambar Lainnya", star: 10, mall: 11.7 },
+  { sub: "Pembungkus Kado & Kemasan", jenis: "Bubble Wrap", star: 9.5, mall: 7.7 },
+  { sub: "Perlengkapan Sekolah & Kantor", jenis: "Kalkulator, Pisau Ukir & Cutter, Tali & Selotip, Lem, Printer Label, Lanyard & Name Tag, Klip Kertas, Push Pin, & Paku Payung, Pembolong Kertas, Gunting, Stempel & Bak Stempel, Stapler & Staples, Kalender, Folder, Organizer Kertas, & Aksesoris", star: 9.5, mall: 7.7 },
+  { sub: "Alat Tulis", jenis: "Pulpen & Tinta, Pensil, Penghapus & Tipe X, Spidol, Highlighter, Alat Tulis Lainnya", star: 9, mall: 7.2 },
+  { sub: "Buku Tulis & Kertas", jenis: "Pembatas Buku, Sampul Buku, Kertas Termal & Continuous Paper, Kertas Print & Fotocopy, Kertas Binder, Memo & Sticky Notes, Art Paper & Art Board, Notebook & Notepad, Label & Stiker, Buku Tulis & Kertas Lainnya", star: 9, mall: 7.2 },
+  { sub: "Pembungkus Kado & Kemasan", jenis: "Kertas Kado, Kotak Kado, Tas Kado, Pita Kado, Kardus, Bungkus Kado Lainnya", star: 9, mall: 7.2 },
+  { sub: "Perlengkapan Sekolah & Kantor", jenis: "Papan Tulis & Papan Jalan, Penggaris, Busur Derajat, & Stensil, Rautan, Tempat Pensil, Perlengkapan Sekolah & Kantor Lainnya", star: 9, mall: 7.2 },
+  { sub: "Surat-Menyurat", jenis: "Amplop & Angpau, Kartu Pos, Materai & Perangko, Surat-Menyurat Lainnya", star: 9, mall: 7.2 },
+  { sub: "Buku & Alat Tulis Lainnya", jenis: "Buku & Alat Tulis Lainnya", star: 10, mall: 11.7 },
+  { sub: "Majalah & Koran", jenis: "Bisnis, Gaya Hidup, Remaja, Majalah & Koran Lainnya", star: 10, mall: 11.7 },
+  { sub: "Buku Bacaan", jenis: "Komik, Buku Audio, Buku Bacaan Lainnya", star: 9.5, mall: 7.7 },
+  { sub: "Buku Bacaan", jenis: "Buku Anak-Anak, Stiker & Buku Mewarnai, Pertanian, Kehutanan, & Pertanian, Kehutanan, & Perikanan, Kamus, Sains & Matematika, Kedokteran, Pendidikan, Seni, Desain, & Fotografi, Hobi, Musik, Buku Resep & Masak, Kesehatan, Kebugaran, & Diet, Wisata & Turisme, Parenting & Keluarga, Politik, Hukum, & Ilmu Sosial, Biografi & Memoar, Sejarah & Budaya, Agama & Filsafat, Psikologi & Hubungan, Pengembangan Diri & Karir, Bisnis & Investasi, Komputer & Teknologi, Literatur Klasik, Fantasi, Action, Crime, & Thrillers, Romansa", star: 9, mall: 7.2 },
+  { sub: "E-Book", jenis: "E-Book", star: 9, mall: 7.2 },
+  { sub: "Buku Bacaan", jenis: "Buku Bayi", star: 8.25, mall: 8.25 },
+  { sub: "Buku & Majalah Lainnya", jenis: "Buku & Majalah Lainnya", star: 9.5, mall: 7.7 },
+  { sub: "Aksesoris Hewan Peliharaan", jenis: "Mangkuk & Feeder, Perlengkapan Travelling, Kalung, Tali, Harness & Brangus, Stick & Chaser, Chew, Tulang & Bola, Frisbee, Mainan Anjing & Kucing Lainnya, Mainan Hewan Peliharaan Kecil, Mainan Burung, Mainan Lainnya, Tempat Tidur & Matras, Rumah, Habitat & Aksesoris, Kandang & Crate, Scratching Pad & Post, Kebutuhan Akuarium, Furniture Hewan Lainnya, Aksesoris Hewan Peliharaan Lainnya", star: 9.5, mall: 7.7 },
+  { sub: "Grooming Hewan", jenis: "Perawatan Rambut, Perawatan Mulut, Perawatan Kuku, Grooming Hewan Lainnya", star: 9.5, mall: 7.7 },
+  { sub: "Litter & Toilet", jenis: "Litter Box Kucing, Tempat Tidur & Litter Hewan Peliharaan Kecil, Popok, Training Pad & Tray Anjing, Plastik & Sekop Kotoran, Litter & Toilet Lainnya", star: 9.5, mall: 7.7 },
+  { sub: "Makanan Hewan", jenis: "Makanan Anjing, Cemilan Anjing, Makanan Kucing, Snack Kucing, Makanan Hewan Peliharaan Kecil, Snack Hewan Peliharaan Kecil, Makanan Hewan Air, Pakan Burung, Makanan Reptil, Makanan Hewan Lainnya", star: 9.5, mall: 7.7 },
+  { sub: "Pakaian & Aksesoris Hewan", jenis: "Pakaian Hewan, Perlengkapan Hujan, Sepatu Boot, Kaos Kaki & Pelindung Kaki Hewan, Aksesoris Leher, Kacamata, Aksesoris Rambut, Topi, Pakaian & Aksesoris Hewan Lainnya", star: 9.5, mall: 7.7 },
+  { sub: "Perawatan Kesehatan Hewan", jenis: "Anti Kutu, Obat, Perawatan Kesehatan Hewan Lainnya, Vitamin & Suplemen", star: 9.5, mall: 7.7 },
+  { sub: "Hewan Peliharaan Lainnya", jenis: "Hewan Peliharaan Lainnya", star: 9.5, mall: 7.7 },
+  { sub: "Alat & Aksesoris Musik", jenis: "Keyboard & Piano, Alat Musik Perkusi, Alat Musik Tiup, Ukulele, Gitar & Gitar Bass, Aksesoris Musik, Alat & Aksesoris Musik Lainnnya, Alat Musik Petik Lainnya", star: 9.5, mall: 7.7 },
+  { sub: "Album Foto", jenis: "Album Foto", star: 9.5, mall: 7.7 },
+  { sub: "CD, DVD & Bluray", jenis: "CD, DVD & Bluray", star: 9.5, mall: 7.7 },
+  { sub: "Koleksi", jenis: "Action Figure, Patung, Mecha Model & Diecast, Vehicle Model & Diecast, Batu Akik & Alam, Koleksi Penggemar, Koleksi Olahraga, Koleksi Anime & Manga, Koin & Uang Kertas, Koleksi Lainnya", star: 9.5, mall: 7.7 },
+  { sub: "Mainan & Games", jenis: "Dadu, Board Game & Mainan Kartu, Mainan Sulap, Mainan Prank, Kubus Rubik, Gangsing, Kendama, Yo-yo, Mainan & Aksesoris Remote Control, Mainan Kapsul, Mainan & Games Lainnya", star: 9.5, mall: 7.7 },
+  { sub: "Perlengkapan Menjahit", jenis: "Perlengkapan Menjahit", star: 9.5, mall: 7.7 },
+  { sub: "Piringan Hitam", jenis: "Piringan Hitam", star: 9.5, mall: 7.7 },
+  { sub: "Souvenir & Hadiah", jenis: "Kipas Tangan, Gantungan Kunci, Celengan, Magnet Kulkas, Souvenir Lainnya", star: 9, mall: 10.45 },
+  { sub: "Hobi & Koleksi Lainnya", jenis: "Hobi & Koleksi Lainnya", star: 9.5, mall: 7.7 },
+  { sub: "Suku Cadang Mobil", jenis: "Bodi, Rangka, & Bemper Mobil, Wiper & Penyembrok Wiper Mobil, Knalpot Mobil, Roda, Velg, & Aksesoris, Ban Mobil & Aksesoris, Shock, Strutbar, & Suspensi Mobil, Radiator & Sistem Pendingin Mobil, Rantai, Transmisi, & Kopling, Bearing Roda & Seal Mobil, Piston Mobil, Filter Udara, Filter Oli, Sistem Pengereman Mobil, Fan Belt, Selang, & Pulley Mobil, Kumparan Pengapian, Busi, Aki & Aksesoris, Lampu Mobil, Sistem Bahan Bakar, Suku Cadang Mobil Lainnya, Suku Cadang Mesin Lainnya, Kelistrikan Lainnya, Pengapian Lainnya", star: 9.5, mall: 10.45 },
+  { sub: "Oli & Pelumas Kendaraan", jenis: "Oli, Aditif & Penghemat Bahan Bakar, Gemuk & Pelumas, Coolant, Pelumas Rem, Pelumas Transmisi, Perawatan Kendaraan Lainnya, Cairan Otomotif Lainnya", star: 9, mall: 10.45 },
+  { sub: "Aksesoris Eksterior Mobil", jenis: "Hiasan Mobil, Antena Mobil, Sarung Mobil, Stiker, Logo, & Emblem Mobil, Karpet Lumpur, Sill Plate Mobil, Talang Air, Klakson & Aksesoris, Spion & Aksesoris, Aksesoris Plat Nomor Mobil, Aksesoris Eksterior Mobil Lainnya", star: 8.25, mall: 10.45 },
+  { sub: "Aksesoris Interior Mobil", jenis: "Navigasi & AV Receiver, Amplifier, Speaker, & Subwoofer, Organizer & Kompartemen Mobil, Parfum Mobil, Karpet Mobil, Penyangga Leher & Punggung, Matras Mobil, Setir & Sarung Setir Mobil, Jok & Sarung Jok Mobil, Holder Handphone, Pengisi Daya USB & Bluetooth Transmitter, Pedal & Stik Persneling, Sunshield & Pelindung Dashboard, Kunci Stir, Kamera Parkir, HUD, Speedometer, & Gauge, Aksesoris Interior Mobil Lainnya", star: 8.25, mall: 10.45 },
+  { sub: "Gantungan & Sarung Kunci Kendaraan", jenis: "Gantungan & Sarung Kunci Kendaraan", star: 8.25, mall: 10.45 },
+  { sub: "Perawatan Kendaraan", jenis: "Sabun Cuci & Wax, Pembersih Kaca & Anti-Air, Perawatan Interior, Perawatan Ban & Velg, Poles, Coating, & Sealant Mobil, Perawatan Kendaraan Lainnya", star: 8.25, mall: 10.45 },
+  { sub: "Perkakas & Perlengkapan Kendaraan", jenis: "Peralatan Uji, Diagnosa, & Servis, Pengukur Tekanan Udara Ban, Perkakas & Perlengkapan Kendaraan Lainnya", star: 8.25, mall: 10.45 },
+  { sub: "Mobil", jenis: "Mobil", star: 2.5, mall: 2.5 },
+  { sub: "Mobil Lainnya", jenis: "Mobil Lainnya", star: 8.25, mall: 10.45 },
+  { sub: "Aksesoris Olahraga & Aktivitas Outdoor", jenis: "Payung, Pelindung Mulut & Sport Tape, Stopwatch & Pedometer, Tas Sepatu, Gelang Olahraga, Ikat Kepala Olahraga, Topi Olahraga & Aktivitas Outdoor, Tas Anti Air, Alat Training, Alat Pelindung Gym, Aksesoris Olahraga & Aktivitas Outdoor Lainnya", star: 10, mall: 11.7 },
+  { sub: "Alat Rekreasi Olahraga & Aktivitas Outdoor", jenis: "Sepeda, Komponen & Aksesoris Sepeda, Helm Sepeda, Bersepeda Lainnya, Alat Masak Camping, Lampu & Senter Camping, Aksesoris Tenda, Sleeping Bag, Teropong, Monokuler, & Teleskop, Kompas, Pisau Camping & Peralatan Survival, Tempat Tidur Gantung, Tongkat Hiking, Matras & Keranjang Piknik, Camping & Hiking Lainnya, Panjat Tebing, Busur Panah, Anak Panah, Panahan Lainnya, Bola Kaki, Sarung Tangan & Deker, Tiang Gawang & Net, Sepak Bola, Futsal, & Sepak Takraw Lainnya, Bola Basket, Ring Basket, Basket Lainnya, Bola Voli, Net Voli, Voli Lainnya, Raket Bulu Tangkis, Kok Bulu Tangkis, Net Bulu Tangkis, Bulu Tangkis Lainnya, Raket Tenis, Bola Tenis, Net Tenis, Tenis Lainnya, Bola Tenis Meja, Bet Tenis Meja, Net Tenis Meja, Tenis Meja Lainnya, Samsak & Bantalan Tinju, Sabuk Bela Diri, Sarung Tangan, Hand Wrap, & Helm, Tinju & Bela Diri Lainnya, Bola Golf, Stik Golf, Alat Pelindung & Training, Tas Golf, Golf Lainnya, Baseball & Softball, Squash, Rugbi, Billiard, Selancar & Wakeboard, Ice Skating & Olahraga Musim Dingin, Topi Renang, Kacamata Renang, Papan Pelampung, Senter Diving, Masker Diving, Kaki Katak, Jaket Pelampung, Diving & Renang Lainnya, Boating, Matras Yoga, Balok, Ring, & Foam Roller Yoga, Resistance Band, Yoga & Pilates Lainnya, Latihan Beban, Tali Skipping, Bola Gym, Alat Fitness, Ab Roller, Pull Up & Push Up Bar, Fitness Lainnya, Dart, Alat Rekreasi Olahraga & Aktivitas Outdoor Lainnya, Kail Pancing, Joran & Gulungan Pancing, Alat Pelacak Ikan, Senar Pancing, Umpan Pancing, Tas Pancing, Jaring Ikan, Alat Pancing Lainnya, Skateboard & Sepatu Roda, Skuter & Sepatu Roda Satu, Segway & Hoverboard, Helm & Alat Pelindung, Boardsport Lainnya, Piringan Pemutar Pinggang, Alat Olahraga Otot Tangan", star: 10, mall: 11.7 },
+  { sub: "Pakaian Olahraga & Aktivitas Outdoor", jenis: "Jaket Olahraga, Set Pakaian Olahraga & Aktivitas Outdoor, Atasan Olahraga, Jersey, Bawahan Olahraga, Celana Renang Pria, Bikini, Baju Renang Wanita, Rash Guard, Pakaian Renang Lainnya, Sports Bra, Pakaian Olahraga Anak, Pakaian Olahraga & Aktivitas Outdoor Lainnya", star: 10, mall: 11.7 },
+  { sub: "Sepatu Olahraga", jenis: "Sepatu Basket, Sepatu Lari, Sepatu Training, Sepatu Tenis, Sepatu Voli, Sepatu Bulu Tangkis, Sepatu Futsal, Sepatu Hiking, Sepatu Sepak Bola, Sepatu Olahraga Anak, Sepatu Olahraga Lainnya", star: 10, mall: 11.7 },
+  { sub: "Aksesoris Olahraga & Aktivitas Outdoor", jenis: "Jas Hujan", star: 8.25, mall: 10.45 },
+  { sub: "Olahraga & Outdoor Lainnya", jenis: "Olahraga & Outdoor Lainnya", star: 10, mall: 11.7 },
+  { sub: "Alat Pengaman", jenis: "Brankas, Pemadam Api, Perangkat Pintu & Gembok, Alat Pengaman Lainnya", star: 10, mall: 11.7 },
+  { sub: "Alat Pertukangan & Renovasi Rumah", jenis: "Perekat & Tape, Sarung Tangan, Kacamata, & Masker Pelindung, Bak Cuci Piring & Kran Air, Atap & Lantai, Cat & Pelapis Dinding, Pompa Air & Aksesoris, Pompa Udara & Aksesoris, Tangga, Troli, Tenda & Terpal, Material Konstruksi, Pintu & Jendela, Alat Pemeliharaan Rumah Lainnya, Tool Box, Kunci Set, Palu, Tang, Paku, Sekrup, & Fastener, Amplas, Mesin Amplas, & Aksesoris, Meteran, Meteran Jalan, Bor, Obeng & Aksesoris, Gergaji, Mesin Pemotong, & Gerinda, Pressure Washer, Power Generator, Electrical Tester & Multimeter, Pengukur Jarak, Kompresor Udara, Perlengkapan Las, Blower, Perkakas Lainnya", star: 10, mall: 11.7 },
+  { sub: "Dekorasi", jenis: "Tirai & Tirai Gulung, Bingkai Foto & Pajangan Dinding, Wallpaper & Stiker Dinding, Jam Dinding, Keset, Karpet & Tikar, Vas & Bejana, Lilin & Tempat Lilin, Cermin, Taplak Meja, Dekorasi Lainnya, Furniture & Pelindung Furniture", star: 10, mall: 11.7 },
+  { sub: "Furniture", jenis: "Bantal Sofa, Penahan Pintu, Rangka & Sandaran Tempat Tidur, Lemari Pakaian, Sofa, Lemari & Kabinet, Rak & Rak Gantung, Meja & Meja Tulis, Furniture Lainnya", star: 10, mall: 11.7 },
+  { sub: "Kamar Mandi", jenis: "Kloset & Alas Dudukan Kloset, Tempat Sikat Gigi & Dispenser Odol, Dispenser, Tempat, & Kotak Sabun, Rak & Kabinet Kamar Mandi, Bak Mandi & Bathtub, Handuk Mandi, Handuk Wajah & Lap Tangan, Handuk Kimono, Handuk Mandi & Kimono Lainnya, Kepala Shower & Spray Bidet, Sikat & Spons Badan, Tirai Shower, Tempat Duduk Mandi & Pispot, Pegangan Kamar Mandi, Shower Cap, Kamar Mandi Lainnya", star: 10, mall: 11.7 },
+  { sub: "Kamar Tidur", jenis: "Matras Pendingin, Pelindung Matras, Selimut, Bantal, Sprei, Sarung Bantal, & Sarung Guling, Matras, Kelambu, Guling, Kamar Tidur Lainnya", star: 10, mall: 11.7 },
+  { sub: "Organizer Rumah", jenis: "Gantungan, Box, Tas, & Keranjang Penyimpanan, Box Penyimpanan Sepatu, Pengait, Tas & Keranjang Laundry, Organizer Meja, Organizer Lemari Pakaian, Organizer Perhiasan, Tempat Tisu, Organizer Rumah Lainnya", star: 10, mall: 11.7 },
+  { sub: "Penghangat Tangan & Kantong Kompres", jenis: "Penghangat Tangan & Kantong Kompres", star: 10, mall: 11.7 },
+  { sub: "Pengharum Ruangan & Aromaterapi", jenis: "Diffuser, Humidifier, & Oil Burner, Pengharum Ruangan & Aromaterapi Lainnya", star: 10, mall: 11.7 },
+  { sub: "Peralatan Makan", jenis: "Jug, Pitcher, & Aksesoris, Kantong & Set Teh, Cangkir, Mug, & Gelas, Botol Minum & Aksesoris, Mangkuk, Piring, Alat Makan, Sedotan, Tudung Saji & Penutup Makanan, Tatakan Piring & Gelas, Peralatan Makan Lainnya", star: 10, mall: 11.7 },
+  { sub: "Perawatan Rumah", jenis: "Tali Jemuran & Rak Pengering, Sikat Pembersih, Sapu, Kemoceng, Kain Pel, Basin, Ember, & Gayung Air, Spons & Scouring Pad, Tempat Sampah, Kantong Plastik & Kantong Sampah, Lap", star: 10, mall: 11.7 },
+  { sub: "Perlengkapan Dapur", jenis: "Tempat Penyimpanan Makanan, Cling Wrap, Aluminium Foil, Peralatan Teh, Kopi, & Bartending, Rak Dapur, Celemek & Pelindung Tangan, Pembuka Tutup Kaleng & Botol, Korek Api & Pemantik, Timbangan Dapur, Perlengkapan Dapur Lainnya, Alat & Aksesoris Pemanggang, Alat & Dekorasi Baking, Penggorengan, Panci, Spatula & Capitan, Talenan, Pengocok Telur, Gelas & Sendok Takar, Saringan, Parutan & Peeler, Pisau & Gunting Dapur", star: 10, mall: 11.7 },
+  { sub: "Perlengkapan Keagamaan", jenis: "Perlengkapan Keagamaan", star: 10, mall: 11.7 },
+  { sub: "Taman", jenis: "Tanaman, Dekorasi Taman, Tanah & Media Tanam, Pupuk, Bibit & Umbi, Pot & Planter, Sistem Pengairan, Peralatan Berkebun, Taman Lainnya, Mesin Pemotong Rumput", star: 10, mall: 11.7 },
+  { sub: "Lampu", jenis: "Lampu", star: 9.5, mall: 7.7 },
+  { sub: "Dekorasi", jenis: "Bunga", star: 9, mall: 10.45 },
+  { sub: "Furniture", jenis: "Kursi & Bangku", star: 9, mall: 7.2 },
+  { sub: "Pengharum Ruangan & Aromaterapi", jenis: "Minyak Esensial, Pengharum Ruangan", star: 9, mall: 7.2 },
+  { sub: "Perawatan Rumah", jenis: "Pembasmi Hama & Gulma, Tisu & Tisu Kertas, Tisu Toilet, Pembersih, Pengharum Pakaian, Conditioner & Pelembut Pakaian, Detergen, Perawatan Rumah Lainnya, Perawatan Pakaian Lainnya", star: 9, mall: 11.7 },
+  { sub: "Perlengkapan Pesta", jenis: "Balon, Wooden Clip, Backdrop & Spanduk, Kartu Ucapan, Peralatan Makan Sekali Pakai, Topi & Topeng Pesta, Selempang/Sash, Perlengkapan Pesta Lainnya", star: 9, mall: 10.45 },
+  { sub: "Perlengkapan Dapur", jenis: "Sealer", star: 6.5, mall: 7.2 },
+  { sub: "Perlengkapan Rumah Lainnya", jenis: "Perlengkapan Rumah Lainnya", star: 10, mall: 11.7 },
+  { sub: "Aksesoris Sepeda Motor", jenis: "Karpet Motor, Speedometer, Odometer, & Gauge Motor, Sarung Motor, Stiker, Logo, & Emblem, Jok & Sarung Jok Motor, Spion Motor & Aksesoris, Kunci & Keamanan, Box Motor, Dudukan Handphone, Karpet Lumpur, Aksesoris Sepeda Motor Lainnya", star: 8.25, mall: 10.45 },
+  { sub: "Helm & Aksesoris Pengendara Motor", jenis: "Helm & Aksesoris Pengendara Motor", star: 8.25, mall: 10.45 },
+  { sub: "Suku Cadang Motor", jenis: "Radiator, Piston, CDI & ECU, Busi, Kumparan Pengapian, V-Belt, Filter Udara, Sistem Bahan Bakar, Sistem Pengereman, Shock, Strut, & Suspensi Motor, Rantai & Gir, Kopling, Bearing, Aki & Aksesoris, Klakson & Aksesoris, Kabel & Selang, Bodi & Rangka Motor, Knalpot Motor, Roda, Velg, & Aksesoris, Ban Motor & Aksesoris, Lampu Motor, Suku Cadang Motor Lainnya, Pengapian & Suku Cadang Mesin Lainnya, Rantai, Transmisi, & Kopling Lainnya", star: 8.25, mall: 10.45 },
+  { sub: "Sepeda Motor", jenis: "Sepeda Motor", star: 2.5, mall: 2.5 },
+  { sub: "Sepeda Motor Lainnya", jenis: "Sepeda Motor Lainnya", star: 8.25, mall: 10.45 },
+  { sub: "Belanja", jenis: "Ritel", star: 9.5, mall: 7.7 },
+  { sub: "Layanan", jenis: "Layanan", star: 9.5, mall: 7.7 },
+  { sub: "Listrik, Gas, & Air", jenis: "Listrik, Gas, & Air", star: 9.5, mall: 7.7 },
+  { sub: "Makanan & Minuman", jenis: "Dine-in & Takeaway", star: 9.5, mall: 7.7 },
+  { sub: "Shopee", jenis: "Shopee Official, Saldo Iklan Shopee", star: 9.5, mall: 7.7 },
+  { sub: "Streaming", jenis: "Streaming", star: 9.5, mall: 7.7 },
+  { sub: "Telco", jenis: "Data, Pulsa", star: 9.5, mall: 7.7 },
+  { sub: "Tiket Event", jenis: "Hiburan, Acara, Pameran, & Konferensi, Konser & Pertunjukan", star: 9.5, mall: 7.7 }
+];
+
+        const GOX_DATA = {
+  "Audio": ["Earphone, Headphone, & Headset","Amplifier & Mixer","Kabel & Konverter Audio & Video","Mikrofon & Aksesoris","Perangkat Audio & Speaker","Audio Lainnya","Media Player"],
+  "Elektronik": ["Proyektor & Aksesoris","Baterai","Peralatan Listrik Besar","Peralatan Listrik Kecil","Perangkat Dapur","Remot Kontrol","Rokok Elektronik & Shisha","TV & Aksesoris","Elektronik Lainnya","Kelistrikan","Flosser Elektrik"],
+  "Gaming & Konsol": ["Aksesoris Konsol","Konsol Game","Video Game","Gaming & Konsol Lainnya"],
+  "Handphone & Aksesoris": ["Handphone","Tablet","Aksesoris","Handphone & Aksesoris Lainnya","Kartu Perdana","Perangkat Wearable","Walkie Talkie"],
+  "Kamera & Drone": ["Aksesoris Drone","Aksesoris Kamera","Aksesoris Lensa","Drone","Kamera","Kamera & Drone Lainnya","Kamera Keamanan","Lensa","Perawatan Kamera"],
+  "Komputer & Aksesoris": ["Desktop","Laptop","Monitor","Komponen Desktop & Laptop","Printer & Scanner","Penyimpanan Data","Aksesoris Desktop & Laptop","Keyboard & Mouse","Komponen Network","Komputer & Aksesoris Lainnya","Software","Peralatan Kantor"],
+  "Aksesoris Fashion": ["Logam Mulia","Perhiasan Berharga","Aksesoris Tambahan","Aksesoris Rambut","Anting","Cincin","Dasi","Gelang Kaki","Gelang Tangan & Bangle","Ikat Pinggang","Kacamata & Aksesoris","Kalung","Sarung Tangan","Set & Paket Aksesoris","Syal & Selendang","Topi","Aksesoris Fashion Lainnya"],
+  "Fashion Bayi & Anak": ["Aksesoris Bayi & Anak","Pakaian Anak Laki-Laki","Pakaian Anak Perempuan","Pakaian Bayi","Sepatu Anak Laki-Laki","Sepatu Anak Perempuan","Sepatu Bayi","Fashion Bayi & Anak Lainnya"],
+  "Fashion Muslim": ["Mukena & Perlengkapan Sholat","Outerwear","Pakaian Muslim Anak","Pakaian Muslim Pria","Pakaian Muslim Wanita","Set","Fashion Muslim Lainnya"],
+  "Jam Tangan": ["Aksesoris Jam Tangan","Jam Tangan Couple","Jam Tangan Pria","Jam Tangan Wanita","Jam Tangan Lainnya"],
+  "Koper & Tas Travel": ["Aksesoris Travel","Koper","Tas Travel","Koper & Tas Travel Lainnya"],
+  "Pakaian Pria": ["Atasan","Celana Panjang","Celana Panjang Jeans","Celana Pendek","Hoodie & Sweatshirt","Jaket, Mantel, & Rompi","Jas Formal","Kaos Kaki","Kostum","Pakaian Dalam","Pakaian Kerja","Pakaian Tidur","Pakaian Tradisional","Set Pakaian Pria","Sweater & Cardigan","Pakaian Pria Lainnya"],
+  "Pakaian Wanita": ["Kaos Kaki & Stocking","Atasan","Baju Hamil","Celana Jeans","Celana Panjang & Legging","Celana Pendek","Dress","Hoodie & Sweatshirt","Jaket, Mantel, & Rompi","Jumpsuit, Playsuit, & Overall","Kain","Kostum","Pakaian Dalam","Pakaian Tidur & Piyama","Pakaian Tradisional","Rok","Set","Sweater & Cardigan","Wedding Dress","Pakaian Wanita Lainnya"],
+  "Sepatu Pria": ["Aksesoris & Perawatan Sepatu","Boot","Loafer","Oxford","Sandal","Slip-On & Mules","Sneakers","Sepatu Pria Lainnya"],
+  "Sepatu Wanita": ["Aksesoris & Perawatan Sepatu","Boots","Heels","Sandal Jepit & Sandal Lainnya","Sepatu Flat","Sneakers","Wedges","Sepatu Wanita Lainnya"],
+  "Tas Pria": ["Clutch","Dompet","Ransel Pria","Tas Kerja","Tas Laptop","Tas Pinggang Pria","Tas Selempang & Bahu Pria","Tote Bag","Tas Pria Lainnya"],
+  "Tas Wanita": ["Aksesoris Tas","Clutch","Dompet Wanita","Ransel Wanita","Tas Laptop","Tas Pinggang Wanita","Tas Selempang & Bahu Wanita","Top Handle Bag","Tote Bag","Tas Wanita Lainnya"],
+  "Ibu & Bayi": ["Kamar Bayi","Keamanan Bayi","Kesehatan Bayi","Kesehatan Kehamilan","Perlengkapan Ibu Hamil","Perlengkapan Makan Bayi","Perlengkapan Mandi","Perlengkapan Travelling Bayi","Popok & Pispot","Set & Paket Hadiah","Susu Formula & Makanan Bayi","Mainan","Ibu & Bayi Lainnya"],
+  "Kesehatan": ["Kesehatan Seksual","Perawatan Diri","Obat-obatan & Alat Kesehatan","Suplemen Makanan","Kesehatan Lainnya"],
+  "Makanan & Minuman": ["Bahan Baking","Bahan Pokok","Kebutuhan Memasak","Makanan Instan","Makanan Ringan","Makanan Segar & Beku","Menu Sarapan","Minuman","Minuman Alkohol","Roti & Kue","Set Hadiah & Hampers","Susu & Olahan","Makanan & Minuman Lainnya"],
+  "Perawatan & Kecantikan": ["Alat Kecantikan","Kosmetik","Paket & Set Kecantikan","Parfum & Wewangian","Perawatan Pria","Perawatan Rambut","Perawatan Tangan, Kaki & Kuku","Perawatan Tubuh","Perawatan Wajah","Perawatan & Kecantikan Lainnya"],
+  "Buku & Alat Tulis": ["Alat Tulis","Pembungkus Kado & Kemasan","Perlengkapan Menggambar","Perlengkapan Sekolah & Kantor","Surat-Menyurat","Buku Tulis & Kertas","Buku & Alat Tulis Lainnya"],
+  "Buku & Majalah": ["Buku Bacaan","E-Book","Majalah & Koran","Buku & Majalah Lainnya"],
+  "Hewan Peliharaan": ["Grooming Hewan","Pakaian & Aksesoris Hewan","Perawatan Kesehatan Hewan","Aksesoris Hewan Peliharaan","Litter & Toilet","Makanan Hewan","Hewan Peliharaan Lainnya"],
+  "Hobi & Koleksi": ["Alat & Aksesoris Musik","Album Foto","Hobi & Koleksi Lainnya","Perlengkapan Menjahit","CD, DVD & Bluray","Piringan Hitam","Souvenir & Hadiah","Koleksi","Mainan & Games"],
+  "Otomotif": ["Aksesoris Eksterior Mobil","Aksesoris Interior Mobil","Gantungan & Sarung Kunci Kendaraan","Mobil","Oli & Pelumas Kendaraan","Perawatan Kendaraan","Perkakas & Perlengkapan Kendaraan","Suku Cadang Mobil","Mobil Lainnya","Aksesoris Sepeda Motor","Helm & Aksesoris Pengendara Motor","Sepeda Motor","Suku Cadang Motor","Sepeda Motor Lainnya"],
+  "Olahraga & Outdoor": ["Aksesoris Olahraga & Aktivitas Outdoor","Alat Rekreasi Olahraga & Aktivitas Outdoor","Pakaian Olahraga & Aktivitas Outdoor","Sepatu Olahraga","Olahraga & Outdoor Lainnya","Alat Pengaman","Alat Pertukangan & Renovasi Rumah"],
+  "Perlengkapan Rumah": ["Pengharum Ruangan & Aromaterapi","Peralatan Makan","Perlengkapan Dapur","Perlengkapan Keagamaan","Perlengkapan Rumah Lainnya","Dekorasi","Furniture","Kamar Tidur","Lampu","Alat Pengaman","Alat Pertukangan & Renovasi Rumah","Kamar Mandi","Perawatan Rumah","Perlengkapan Pesta","Taman","Organizer Rumah","Penghangat Tangan & Kantong Kompres","Perawatan Rumah"],
+  "Tiket, Voucher & Layanan": ["Belanja","Gaming","Layanan","Listrik, Gas, & Air","Makanan & Minuman","Streaming","Telco","Tiket Event","Travel & Tour","E-Money"]
+};
+
+const GOX_RATES = {
+  "Audio": 5.5,
+  "Elektronik": 5.5,
+  "Gaming & Konsol": 5.5,
+  "Handphone & Aksesoris": 5.5,
+  "Kamera & Drone": 5.5,
+  "Komputer & Aksesoris": 5.5,
+  "Aksesoris Fashion": 8,
+  "Fashion Bayi & Anak": 5.5,
+  "Fashion Muslim": 7.5,
+  "Jam Tangan": 8,
+  "Koper & Tas Travel": 8,
+  "Pakaian Pria": 8,
+  "Pakaian Wanita": 8,
+  "Sepatu Pria": 8,
+  "Sepatu Wanita": 8,
+  "Tas Pria": 8,
+  "Tas Wanita": 8,
+  "Ibu & Bayi": 5.5,
+  "Kesehatan": 6,
+  "Makanan & Minuman": 6,
+  "Perawatan & Kecantikan": 5.5,
+  "Buku & Alat Tulis": 6,
+  "Buku & Majalah": 6,
+  "Hewan Peliharaan": 7.5,
+  "Hobi & Koleksi": 7.5,
+  "Otomotif": 7.5,
+  "Olahraga & Outdoor": 7.5,
+  "Perlengkapan Rumah": 7.5,
+  "Tiket, Voucher & Layanan": 5.5
+};
+
+const GOX_CAPS = { normal: 40000, special: 60000 };
+
+const GOX_RATES_SPECIAL = {
+  "Audio": 6.5,
+  "Elektronik": 7,
+  "Gaming & Konsol": 7,
+  "Handphone & Aksesoris": 7,
+  "Kamera & Drone": 7,
+  "Komputer & Aksesoris": 7,
+  "Aksesoris Fashion": 9.5,
+  "Fashion Bayi & Anak": 7,
+  "Fashion Muslim": 9,
+  "Jam Tangan": 9.5,
+  "Koper & Tas Travel": 9,
+  "Pakaian Pria": 9.5,
+  "Pakaian Wanita": 9.5,
+  "Sepatu Pria": 9.5,
+  "Sepatu Wanita": 9.5,
+  "Tas Pria": 9.5,
+  "Tas Wanita": 9.5,
+  "Ibu & Bayi": 7,
+  "Kesehatan": 7.5,
+  "Makanan & Minuman": 7.5,
+  "Perawatan & Kecantikan": 7,
+  "Buku & Alat Tulis": 7.5,
+  "Buku & Majalah": 7.5,
+  "Hewan Peliharaan": 9,
+  "Hobi & Koleksi": 9.5,
+  "Otomotif": 9,
+  "Olahraga & Outdoor": 9.5,
+  "Perlengkapan Rumah": 9.5,
+  "Tiket, Voucher & Layanan": 7
+};
+
+        const RATES = {
+            handling: 1250,
+            preOrder: 0.03,
+            promoXtra: { rate: 0.045, cap: 60000 },
+            promoXtraPlus: { rate: 0.065, cap: 80000 },
+            freeShipping: { cap: 40000 },
+            liveVideo: {
+                standard: { rate: 0.03, cap: 20000 },
+                combo: { rate: 0.02, cap: 20000 }
+            },
+            premi: 350
+        };
+
+        function formatIDR(amount) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(amount);
+        }
+
+        const adminSearch = document.getElementById('adminSearch');
+        const adminDropdown = document.getElementById('adminDropdown');
+        const adminRateBadge = document.getElementById('adminRateBadge');
+
+        function setSellerType(type) {
+            document.getElementById('sellerType').value = type;
+            document.getElementById('btn-star').classList.toggle('active', type === 'star');
+            document.getElementById('btn-mall').classList.toggle('active', type === 'mall');
+            
+            // Reset category selection
+            adminSearch.value = '';
+            adminRateBadge.textContent = '';
+            document.getElementById('adminPercent').value = 0;
+            document.getElementById('goxPercent').value = 0;
+            document.getElementById('goxRateBadge').textContent = '';
+            adminDropdown.style.display = 'none';
+            
+            calculate();
+        }
+
+        function showDropdown(items) {
+            const sellerType = document.getElementById('sellerType').value;
+            const isMall = sellerType === 'mall';
+            const rateColor = isMall ? 'var(--mall-bg)' : 'var(--star-bg)';
+            const rateTextColor = isMall ? 'var(--mall-color)' : '#B8860B';
+            const maxShow = 8;
+            const shown = items.slice(0, maxShow);
+            const hasMore = items.length > maxShow;
+            
+            if (items.length === 0) {
+                adminDropdown.innerHTML = '<div class="dropdown-item no-results">Tidak ada hasil</div>';
+            } else {
+                let html = shown.map(item => {
+                    const rate = isMall ? item.mall : item.star;
+                    const jenisShort = item.jenis.length > 50 ? item.jenis.substring(0, 50) + '...' : item.jenis;
+                    return `<div class="dropdown-item" data-sub="${item.sub}" data-jenis="${item.jenis}" data-rate="${rate}" onclick="selectItem(this)">
+                        <div class="dropdown-info">
+                            <span class="dropdown-sub">${item.sub}</span>
+                            <span class="dropdown-jenis">${jenisShort}</span>
+                        </div>
+                        <span class="dropdown-rate" style="background: ${rateColor}; color: ${rateTextColor};">${rate}%</span>
+                    </div>`;
+                }).join('');
+                
+                if (hasMore) {
+                    html += `<div class="dropdown-more">+${items.length - maxShow} hasil lainnya...</div>`;
+                }
+                
+                adminDropdown.innerHTML = html;
+            }
+            adminDropdown.style.display = 'block';
+        }
+
+        function selectItem(el) {
+            const sub = el.dataset.sub;
+            const rate = parseFloat(el.dataset.rate);
+            const jenis = el.dataset.jenis || '';
+            const sellerType = document.getElementById('sellerType').value;
+            
+            adminSearch.value = sub;
+            adminRateBadge.textContent = rate.toFixed(2).replace('.', ',') + '%';
+            adminRateBadge.style.background = sellerType === 'mall' ? 'var(--mall-bg)' : 'var(--star-bg)';
+            adminRateBadge.style.color = sellerType === 'mall' ? 'var(--mall-color)' : '#B8860B';
+            document.getElementById('adminPercent').value = rate;
+
+            let goxRate = 0;
+            for (const [category, keywords] of Object.entries(GOX_DATA)) {
+                for (const keyword of keywords) {
+                    if (jenis.toLowerCase().includes(keyword.toLowerCase()) || sub.toLowerCase().includes(keyword.toLowerCase())) {
+                        goxRate = GOX_RATES[category] || 0;
+                        break;
+                    }
+                }
+                if (goxRate > 0) break;
+            }
+
+            document.getElementById('goxPercent').value = goxRate;
+            const goxRateBadge = document.getElementById('goxRateBadge');
+            const goxInfo = document.getElementById('goxInfo');
+
+            if (goxRate > 0) {
+                goxRateBadge.textContent = 'GOX ' + goxRate.toFixed(1).replace('.', ',') + '%';
+                goxRateBadge.style.background = 'var(--orange-bg)';
+                goxRateBadge.style.color = 'var(--orange)';
+                goxInfo.textContent = 'GOX ' + goxRate.toFixed(1).replace('.', ',') + '%';
+                goxInfo.style.color = '#A0AEC0';
+            } else {
+                goxRateBadge.textContent = '-';
+                goxRateBadge.style.background = '#E2E8F0';
+                goxRateBadge.style.color = '#A0AEC0';
+                goxInfo.textContent = 'Pilih kategori dulu';
+                goxInfo.style.color = '#A0AEC0';
+                document.getElementById('freeShippingToggle').checked = false;
+            }
+
+            adminDropdown.style.display = 'none';
+            calculate();
+        }
+
+        function updateSearchResults() {
+            const q = adminSearch.value.toLowerCase().trim();
+            if (!q) {
+                adminDropdown.style.display = 'none';
+                return;
+            }
+            const filtered = FEE_DATA.filter(item => 
+                item.jenis.toLowerCase().includes(q) ||
+                item.sub.toLowerCase().includes(q)
+            );
+            showDropdown(filtered);
+        }
+
+        adminSearch.addEventListener('input', updateSearchResults);
+
+        adminSearch.addEventListener('focus', function() {
+            if (this.value.trim()) updateSearchResults();
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.search-dropdown-wrap')) {
+                adminDropdown.style.display = 'none';
+            }
+        });
+
+        function toggleMarginType() {
+            const isPercent = document.querySelector('input[name="marginType"]:checked').value === 'percent';
+            document.getElementById('marginPrefix').textContent = isPercent ? '%' : 'Rp';
+            calculate();
+        }
+
+        function calculate() {
+            const hpp = parseFloat(document.getElementById('hpp').value) || 0;
+            const ops = parseFloat(document.getElementById('ops').value) || 0;
+            const targetMarginInput = parseFloat(document.getElementById('targetMargin').value) || 0;
+            const isMarginPercent = document.querySelector('input[name="marginType"]:checked').value === 'percent';
+
+            const adminPercent = parseFloat(document.getElementById('adminPercent').value) || 0;
+            const affiliatePercent = parseFloat(document.getElementById('affiliatePercent').value) || 0;
+            const isPromoXtra = document.getElementById('promoXtra').checked;
+            const isPromoXtraPlus = document.getElementById('promoXtraPlus').checked;
+            const isLiveVideo = document.getElementById('liveVideo').checked;
+            const isPreOrder = document.getElementById('preOrder').checked;
+            const isPremi = document.getElementById('premi').checked;
+            const isSpecialSize = document.getElementById('specialSize').checked;
+            const isPph = document.getElementById('pphToggle').checked;
+
+            let promoRate = 0;
+            let promoCap = 0;
+            if (isPromoXtraPlus) {
+                promoRate = RATES.promoXtraPlus.rate;
+                promoCap = RATES.promoXtraPlus.cap;
+            } else if (isPromoXtra) {
+                promoRate = RATES.promoXtra.rate;
+                promoCap = RATES.promoXtra.cap;
+            }
+
+            let liveRate = 0;
+            let liveCap = 0;
+            if (isLiveVideo) {
+                const liveRateObj = (isPromoXtra || isPromoXtraPlus) ? RATES.liveVideo.combo : RATES.liveVideo.standard;
+                liveRate = liveRateObj.rate;
+                liveCap = liveRateObj.cap;
+            }
+
+            let preOrderRate = isPreOrder ? RATES.preOrder : 0;
+
+            let goxPercentNormal = parseFloat(document.getElementById('goxPercent').value) || 0;
+            const isFreeShipping = document.getElementById('freeShippingToggle').checked;
+            const isGoxDisc = document.getElementById('goxDiscToggle').checked;
+            let goxPercent = goxPercentNormal;
+            if (isSpecialSize && goxPercentNormal > 0) {
+                for (const [category, rate] of Object.entries(GOX_RATES)) {
+                    if (rate === goxPercentNormal) {
+                        goxPercent = GOX_RATES_SPECIAL[category] || goxPercentNormal;
+                        break;
+                    }
+                }
+            }
+
+            if (isGoxDisc && goxPercent > 0) goxPercent -= 1.5;
+
+            let sellingPrice = 0;
+            let adminFee = 0;
+            let handlingFee = 0;
+            let promoFee = 0;
+            let liveFee = 0;
+            let preOrderFee = 0;
+            let premiFee = 0;
+            let goxFee = 0;
+            let pphFee = 0;
+            let targetMarginValue = 0;
+            let netProfit = 0;
+
+            if (hpp > 0 || ops > 0 || targetMarginInput > 0) {
+                const adminRate = adminPercent / 100;
+                const goxRateForCalc = isFreeShipping ? goxPercent / 100 : 0;
+
+                const fixedFeesPercent = promoRate + liveRate + preOrderRate;
+                const pphRate = isPph ? 0.005 : 0;
+                const percentageFeesPercent = adminRate + goxRateForCalc + (affiliatePercent / 100) + pphRate;
+                const handling = RATES.handling;
+
+                const costBasis = hpp + ops;
+                let targetMarginNominal;
+                if (isMarginPercent) {
+                    targetMarginNominal = targetMarginInput;
+                } else {
+                    targetMarginNominal = targetMarginInput;
+                }
+
+                const totalCosts = costBasis + targetMarginNominal + handling;
+
+                const denominator = 1 - (percentageFeesPercent + fixedFeesPercent);
+                
+                if (denominator > 0 && denominator < 1) {
+                    sellingPrice = totalCosts / denominator;
+
+                    let iteration = 0;
+                    const maxIterations = 100;
+
+                    while (iteration < maxIterations) {
+                        iteration++;
+
+                        adminFee = sellingPrice * adminRate;
+                        handlingFee = RATES.handling;
+                        const affiliateFee = sellingPrice * (affiliatePercent / 100);
+                        promoFee = Math.min(sellingPrice * promoRate, promoCap);
+                        liveFee = Math.min(sellingPrice * liveRate, liveCap);
+                        preOrderFee = sellingPrice * preOrderRate;
+                        premiFee = isPremi ? RATES.premi : 0;
+                        pphFee = sellingPrice * pphRate;
+                        goxFee = isFreeShipping ? Math.min(sellingPrice * goxRateForCalc, GOX_CAPS.normal) : 0;
+
+                        let calculatedMargin;
+                        if (isMarginPercent) {
+                            calculatedMargin = sellingPrice * (targetMarginInput / 100);
+                        } else {
+                            calculatedMargin = targetMarginInput;
+                        }
+
+const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + premiFee + goxFee + pphFee + affiliateFee;
+                        const settlement = sellingPrice - totalFees;
+                        const calculatedProfit = settlement - costBasis;
+                        
+                        netProfit = calculatedProfit;
+
+                        const targetProfit = isMarginPercent 
+                            ? sellingPrice * (targetMarginInput / 100) 
+                            : targetMarginInput;
+
+                        const diff = calculatedProfit - targetProfit;
+                        
+                        if (Math.abs(diff) < 1) break;
+
+                        const adjustment = diff / (1 - percentageFeesPercent - fixedFeesPercent);
+                        sellingPrice = sellingPrice - adjustment * 0.5;
+
+                        if (sellingPrice < 0) sellingPrice = costBasis * 2;
+                    }
+                }
+
+                adminFee = sellingPrice * adminRate;
+                handlingFee = RATES.handling;
+                const affiliateFee = sellingPrice * (affiliatePercent / 100);
+                promoFee = Math.min(sellingPrice * promoRate, promoCap);
+                liveFee = Math.min(sellingPrice * liveRate, liveCap);
+                preOrderFee = sellingPrice * preOrderRate;
+                premiFee = isPremi ? RATES.premi : 0;
+                pphFee = sellingPrice * pphRate;
+                goxFee = isFreeShipping ? Math.min(sellingPrice * goxRateForCalc, GOX_CAPS.normal) : 0;
+
+                const totalFees = adminFee + handlingFee + affiliateFee + promoFee + liveFee + preOrderFee + premiFee + pphFee + goxFee;
+                const settlement = sellingPrice - totalFees;
+                netProfit = settlement - costBasis;
+
+                if (isMarginPercent) {
+                    targetMarginValue = sellingPrice * (targetMarginInput / 100);
+                } else {
+                    targetMarginValue = targetMarginInput;
+                }
+            }
+
+            document.getElementById('sellingPrice').innerText = adminPercent > 0 ? formatIDR(sellingPrice) : 'Pilih kategori';
+            document.getElementById('targetMarginDisplay').innerText = adminPercent > 0 ? formatIDR(targetMarginValue) : '-';
+            document.getElementById('netProfit').innerText = adminPercent > 0 ? formatIDR(netProfit) : '-';
+
+            if (adminPercent > 0) {
+                document.getElementById('breakdownHpp').innerText = formatIDR(hpp);
+                document.getElementById('breakdownOps').innerText = formatIDR(ops);
+                document.getElementById('breakdownAdmin').innerText = formatIDR(adminFee);
+                document.getElementById('breakdownHandling').innerText = formatIDR(handlingFee);
+                document.getElementById('breakdownPromo').innerText = formatIDR(promoFee);
+                document.getElementById('breakdownLive').innerText = formatIDR(liveFee);
+                document.getElementById('breakdownPreOrder').innerText = formatIDR(preOrderFee);
+                document.getElementById('breakdownPremi').innerText = formatIDR(premiFee);
+                document.getElementById('breakdownGox').innerText = formatIDR(goxFee);
+                document.getElementById('breakdownPph').innerText = formatIDR(pphFee);
+
+                const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + premiFee + pphFee + goxFee;
+                document.getElementById('totalFees').innerText = formatIDR(totalFees);
+            } else {
+                document.getElementById('breakdownHpp').innerText = '-';
+                document.getElementById('breakdownOps').innerText = '-';
+                document.getElementById('breakdownAdmin').innerText = '-';
+                document.getElementById('breakdownHandling').innerText = '-';
+                document.getElementById('breakdownPromo').innerText = '-';
+                document.getElementById('breakdownLive').innerText = '-';
+                document.getElementById('breakdownPreOrder').innerText = '-';
+                document.getElementById('breakdownPremi').innerText = '-';
+                document.getElementById('breakdownGox').innerText = '-';
+                document.getElementById('breakdownPph').innerText = '-';
+                document.getElementById('totalFees').innerText = '-';
+            }
+            document.getElementById('breakdownTotal').innerText = formatIDR(sellingPrice);
+
+            const rowHandling = document.getElementById('rowHandling');
+            if (handlingFee > 0) rowHandling.classList.remove('hidden');
+            else rowHandling.classList.add('hidden');
+
+            const rowFreeShipping = document.getElementById('rowFreeShipping');
+            if (goxFee > 0) rowFreeShipping.classList.remove('hidden');
+            else rowFreeShipping.classList.add('hidden');
+
+            const rowPreOrder = document.getElementById('rowPreOrder');
+            if (preOrderFee > 0) rowPreOrder.classList.remove('hidden');
+            else rowPreOrder.classList.add('hidden');
+
+            const rowPremi = document.getElementById('rowPremi');
+            if (premiFee > 0) rowPremi.classList.remove('hidden');
+            else rowPremi.classList.add('hidden');
+
+            const rowPph = document.getElementById('rowPph');
+            if (pphFee > 0) rowPph.classList.remove('hidden');
+            else rowPph.classList.add('hidden');
+
+            const rowLive = document.getElementById('rowLive');
+            if (liveFee > 0) rowLive.classList.remove('hidden');
+            else rowLive.classList.add('hidden');
+
+            const goxInfo = document.getElementById('goxInfo');
+            if (goxPercentNormal > 0) {
+                const capFormatted = formatIDR(GOX_CAPS.normal).replace('Rp', 'Rp ');
+                const discTag = isGoxDisc ? ' (Disc 1,5%)' : '';
+                goxInfo.textContent = 'GOX ' + goxPercent.toFixed(1).replace('.', ',') + '%';
+            }
+
+            const insightCard = document.getElementById('insightCard');
+            const insightText = document.getElementById('insightText');
+            const insightIcon = document.getElementById('insightIcon');
+
+            if (sellingPrice === 0) {
+                insightCard.className = "insight-card insight-emerald";
+                insightIcon.innerText = "info";
+                insightText.innerText = "Masukkan HPP, biaya ops, dan target margin untuk menghitung harga jual optimal.";
+            } else if (netProfit < hpp * 0.05) {
+                insightCard.className = "insight-card insight-rose";
+                insightIcon.innerText = "warning";
+                insightText.innerText = "Margin tipis! Perhatikan biaya admin dan promo. Pertimbangkan untuk kurangi fitur promo.";
+            } else if (netProfit < hpp * 0.15) {
+                insightCard.className = "insight-card insight-amber";
+                insightIcon.innerText = "info";
+                insightText.innerText = "Margin moderat. Pastikan volume penjualan cukup tinggi untuk profit total yang memadai.";
+            } else {
+                insightCard.className = "insight-card insight-emerald";
+                insightIcon.innerText = "trending_up";
+                insightText.innerText = "Harga jual optimal! Margin bagus dan kompetitif. Siap jual dengan profit ideal.";
+            }
+        }
+
+        calculate();
+    </script>
+    <script>
+        function escapeHTML(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function slugify(str) {
+            return String(str).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+        }
+
+        async function exportToJpg(productName) {
+            const adminPercent = parseFloat(document.getElementById('adminPercent').value) || 0;
+            if (adminPercent <= 0) {
+                alert('Pilih kategori produk dulu sebelum export JPG.');
+                return;
+            }
+
+            if (!productName || !productName.trim()) {
+                alert('Isi nama produk dulu.');
+                return;
+            }
+            productName = productName.trim();
+
+            const sourceEls = [
+                document.querySelector('.settlement-card'),
+                document.querySelector('.result-card'),
+                document.getElementById('insightCard')
+            ];
+            if (sourceEls.some(el => !el)) {
+                alert('Terjadi kesalahan, coba lagi.');
+                return;
+            }
+
+            try {
+                await document.fonts.ready;
+            } catch (e) { /* abaikan, lanjutkan */ }
+
+            const date = new Date();
+            const dateLabel = date.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
+            const wrap = document.createElement('div');
+            wrap.style.cssText = 'position: fixed; left: -9999px; top: 0; width: 480px; background: #F8F8FC; padding: 20px; box-sizing: border-box; z-index: -1;';
+            wrap.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 12px; padding: 8px 4px 16px; background: #F8F8FC;">
+                    <img src="ginmarginoren.png" alt="GinMargin" style="height: 32px; width: auto;">
+                    <div>
+                        <div style="font-family: 'Nunito', sans-serif; font-size: 17px; font-weight: 800; color: #1A1A2E; line-height: 1.2;">Rekomendasi Harga Jual</div>
+                        <div style="font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 700; color: var(--orange); line-height: 1.3;">${escapeHTML(productName)}</div>
+                        <div style="font-family: 'Nunito', sans-serif; font-size: 12px; color: #4A4A68; line-height: 1.2;">${dateLabel}</div>
+                    </div>
+                </div>`;
+
+            sourceEls.forEach(el => {
+                wrap.appendChild(el.cloneNode(true));
+            });
+            document.body.appendChild(wrap);
+
+            const canvas = await html2canvas(wrap, {
+                backgroundColor: '#F8F8FC',
+                scale: 2,
+                useCORS: true,
+                logging: false
+            });
+
+            const yyyy = date.getFullYear();
+            const mm = String(date.getMonth() + 1).padStart(2, '0');
+            const dd = String(date.getDate()).padStart(2, '0');
+            const slug = slugify(productName) || 'produk';
+            const filename = `harga-jual-${slug}-${yyyy}${mm}${dd}.jpg`;
+
+            const a = document.createElement('a');
+            a.href = canvas.toDataURL('image/jpeg', 0.95);
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            wrap.remove();
+        }
+
+        function openProductNameModal() {
+            const adminPercent = parseFloat(document.getElementById('adminPercent').value) || 0;
+            if (adminPercent <= 0) {
+                alert('Pilih kategori produk dulu sebelum export JPG.');
+                return;
+            }
+            document.getElementById('productNameModal').classList.add('active');
+            document.getElementById('productNameInput').value = '';
+            document.getElementById('productNameInput').focus();
+        }
+
+        function closeProductNameModal() {
+            document.getElementById('productNameModal').classList.remove('active');
+        }
+
+        function confirmExport() {
+            const input = document.getElementById('productNameInput');
+            const name = input.value.trim();
+            if (!name) {
+                alert('Isi nama produk dulu.');
+                input.focus();
+                return;
+            }
+            closeProductNameModal();
+            exportToJpg(name);
+        }
+    </script>
+    <script>
+        const headerNav = document.getElementById('headerNav');
+        const backBtn = document.querySelector('.back-btn');
+        const appsBtn = document.querySelector('.apps-btn');
+        const headerLogo = document.querySelector('.header-logo');
+        
+        function handleScroll() {
+            if (window.scrollY > 10) {
+                headerNav.style.background = 'rgba(255,255,255,0.80)';
+                headerNav.style.borderBottomColor = 'var(--border)';
+                backBtn.style.backgroundColor = 'rgba(255,255,255,0.9)';
+                backBtn.style.borderColor = 'var(--border)';
+                backBtn.style.color = 'var(--orange)';
+                appsBtn.style.backgroundColor = 'rgba(255,255,255,0.9)';
+                appsBtn.style.borderColor = 'var(--border)';
+                appsBtn.style.color = 'var(--orange)';
+                headerLogo.src = 'ginmarginoren.png';
+            } else {
+                headerNav.style.background = 'transparent';
+                headerNav.style.borderBottomColor = 'transparent';
+                backBtn.style.backgroundColor = 'rgba(255,255,255,0.2)';
+                backBtn.style.borderColor = 'rgba(255,255,255,0.4)';
+                backBtn.style.color = 'white';
+                appsBtn.style.backgroundColor = 'rgba(255,255,255,0.2)';
+                appsBtn.style.borderColor = 'rgba(255,255,255,0.4)';
+                appsBtn.style.color = 'white';
+                headerLogo.src = 'ginmargin.png';
+            }
+        }
+        
+        window.addEventListener('scroll', handleScroll);
+        handleScroll();
+    </script>
+    <script src="script.js"></script>
+
+    <footer class="site-footer">
+        
+        <a href="https://rgdigilabs.com" target="_blank" rel="noopener"><img src="rgdigilabs.png" alt="rgdigilabs" height="25"></a>
+    </footer>
+
+    <!-- Guide Modal: Ads Take Rate -->
+    <div class="guide-modal-overlay" id="adsGuideModal">
+        <div class="guide-modal">
+            <div class="guide-modal-header">
+                <span class="guide-modal-title">Cara Cek Ads Take Rate</span>
+                <button type="button" class="guide-modal-close" onclick="closeAdsGuide()">
+                    <span class="material-symbols-outlined" style="font-size: 18px;">close</span>
+                </button>
+            </div>
+            <img src="ads-takerate-guide.png" alt="Tutorial Ads Take Rate">
+            <p>
+                <strong>Ads Take Rate (ATR)</strong> = Total biaya iklan &divide; Total nilai penjualan (omzet) pada periode tertentu.
+            </p>
+            <p style="margin-top: 8px;">
+                Langkah cek: buka <strong>Shopee Seller Centre</strong> &rarr; menu <strong>Shopee Ads / Iklan Shopee</strong> &rarr; lihat metrik <strong>&ldquo;Ads Take Rate&rdquo;</strong> di ringkasan performa iklan. Jika ATR &gt; 3%, kamu memenuhi syarat diskon GOX 1,5%.
+            </p>
+        </div>
+    </div>
+    <!-- Modal: Nama Produk -->
+    <div class="guide-modal-overlay" id="productNameModal">
+        <div class="guide-modal">
+            <div class="guide-modal-header">
+                <span class="guide-modal-title">Export JPG</span>
+                <button type="button" class="guide-modal-close" onclick="closeProductNameModal()">
+                    <span class="material-symbols-outlined" style="font-size: 18px;">close</span>
+                </button>
+            </div>
+            <p style="margin-bottom: 8px; font-size: 13px; color: var(--mid);">Masukkan nama produk untuk ditampilkan di gambar:</p>
+            <input type="text" id="productNameInput" class="input-field" placeholder="Contoh: Kaos Polos Premium" style="margin-bottom: 12px;" onkeydown="if(event.key === 'Enter') confirmExport();">
+            <button type="button" class="pill-btn" onclick="confirmExport()" style="width: 100%; justify-content: center; background: var(--orange); border-color: var(--orange); color: white; box-shadow: 0 2px 8px rgba(238, 77, 45, 0.3);">
+                <span class="material-symbols-outlined" style="font-size: 18px;">download</span>
+                Export JPG
+            </button>
+        </div>
+    </div>
+    <script>
+        function openAdsGuide() {
+            document.getElementById('adsGuideModal').classList.add('active');
+        }
+
+        function closeAdsGuide() {
+            document.getElementById('adsGuideModal').classList.remove('active');
+        }
+
+        document.getElementById('adsGuideModal').addEventListener('click', function(e) {
+            if (e.target === this) closeAdsGuide();
+        });
+
+        document.getElementById('productNameModal').addEventListener('click', function(e) {
+            if (e.target === this) closeProductNameModal();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeAdsGuide();
+                closeProductNameModal();
+            }
+        });
+    </script>
+</body>
+
+</html>

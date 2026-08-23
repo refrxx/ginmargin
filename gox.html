@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="ginmargin.png">
+  <meta name="theme-color" content="#EE4D2D">
+  <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GinMargin">
+  <title>Biaya Layanan GOX Shopee - GinMargin</title>
+<link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="header-nav" style="position: fixed; top: 0; left: 0; right: 0; bottom: 60; overflow: visible; justify-content: space-between; backdrop-filter: blur(10px); z-index: 1000; margin: 0px; padding: 24px 24px; border-bottom: 1px solid transparent; transition: background 0.3s ease, border-color 0.3s ease;" id="headerNav">
+        <div style="max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; width: 100%; position: relative;">
+                    <a href="index.html" class="back-btn" style="transition: background-color 0.3s, border-color 0.3s, color 0.3s;">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                    </a>
+                    <a href="index.html"><img src="ginmargin.png" alt="GinMargin" class="header-logo" style="height: 36px;"></a>
+                    <a href="#" onclick="toggleMenu(); return false;" class="apps-btn" style="transition: background-color 0.3s, border-color 0.3s, color 0.3s;">
+                        <span class="material-symbols-outlined">apps</span>
+                    </a>
+            <div id="menuDropdown" style="display: none; position: absolute; top: 120%; right: 0; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); padding: 8px; min-width: 200px; z-index: 100; border: 1px solid var(--border); opacity: 1; transform: scale(1);">
+                <a href="kalkulator.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-decoration: none; color: var(--dark); border-radius: 8px;">
+                    <span class="material-symbols-outlined" style="color: #FF8060;">calculate</span>
+                    <span style="font-weight: 600; font-size: 14px;">Kalkulator Profit</span>
+                </a>
+                <a href="beroas.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-decoration: none; color: var(--dark); border-radius: 8px;">
+                    <span class="material-symbols-outlined" style="color: #EE4D2D;">trending_up</span>
+                    <span style="font-weight: 600; font-size: 14px;">Break Even ROAS</span>
+                </a>
+                <a href="hargajual.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-decoration: none; color: var(--dark); border-radius: 8px;">
+                    <span class="material-symbols-outlined" style="color: #00C896;">payments</span>
+                    <span style="font-weight: 600; font-size: 14px;">Cari Harga Jual</span>
+                </a>
+                <a href="adminfee.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-decoration: none; color: var(--dark); border-radius: 8px;">
+                    <span class="material-symbols-outlined" style="color: #8080FF;">receipt_long</span>
+                    <span style="font-weight: 600; font-size: 14px;">List Biaya Admin</span>
+                </a>
+                <a href="gox.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-decoration: none; color: var(--dark); border-radius: 8px;">
+                    <span class="material-symbols-outlined" style="color: #FFB800;">local_shipping</span>
+                    <span style="font-weight: 600; font-size: 14px;">Biaya GOX</span>
+                </a>
+            </div>
+        </div>
+    </div>
+  <div class="header-hero" style="text-align: center; background-color: #EE4D2D; color: white; margin-bottom: 10px; padding: 100px 40px 40px;">
+    <h1>Biaya GOX</h1>
+    <p>Cari tahu biaya pengiriman Shopee untuk produk Anda</p>
+  </div>
+
+  <div class="main" style="padding-top: 24px;">
+
+    <div class="pill-switch" style="justify-content: center; text-align: center;">
+      <button class="pill-btn active" onclick="switchTab('normal')">
+        <span class="material-symbols-outlined pill-icon">inventory_2</span>
+        Uk. Biasa
+        <span class="pill-badge star-badge" id="normal-count">—</span>
+      </button>
+      <button class="pill-btn" onclick="switchTab('special')">
+        <span class="material-symbols-outlined pill-icon">open_in_full</span>
+        Uk. Khusus
+        <span class="pill-badge mall-badge" id="special-count">—</span>
+      </button>
+    </div>
+
+    <div class="panel active" id="panel-normal">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+          <input type="text" id="search-normal" placeholder="Cari sub kategori atau produk..."
+            oninput="filterAll('normal')" aria-label="Cari sub kategori">
+        </div>
+      </div>
+
+      <div class="accordion" id="accordion-normal"></div>
+    </div>
+
+    <div class="panel" id="panel-special">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+          <input type="text" id="search-special" placeholder="Cari sub kategori atau produk..."
+            oninput="filterAll('special')" aria-label="Cari sub kategori">
+        </div>
+      </div>
+
+      <div class="accordion" id="accordion-special"></div>
+    </div>
+
+    <p style="margin-top: 32px; text-align: center; font-size: 11px; color: var(--mid); line-height: 1.6;">
+      Sumber: <a href="https://shopee.co.id/m/GOX2026" target="_blank" rel="noopener noreferrer" style="color: var(--orange); text-decoration: none; font-weight: 600;">shopee.co.id/m/GOX2026</a><br>
+      Biaya layanan GOX bisa berubah sewaktu-waktu. Selalu cek langsung di Shopee.
+    </p>
+  </div>
+
+  <script>
+    const NORMAL_DATA = {
+      "Fashion": [
+        { sub: "Logam Mulia", jenis: "Platinum & Emas, Perak, Berlian, Permata, Logam Mulia Lainnya", gox: "2,00%", max: "Rp 40.000" },
+        { sub: "Perhiasan Berharga", jenis: "Kalung, Gelang Tangan, Cincin, Anting, Gelang Kaki, Liontin, Bros & Pin, Set Perhiasan, Perhiasan Berharga Lainnya", gox: "2,00%", max: "Rp 40.000" },
+        { sub: "Fashion Aksesoris Tambahan", jenis: "Masker", gox: "8,00%", max: "Rp 40.000" },
+        { sub: "Fashion Aksesoris Rambut", jenis: "Bando, Ikat Rambut, Jepitan Rambut, Bros, Jepitan, Pita, Scrunchie, Rambut Palsu, Hiasan Kepala, Tiara, Mahkota Bunga", gox: "8,00%", max: "Rp 40.000" },
+        { sub: "Fashion Aksesoris Lainnya", jenis: "Anting, Cincin, Gelang, Kalung, Topi, Sarung Tangan, Ikat Pinggang, Kacamata, Dasi, Set & Paket Aksesoris, Syal & Selendang", gox: "8,00%", max: "Rp 40.000" },
+        { sub: "Fashion Pakaian", jenis: "Kaos, Kemeja, Dress, Celana, Rok, Jaket, Sweater, Hoodie, Blazer, Jas, Kostum, Pakaian Dalam, Baju Tidur, Pakaian Kerja, Pakaian Tradisional, Set Pakaian", gox: "8,00%", max: "Rp 40.000" },
+        { sub: "Fashion Sepatu & Tas", jenis: "Sneakers, Sandal, Heels, Boot, Tas, Dompet, Ransel, Tote Bag, Tas Kerja, Tas Laptop, Top Handle Bag, Clutch", gox: "8,00%", max: "Rp 40.000" },
+        { sub: "Fashion Bayi & Anak", jenis: "Pakaian Bayi, Pakaian Anak Laki-Laki, Pakaian Anak Perempuan, Sepatu Bayi, Sepatu Anak, Aksesoris Bayi & Anak", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Fashion Muslim", jenis: "Mukena, Hijab, Pashmina, Ciput, Gamis, Abaya, Baju Kurung, Peci, Songkok, Sajadah, Baju Muslim Pria, Baju Muslim Anak", gox: "7,50%", max: "Rp 40.000" },
+        { sub: "Fashion Muslim Tambahan", jenis: "Kostum Muslim, Pakaian Renang Muslim, Outerwear Muslim", gox: "8,00%", max: "Rp 40.000" },
+        { sub: "Jam Tangan", jenis: "Jam Tangan Pria, Jam Tangan Wanita, Jam Tangan Couple, Jam Tangan Lainnya, Aksesoris Jam Tangan", gox: "8,00%", max: "Rp 40.000" },
+        { sub: "Fashion Lainnya", jenis: "Fashion Lainnya", gox: "8,00%", max: "Rp 40.000" }
+      ],
+      "Handphone, Tablet & Aksesoris": [
+        { sub: "Handphone", jenis: "Handphone", gox: "1,00%", max: "Rp 40.000" },
+        { sub: "Tablet", jenis: "Tablet", gox: "1,00%", max: "Rp 40.000" },
+        { sub: "Aksesoris Handphone & Tablet", jenis: "Charger, Kabel Data, Casing, Screen Protector, Powerbank, Headset, Tongsis, Flashdisk OTG, Card Reader", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Aksesoris Lainnya", jenis: "Baterai, Stylus, Phone Holder, Pouch, Tali Gantungan, Travel Adaptor, Modem, Kartu Memori, Wearable", gox: "5,50%", max: "Rp 40.000" }
+      ],
+      "Komputer & Laptop": [
+        { sub: "Laptop", jenis: "Laptop", gox: "1,00%", max: "Rp 40.000" },
+        { sub: "Desktop", jenis: "PC Desktop, All-in-One, PC Mini", gox: "1,00%", max: "Rp 40.000" },
+        { sub: "Monitor", jenis: "Monitor", gox: "1,00%", max: "Rp 40.000" },
+        { sub: "Komponen PC", jenis: "RAM, SSD, HDD, VGA, Processor, Motherboard, Power Supply, Casing, Optical Drive, UPS", gox: "2,00%", max: "Rp 40.000" },
+        { sub: "Printer & Scanner", jenis: "Printer, Scanner, Tinta Printer, 3D Printer", gox: "3,50%", max: "Rp 40.000" },
+        { sub: "Penyimpanan Data", jenis: "Flashdisk, SSD Eksternal, Hard Disk Eksternal, NAS", gox: "3,50%", max: "Rp 40.000" },
+        { sub: "Keyboard & Mouse", jenis: "Keyboard, Mouse, Drawing Tablet", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Aksesoris Komputer", jenis: "Mouse Pad, Cooling Pad, Webcam, USB Hub, Speaker Eksternal", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Network Component", jenis: "Modem, Router, Switch, Kabel LAN, WiFi Adapter", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Software", jenis: "Software Lisensi", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Peralatan Kantor", jenis: "Mesin Fotokopi, Mesin Absensi", gox: "3,50%", max: "Rp 40.000" },
+        { sub: "Komputer Lainnya", jenis: "Komputer & Aksesoris Lainnya", gox: "5,50%", max: "Rp 40.000" }
+      ],
+      "Elektronik": [
+        { sub: "Proyektor & Aksesoris", jenis: "Proyektor, Layar Proyektor, Pointer", gox: "3,50%", max: "Rp 40.000" },
+        { sub: "Peralatan Listrik Besar", jenis: "AC, AC Portable, Kipas Angin, Mesin Cuci, Pengering Pakaian, Water Heater", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Peralatan Listrik Kecil", jenis: "Setrika, Mesin Jahit, Vacuum Cleaner, Dispenser, Microwave, Oven, Rice Cooker", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Perangkat Dapur", jenis: "Mesin Kopi, Blender, Air Fryer, Mixer, Slow Cooker, Juicer, Deep Fryer", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Kulkas & Freezer", jenis: "Kulkas, Freezer, Kulkas Wine", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "TV & Aksesoris", jenis: "TV, Antena TV, TV Box, Bracket TV", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Baterai", jenis: "Baterai", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Remot Kontrol", jenis: "Remot Kontrol", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Rokok Elektronik", jenis: "Pod, Mod, Liquid, Aksesoris", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Flosser Elektrik", jenis: "Flosser Elektrik, Oral Irrigator", gox: "6,00%", max: "Rp 40.000" },
+        { sub: "Kelistrikan", jenis: "Stop Kontak, Saklar, Kabel, Pengaman Listrik, Alarm", gox: "6,50%", max: "Rp 40.000" },
+        { sub: "Elektronik Lainnya", jenis: "Elektronik Lainnya", gox: "5,50%", max: "Rp 40.000" }
+      ],
+      "Audio": [
+        { sub: "Earphone & Headphone", jenis: "Earphone, Headphone, Headset", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Speaker & Audio", jenis: "Speaker, Home Theater, Karaoke, AV Receiver", gox: "7,00%", max: "Rp 40.000" },
+        { sub: "Amplifier & Mixer", jenis: "Amplifier, Mixer, Audio Interface", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Mikrofon & Aksesoris", jenis: "Mikrofon, Mic Stand, Pop Filter", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Kabel Audio & Konverter", jenis: "Kabel AUX, Kabel HDMI, Konverter, Adapter", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Media Player", jenis: "MP3 Player, CD Player, DVD Player, Radio", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Audio Lainnya", jenis: "Audio Lainnya", gox: "5,50%", max: "Rp 40.000" }
+      ],
+      "Kamera & Drone": [
+        { sub: "Kamera", jenis: "Kamera Mirrorless, DSLR, Action Camera, Kamera Pocket, Kamera Instan", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Lensa", jenis: "Lensa Kamera", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Drone", jenis: "Drone, Drone Aksesoris", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Aksesoris Kamera", jenis: "Tripod, Flash, Gimbal, Stabilizer, Tas Kamera, Memory Card", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Aksesoris Lensa", jenis: "Filter Lensa, Hood Lensa, Cap Lensa, Adapter", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Kamera Keamanan", jenis: "CCTV, DVR, Kamera IP", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Perawatan Kamera", jenis: "Cleaning Kit, Lenspen, Dry Box", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Kamera & Drone Lainnya", jenis: "Kamera & Drone Lainnya", gox: "5,50%", max: "Rp 40.000" }
+      ],
+      "Gaming & Konsol": [
+        { sub: "Konsol Game", jenis: "Playstation, Xbox, Nintendo Switch, Steam Deck", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Video Game", jenis: "Game PS, Game Xbox, Game Switch, Game PC", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Aksesoris Gaming", jenis: "Controller, Gamepad, Steering Wheel, Fight Stick", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Gaming & Konsol Lainnya", jenis: "Gaming & Konsol Lainnya", gox: "5,50%", max: "Rp 40.000" }
+      ],
+      "Ibu & Bayi": [
+        { sub: "Susu Formula & Makanan Bayi", jenis: "Susu Formula, Bubur Bayi, Camilan Bayi", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Kesehatan Bayi", jenis: "Vitamin Bayi, Suplemen Bayi, Perawatan Bayi", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Kamar Bayi", jenis: "Boks Bayi, Ayunan, Baby Walker, Baby Bouncer", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Kesehatan Kehamilan", jenis: "Susu Ibu Hamil, Vitamin Ibu Hamil", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Perlengkapan Ibu Hamil", jenis: "Bantal Hamil, Penyangga Perut", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Perlengkapan Makan Bayi", jenis: "Botol Susu, Dot, Pompa ASI, Sterilizer, Gelas Bayi", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Perlengkapan Mandi Bayi", jenis: "Bath Tub, Towel Bayi, Perlengkapan Mandi Bayi", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Perlengkapan Travelling Bayi", jenis: "Stroller, Car Seat, Gendongan, Tas Popok", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Popok & Pispot", jenis: "Popok Bayi, Popok Celana, Pispot", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Set & Paket Hadiah", jenis: "Set & Paket Hadiah Bayi", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Mainan Bayi & Anak", jenis: "Mainan Edukatif, Boneka, Mainan Bayi, Mainan Interaktif", gox: "8,00%", max: "Rp 40.000" },
+        { sub: "Ibu & Bayi Lainnya", jenis: "Ibu & Bayi Lainnya", gox: "5,50%", max: "Rp 40.000" }
+      ],
+      "Kesehatan": [
+        { sub: "Obat-obatan & Alat Kesehatan", jenis: "Obat Tradisional, Alat Ukur Kesehatan, Termometer, Timbangan", gox: "6,00%", max: "Rp 40.000" },
+        { sub: "Kesehatan Seksual", jenis: "Kondom, Pelumas, Suplemen Pria/Wanita", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Perawatan Diri", jenis: "Sikat Gigi, Pasta Gigi, Pembalut, Perawatan Kulit", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Suplemen Makanan", jenis: "Vitamin, Suplemen, Colagen, Protein", gox: "6,00%", max: "Rp 40.000" },
+        { sub: "Alat Pijat & Terapi", jenis: "Alat Pijat, Foot Spa, Massage Gun", gox: "6,00%", max: "Rp 40.000" },
+        { sub: "Kesehatan Lainnya", jenis: "Kesehatan Lainnya", gox: "6,00%", max: "Rp 40.000" }
+      ],
+      "Makanan & Minuman": [
+        { sub: "Bahan Pokok", jenis: "Beras, Mie, Bumbu Masak, Seafood Kering", gox: "6,00%", max: "Rp 40.000" },
+        { sub: "Makanan Segar & Beku", jenis: "Daging, Ikan, Sayuran, Buah Segar, Makanan Beku", gox: "6,00%", max: "Rp 40.000" },
+        { sub: "Bahan Baking", jenis: "Tepung, Baking Powder, Butter, Cokelat", gox: "6,00%", max: "Rp 40.000" },
+        { sub: "Makanan Instan", jenis: "Mie Instan, Nasi Instan, Hotpot Instan", gox: "6,00%", max: "Rp 40.000" },
+        { sub: "Makanan Ringan", jenis: "Biskuit, Keripik, Permen, Cokelat, Wafer", gox: "6,00%", max: "Rp 40.000" },
+        { sub: "Minuman", jenis: "Kopi, Teh, Susu, Jus, Minuman Serbuk", gox: "6,00%", max: "Rp 40.000" },
+        { sub: "Susu & Olahan", jenis: "Susu Bubuk, Susu Cair, Yoghurt, Keju, Butter, Telur", gox: "6,00%", max: "Rp 40.000" },
+        { sub: "Roti & Kue", jenis: "Roti, Kue, Pastry, Bolu, Brownies", gox: "6,00%", max: "Rp 40.000" },
+        { sub: "Makanan & Minuman Lainnya", jenis: "Makanan & Minuman Lainnya", gox: "6,00%", max: "Rp 40.000" }
+      ],
+      "Perawatan & Kecantikan": [
+        { sub: "Kosmetik", jenis: "Foundation, Bedak, Lipstik, Eyeshadow, Maskara, Blush On", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Perawatan Wajah", jenis: "Pembersih Wajah, Toner, Serum, Moisturizer, Sunscreen, Masker Wajah", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Perawatan Tubuh", jenis: "Sabun Mandi, Body Lotion, Body Cream, Deodoran", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Perawatan Rambut", jenis: "Shampo, Kondisioner, Hair Treatment, Pewarna Rambut", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Alat Kecantikan", jenis: "Make Up Brush, Hair Dryer, Hair Straightener, Curling Iron", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Parfum", jenis: "Parfum, Body Mist, Eau de Toilette", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Perawatan Pria", jenis: "Perawatan Wajah Pria, Shaving, Perawatan Rambut Pria", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Perawatan Kuku", jenis: "Cat Kuku, Perawatan Kuku, Nail Art", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Paket & Set Kecantikan", jenis: "Paket Skincare, Paket Make Up, Gift Set", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Perawatan & Kecantikan Lainnya", jenis: "Perawatan & Kecantikan Lainnya", gox: "5,50%", max: "Rp 40.000" }
+      ],
+      "Buku & Alat Tulis": [
+        { sub: "Alat Tulis", jenis: "Pulpen, Pensil, Penghapus, Spidol, Highlighter", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Buku Tulis & Kertas", jenis: "Notebook, Memo, Kertas, Sticky Notes", gox: "6,00%", max: "Rp 40.000" },
+        { sub: "Buku Bacaan", jenis: "Novel, Komik, Buku Anak, Buku Edukasi", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Buku & Majalah Lainnya", jenis: "Majalah, E-Book, Buku Bayi", gox: "6,00%", max: "Rp 40.000" },
+        { sub: "Perlengkapan Menggambar", jenis: "Pensil Warna, Cat Air, Cat Minyak, Kanvas, Kuas Lukis", gox: "6,00%", max: "Rp 40.000" },
+        { sub: "Perlengkapan Sekolah & Kantor", jenis: "Map, Folder, Stapler, Perforator, Kalkulator", gox: "6,00%", max: "Rp 40.000" },
+        { sub: "Pembungkus Kado", jenis: "Kertas Kado, Tas Kado, Pita Kado, Kardus", gox: "6,00%", max: "Rp 40.000" },
+        { sub: "Surat-Menyurat", jenis: "Amplop, Materai, perangko", gox: "6,00%", max: "Rp 40.000" },
+        { sub: "Buku & Alat Tulis Lainnya", jenis: "Buku & Alat Tulis Lainnya", gox: "6,00%", max: "Rp 40.000" }
+      ],
+      "Olahraga & Outdoor": [
+        { sub: "Sepatu Olahraga", jenis: "Sepatu Basket, Sepatu Lari, Sepatu Futsal, Sepatu Hiking", gox: "7,50%", max: "Rp 40.000" },
+        { sub: "Pakaian Olahraga", jenis: "Jersey, Sports Bra, Celana Olahraga, Baju Renang", gox: "7,50%", max: "Rp 40.000" },
+        { sub: "Alat Olahraga", jenis: "Raket, Shuttlecock, Bola, Net", gox: "7,50%", max: "Rp 40.000" },
+        { sub: "Fitness & Gym", jenis: "Dumbbell, Barbell, Resistance Band, Matras Yoga", gox: "7,50%", max: "Rp 40.000" },
+        { sub: "Camping & Hiking", jenis: "Tenda, Sleeping Bag, Kompor Portable, Senter", gox: "7,50%", max: "Rp 40.000" },
+        { sub: "Sepeda & Aksesoris", jenis: "Sepeda, Helm, Pompa Sepeda, Senter", gox: "7,50%", max: "Rp 40.000" },
+        { sub: "Aksesoris Outdoor", jenis: "Payung, Topi Olahraga, Jas Hujan", gox: "7,50%", max: "Rp 40.000" },
+        { sub: "Olahraga Lainnya", jenis: "Yoga, Pilates, Tinju, Bulu Tangkis, Tenis", gox: "8,00%", max: "Rp 40.000" }
+      ],
+      "Hobi & Koleksi": [
+        { sub: "Alat Musik", jenis: "Gitar, Keyboard, Piano, Drum, Ukulele", gox: "6,00%", max: "Rp 40.000" },
+        { sub: "Aksesoris Musik", jenis: "Pick Gitar, Cable, Stand Mic, Seat", gox: "6,00%", max: "Rp 40.000" },
+        { sub: "Photo Album", jenis: "Photo Album", gox: "6,00%", max: "Rp 40.000" },
+        { sub: "Perlengkapan Menjahit", jenis: "Mesin Jahit, Benang, Jarum, Kain", gox: "6,50%", max: "Rp 40.000" },
+        { sub: "CD, DVD & Vinyl", jenis: "CD, DVD, Blu-ray, Vinyl Record", gox: "7,50%", max: "Rp 40.000" },
+        { sub: "Souvenir & Hadiah", jenis: "Gantungan Kunci, Magnet Kulkas, Celengan", gox: "8,00%", max: "Rp 40.000" },
+        { sub: "Action Figure", jenis: "Action Figure, Funko Pop, Nendoroid", gox: "8,00%", max: "Rp 40.000" },
+        { sub: "Koleksi Lainnya", jenis: "Diecast, Koleksi Coins, Koleksi Card", gox: "8,00%", max: "Rp 40.000" },
+        { sub: "Mainan & Games", jenis: "Board Game, Puzzle, Rubik, Card Game", gox: "8,00%", max: "Rp 40.000" },
+        { sub: "Hobi & Koleksi Lainnya", jenis: "Hobi & Koleksi Lainnya", gox: "8,00%", max: "Rp 40.000" }
+      ],
+      "Hewan Peliharaan": [
+        { sub: "Makanan Kucing", jenis: "Makanan Kucing, Snack Kucing", gox: "8,00%", max: "Rp 40.000" },
+        { sub: "Makanan Anjing", jenis: "Makanan Anjing, Snack Anjing", gox: "8,00%", max: "Rp 40.000" },
+        { sub: "Makanan Hewan Lainnya", jenis: "Makanan Burung, Makanan Ikan, Snack Hewan", gox: "8,00%", max: "Rp 40.000" },
+        { sub: "Aksesoris Kucing & Anjing", jenis: "Pasir Kucing, Litter Box, Rumah Kucing, Rumah Anjing", gox: "8,00%", max: "Rp 40.000" },
+        { sub: "Aksesoris Hewan Lainnya", jenis: "Kalung, Tali, Harness, Mainan Hewan", gox: "8,00%", max: "Rp 40.000" },
+        { sub: "Perawatan Hewan", jenis: "Shampo Hewan, Vitamin Hewan, Obat Kutu", gox: "7,50%", max: "Rp 40.000" },
+        { sub: "Grooming Hewan", jenis: "Alat Grooming, Sisir, Gunting Kuku", gox: "7,50%", max: "Rp 40.000" },
+        { sub: "Hewan Peliharaan Lainnya", jenis: "Hewan Peliharaan Lainnya", gox: "6,00%", max: "Rp 40.000" }
+      ],
+      "Perlengkapan Rumah": [
+        { sub: "Furniture", jenis: "Sofa, Lemari, Meja, Kursi, Rak", gox: "7,50%", max: "Rp 40.000" },
+        { sub: "Dekorasi", jenis: "Lukisan, Vas, Jam Dinding, Karpet, Tirai", gox: "8,00%", max: "Rp 40.000" },
+        { sub: "Kamar Tidur", jenis: "Kasur, Bantal, Selimut, Sprei, Guling", gox: "7,50%", max: "Rp 40.000" },
+        { sub: "Kamar Mandi", jenis: "Shower, Closet, Bathub, Kran, Handuk", gox: "7,50%", max: "Rp 40.000" },
+        { sub: "Perlengkapan Dapur", jenis: "Panci, Wajan, Rice Cooker, Blender", gox: "8,00%", max: "Rp 40.000" },
+        { sub: "Peralatan Makan", jenis: "Piring, Gelas, Mangkuk, Sendok, Garpu", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Alat Pertukangan", jenis: "Tool Set, Kunci, Palu, Bor, Paku", gox: "7,50%", max: "Rp 40.000" },
+        { sub: "Taman", jenis: "Pot, Pupuk, Benih, Peralatan Berkebun", gox: "7,50%", max: "Rp 40.000" },
+        { sub: "Lampu", jenis: "Lampu LED, Lampu Dinding, Lampu Meja", gox: "7,50%", max: "Rp 40.000" },
+        { sub: "Organizer Rumah", jenis: "Organizer Dapur, Organizer Lemari, Rak Sepatu", gox: "8,00%", max: "Rp 40.000" },
+        { sub: "Pengharum Ruangan", jenis: "Diffuser, Essential Oil, Aromatherapy", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Alat Keamanan", jenis: "Brankas, gembok, Kamera IP", gox: "6,50%", max: "Rp 40.000" },
+        { sub: "Perawatan Rumah", jenis: "Pembersih Lantai, Pengharum Pakaian, Deterjen", gox: "6,50%", max: "Rp 40.000" },
+        { sub: "Perlengkapan Keagamaan", jenis: "Perlengkapan Keagamaan", gox: "6,50%", max: "Rp 40.000" },
+        { sub: "Perlengkapan Pesta", jenis: "Balon, Dekorasi Pesta, Topi Pesta", gox: "7,50%", max: "Rp 40.000" },
+        { sub: "Perlengkapan Rumah Lainnya", jenis: "Perlengkapan Rumah Lainnya", gox: "8,00%", max: "Rp 40.000" }
+      ],
+      "Otomotif": [
+        { sub: "Mobil", jenis: "Mobil", gox: "7,50%", max: "Rp 40.000" },
+        { sub: "Aksesoris Mobil", jenis: "Spion, Sarung Jok, Karpet, Aksesoris Interior", gox: "7,50%", max: "Rp 40.000" },
+        { sub: "Aksesoris Eksterior Mobil", jenis: "Sticker, Emblem, Grille, Body Kit", gox: "7,50%", max: "Rp 40.000" },
+        { sub: "Oli & Pelumas", jenis: "Oli Mesin, Grease, Coolant", gox: "7,50%", max: "Rp 40.000" },
+        { sub: "Suku Cadang Mobil", jenis: "Ban, Rem, Lampu, Filter, Aki", gox: "7,50%", max: "Rp 40.000" },
+        { sub: "Perawatan Kendaraan", jenis: "Wax, Polish, Vacuum Cleaner Mobil", gox: "7,50%", max: "Rp 40.000" },
+        { sub: "Sepeda Motor", jenis: "Sepeda Motor", gox: "7,50%", max: "Rp 40.000" },
+        { sub: "Aksesoris Motor", jenis: "Helm, Sarung Tangan, Jaket Motor", gox: "7,50%", max: "Rp 40.000" },
+        { sub: "Suku Cadang Motor", jenis: "Oli Motor, Ban Motor, Rem Motor", gox: "7,50%", max: "Rp 40.000" }
+      ],
+      "Tiket, Voucher & Layanan": [
+        { sub: "Pulsa & Paket Data", jenis: "Pulsa, Paket Data, Token Listrik", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Voucher Game", jenis: "Voucher Game Online, Voucher Streaming", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Tiket Event", jenis: "Tiket Konser, Tiket Bioskop, Tiket Travel", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Layanan", jenis: "Layanan Laundry, Layanan Kebersihan, Jasa Service", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "E-Money & Top Up", jenis: "E-Wallet, GoPay, OVO, Dana, ShopeePay", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Travel & Tour", jenis: "Tiket Pesawat, Tiket Kereta, Voucher Hotel", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Makanan & Minuman", jenis: "Voucher Makanan, Gift Card Restoran", gox: "5,50%", max: "Rp 40.000" },
+        { sub: "Ritel", jenis: "Voucher Belanja, Gift Card", gox: "5,50%", max: "Rp 40.000" }
+      ]
+    };
+
+    const SPECIAL_DATA = {
+      "Fashion": [
+        { sub: "Logam Mulia", jenis: "Platinum & Emas, Perak, Berlian, Permata, Logam Mulia Lainnya", gox: "3,50%", max: "Rp 60.000" },
+        { sub: "Perhiasan Berharga", jenis: "Kalung, Gelang Tangan, Cincin, Anting, Gelang Kaki, Liontin, Bros & Pin, Set Perhiasan, Perhiasan Berharga Lainnya", gox: "3,50%", max: "Rp 60.000" },
+        { sub: "Fashion Aksesoris Tambahan", jenis: "Masker", gox: "9,50%", max: "Rp 60.000" },
+        { sub: "Fashion Aksesoris Rambut", jenis: "Bando, Ikat Rambut, Jepitan Rambut, Bros, Jepitan, Pita, Scrunchie, Rambut Palsu, Hiasan Kepala, Tiara, Mahkota Bunga", gox: "9,50%", max: "Rp 60.000" },
+        { sub: "Fashion Aksesoris Lainnya", jenis: "Anting, Cincin, Gelang, Kalung, Topi, Sarung Tangan, Ikat Pinggang, Kacamata, Dasi, Set & Paket Aksesoris, Syal & Selendang", gox: "9,50%", max: "Rp 60.000" },
+        { sub: "Fashion Pakaian", jenis: "Kaos, Kemeja, Dress, Celana, Rok, Jaket, Sweater, Hoodie, Blazer, Jas, Kostum, Pakaian Dalam, Baju Tidur, Pakaian Kerja, Pakaian Tradisional, Set Pakaian", gox: "9,50%", max: "Rp 60.000" },
+        { sub: "Fashion Sepatu & Tas", jenis: "Sneakers, Sandal, Heels, Boot, Tas, Dompet, Ransel, Tote Bag, Tas Kerja, Tas Laptop, Top Handle Bag, Clutch", gox: "9,50%", max: "Rp 60.000" },
+        { sub: "Fashion Bayi & Anak", jenis: "Pakaian Bayi, Pakaian Anak Laki-Laki, Pakaian Anak Perempuan, Sepatu Bayi, Sepatu Anak, Aksesoris Bayi & Anak", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Fashion Muslim", jenis: "Mukena, Hijab, Pashmina, Ciput, Gamis, Abaya, Baju Kurung, Peci, Songkok, Sajadah, Baju Muslim Pria, Baju Muslim Anak", gox: "9,00%", max: "Rp 60.000" },
+        { sub: "Fashion Muslim Tambahan", jenis: "Kostum Muslim, Pakaian Renang Muslim, Outerwear Muslim", gox: "9,50%", max: "Rp 60.000" },
+        { sub: "Jam Tangan", jenis: "Jam Tangan Pria, Jam Tangan Wanita, Jam Tangan Couple, Jam Tangan Lainnya, Aksesoris Jam Tangan", gox: "9,50%", max: "Rp 60.000" },
+        { sub: "Fashion Lainnya", jenis: "Fashion Lainnya", gox: "9,50%", max: "Rp 60.000" }
+      ],
+      "Handphone, Tablet & Aksesoris": [
+        { sub: "Handphone", jenis: "Handphone", gox: "2,50%", max: "Rp 60.000" },
+        { sub: "Tablet", jenis: "Tablet", gox: "2,50%", max: "Rp 60.000" },
+        { sub: "Aksesoris Handphone & Tablet", jenis: "Charger, Kabel Data, Casing, Screen Protector, Powerbank, Headset, Tongsis, Flashdisk OTG, Card Reader", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Aksesoris Lainnya", jenis: "Baterai, Stylus, Phone Holder, Pouch, Tali Gantungan, Travel Adaptor, Modem, Kartu Memori, Wearable", gox: "7,00%", max: "Rp 60.000" }
+      ],
+      "Komputer & Laptop": [
+        { sub: "Laptop", jenis: "Laptop", gox: "2,50%", max: "Rp 60.000" },
+        { sub: "Desktop", jenis: "PC Desktop, All-in-One, PC Mini", gox: "2,50%", max: "Rp 60.000" },
+        { sub: "Monitor", jenis: "Monitor", gox: "2,50%", max: "Rp 60.000" },
+        { sub: "Komponen PC", jenis: "RAM, SSD, HDD, VGA, Processor, Motherboard, Power Supply, Casing, Optical Drive, UPS", gox: "3,50%", max: "Rp 60.000" },
+        { sub: "Printer & Scanner", jenis: "Printer, Scanner, Tinta Printer, 3D Printer", gox: "5,00%", max: "Rp 60.000" },
+        { sub: "Penyimpanan Data", jenis: "Flashdisk, SSD Eksternal, Hard Disk Eksternal, NAS", gox: "5,00%", max: "Rp 60.000" },
+        { sub: "Keyboard & Mouse", jenis: "Keyboard, Mouse, Drawing Tablet", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Aksesoris Komputer", jenis: "Mouse Pad, Cooling Pad, Webcam, USB Hub, Speaker Eksternal", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Network Component", jenis: "Modem, Router, Switch, Kabel LAN, WiFi Adapter", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Software", jenis: "Software Lisensi", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Peralatan Kantor", jenis: "Mesin Fotokopi, Mesin Absensi", gox: "5,00%", max: "Rp 60.000" },
+        { sub: "Komputer Lainnya", jenis: "Komputer & Aksesoris Lainnya", gox: "7,00%", max: "Rp 60.000" }
+      ],
+      "Elektronik": [
+        { sub: "Proyektor & Aksesoris", jenis: "Proyektor, Layar Proyektor, Pointer", gox: "5,00%", max: "Rp 60.000" },
+        { sub: "Peralatan Listrik Besar", jenis: "AC, AC Portable, Kipas Angin, Mesin Cuci, Pengering Pakaian, Water Heater", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Peralatan Listrik Kecil", jenis: "Setrika, Mesin Jahit, Vacuum Cleaner, Dispenser, Microwave, Oven, Rice Cooker", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Perangkat Dapur", jenis: "Mesin Kopi, Blender, Air Fryer, Mixer, Slow Cooker, Juicer, Deep Fryer", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Kulkas & Freezer", jenis: "Kulkas, Freezer, Kulkas Wine", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "TV & Aksesoris", jenis: "TV, Antena TV, TV Box, Bracket TV", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Baterai", jenis: "Baterai", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Remot Kontrol", jenis: "Remot Kontrol", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Rokok Elektronik", jenis: "Pod, Mod, Liquid, Aksesoris", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Flosser Elektrik", jenis: "Flosser Elektrik, Oral Irrigator", gox: "7,50%", max: "Rp 60.000" },
+        { sub: "Kelistrikan", jenis: "Stop Kontak, Saklar, Kabel, Pengaman Listrik, Alarm", gox: "8,00%", max: "Rp 60.000" },
+        { sub: "Elektronik Lainnya", jenis: "Elektronik Lainnya", gox: "7,00%", max: "Rp 60.000" }
+      ],
+      "Audio": [
+        { sub: "Earphone & Headphone", jenis: "Earphone, Headphone, Headset", gox: "6,00%", max: "Rp 60.000" },
+        { sub: "Speaker & Audio", jenis: "Speaker, Home Theater, Karaoke, AV Receiver", gox: "8,00%", max: "Rp 60.000" },
+        { sub: "Amplifier & Mixer", jenis: "Amplifier, Mixer, Audio Interface", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Mikrofon & Aksesoris", jenis: "Mikrofon, Mic Stand, Pop Filter", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Kabel Audio & Konverter", jenis: "Kabel AUX, Kabel HDMI, Konverter, Adapter", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Media Player", jenis: "MP3 Player, CD Player, DVD Player, Radio", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Audio Lainnya", jenis: "Audio Lainnya", gox: "7,00%", max: "Rp 60.000" }
+      ],
+      "Kamera & Drone": [
+        { sub: "Kamera", jenis: "Kamera Mirrorless, DSLR, Action Camera, Kamera Pocket, Kamera Instan", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Lensa", jenis: "Lensa Kamera", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Drone", jenis: "Drone, Drone Aksesoris", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Aksesoris Kamera", jenis: "Tripod, Flash, Gimbal, Stabilizer, Tas Kamera, Memory Card", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Aksesoris Lensa", jenis: "Filter Lensa, Hood Lensa, Cap Lensa, Adapter", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Kamera Keamanan", jenis: "CCTV, DVR, Kamera IP", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Perawatan Kamera", jenis: "Cleaning Kit, Lenspen, Dry Box", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Kamera & Drone Lainnya", jenis: "Kamera & Drone Lainnya", gox: "7,00%", max: "Rp 60.000" }
+      ],
+      "Gaming & Konsol": [
+        { sub: "Konsol Game", jenis: "Playstation, Xbox, Nintendo Switch, Steam Deck", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Video Game", jenis: "Game PS, Game Xbox, Game Switch, Game PC", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Aksesoris Gaming", jenis: "Controller, Gamepad, Steering Wheel, Fight Stick", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Gaming & Konsol Lainnya", jenis: "Gaming & Konsol Lainnya", gox: "7,00%", max: "Rp 60.000" }
+      ],
+      "Ibu & Bayi": [
+        { sub: "Susu Formula & Makanan Bayi", jenis: "Susu Formula, Bubur Bayi, Camilan Bayi", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Kesehatan Bayi", jenis: "Vitamin Bayi, Suplemen Bayi, Perawatan Bayi", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Kamar Bayi", jenis: "Boks Bayi, Ayunan, Baby Walker, Baby Bouncer", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Kesehatan Kehamilan", jenis: "Susu Ibu Hamil, Vitamin Ibu Hamil", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Perlengkapan Ibu Hamil", jenis: "Bantal Hamil, Penyangga Perut", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Perlengkapan Makan Bayi", jenis: "Botol Susu, Dot, Pompa ASI, Sterilizer, Gelas Bayi", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Perlengkapan Mandi Bayi", jenis: "Bath Tub, Towel Bayi, Perlengkapan Mandi Bayi", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Perlengkapan Travelling Bayi", jenis: "Stroller, Car Seat, Gendongan, Tas Popok", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Popok & Pispot", jenis: "Popok Bayi, Popok Celana, Pispot", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Set & Paket Hadiah", jenis: "Set & Paket Hadiah Bayi", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Mainan Bayi & Anak", jenis: "Mainan Edukatif, Boneka, Mainan Bayi, Mainan Interaktif", gox: "9,50%", max: "Rp 60.000" },
+        { sub: "Ibu & Bayi Lainnya", jenis: "Ibu & Bayi Lainnya", gox: "7,00%", max: "Rp 60.000" }
+      ],
+      "Kesehatan": [
+        { sub: "Obat-obatan & Alat Kesehatan", jenis: "Obat Tradisional, Alat Ukur Kesehatan, Termometer, Timbangan", gox: "7,50%", max: "Rp 60.000" },
+        { sub: "Kesehatan Seksual", jenis: "Kondom, Pelumas, Suplemen Pria/Wanita", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Perawatan Diri", jenis: "Sikat Gigi, Pasta Gigi, Pembalut, Perawatan Kulit", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Suplemen Makanan", jenis: "Vitamin, Suplemen, Colagen, Protein", gox: "7,50%", max: "Rp 60.000" },
+        { sub: "Alat Pijat & Terapi", jenis: "Alat Pijat, Foot Spa, Massage Gun", gox: "7,50%", max: "Rp 60.000" },
+        { sub: "Kesehatan Lainnya", jenis: "Kesehatan Lainnya", gox: "7,50%", max: "Rp 60.000" }
+      ],
+      "Makanan & Minuman": [
+        { sub: "Bahan Pokok", jenis: "Beras, Mie, Bumbu Masak, Seafood Kering", gox: "7,50%", max: "Rp 60.000" },
+        { sub: "Makanan Segar & Beku", jenis: "Daging, Ikan, Sayuran, Buah Segar, Makanan Beku", gox: "7,50%", max: "Rp 60.000" },
+        { sub: "Bahan Baking", jenis: "Tepung, Baking Powder, Butter, Cokelat", gox: "7,50%", max: "Rp 60.000" },
+        { sub: "Makanan Instan", jenis: "Mie Instan, Nasi Instan, Hotpot Instan", gox: "7,50%", max: "Rp 60.000" },
+        { sub: "Makanan Ringan", jenis: "Biskuit, Keripik, Permen, Cokelat, Wafer", gox: "7,50%", max: "Rp 60.000" },
+        { sub: "Minuman", jenis: "Kopi, Teh, Susu, Jus, Minuman Serbuk", gox: "7,50%", max: "Rp 60.000" },
+        { sub: "Susu & Olahan", jenis: "Susu Bubuk, Susu Cair, Yoghurt, Keju, Butter, Telur", gox: "7,50%", max: "Rp 60.000" },
+        { sub: "Roti & Kue", jenis: "Roti, Kue, Pastry, Bolu, Brownies", gox: "7,50%", max: "Rp 60.000" },
+        { sub: "Makanan & Minuman Lainnya", jenis: "Makanan & Minuman Lainnya", gox: "7,50%", max: "Rp 60.000" }
+      ],
+      "Perawatan & Kecantikan": [
+        { sub: "Kosmetik", jenis: "Foundation, Bedak, Lipstik, Eyeshadow, Maskara, Blush On", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Perawatan Wajah", jenis: "Pembersih Wajah, Toner, Serum, Moisturizer, Sunscreen, Masker Wajah", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Perawatan Tubuh", jenis: "Sabun Mandi, Body Lotion, Body Cream, Deodoran", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Perawatan Rambut", jenis: "Shampo, Kondisioner, Hair Treatment, Pewarna Rambut", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Alat Kecantikan", jenis: "Make Up Brush, Hair Dryer, Hair Straightener, Curling Iron", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Parfum", jenis: "Parfum, Body Mist, Eau de Toilette", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Perawatan Pria", jenis: "Perawatan Wajah Pria, Shaving, Perawatan Rambut Pria", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Perawatan Kuku", jenis: "Cat Kuku, Perawatan Kuku, Nail Art", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Paket & Set Kecantikan", jenis: "Paket Skincare, Paket Make Up, Gift Set", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Perawatan & Kecantikan Lainnya", jenis: "Perawatan & Kecantikan Lainnya", gox: "7,00%", max: "Rp 60.000" }
+      ],
+      "Buku & Alat Tulis": [
+        { sub: "Alat Tulis", jenis: "Pulpen, Pensil, Penghapus, Spidol, Highlighter", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Buku Tulis & Kertas", jenis: "Notebook, Memo, Kertas, Sticky Notes", gox: "7,50%", max: "Rp 60.000" },
+        { sub: "Buku Bacaan", jenis: "Novel, Komik, Buku Anak, Buku Edukasi", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Buku & Majalah Lainnya", jenis: "Majalah, E-Book, Buku Bayi", gox: "7,50%", max: "Rp 60.000" },
+        { sub: "Perlengkapan Menggambar", jenis: "Pensil Warna, Cat Air, Cat Minyak, Kanvas, Kuas Lukis", gox: "7,50%", max: "Rp 60.000" },
+        { sub: "Perlengkapan Sekolah & Kantor", jenis: "Map, Folder, Stapler, Perforator, Kalkulator", gox: "7,50%", max: "Rp 60.000" },
+        { sub: "Pembungkus Kado", jenis: "Kertas Kado, Tas Kado, Pita Kado, Kardus", gox: "7,50%", max: "Rp 60.000" },
+        { sub: "Surat-Menyurat", jenis: "Amplop, Materai, Perangko", gox: "7,50%", max: "Rp 60.000" },
+        { sub: "Buku & Alat Tulis Lainnya", jenis: "Buku & Alat Tulis Lainnya", gox: "7,50%", max: "Rp 60.000" }
+      ],
+      "Olahraga & Outdoor": [
+        { sub: "Sepatu Olahraga", jenis: "Sepatu Basket, Sepatu Lari, Sepatu Futsal, Sepatu Hiking", gox: "9,00%", max: "Rp 60.000" },
+        { sub: "Pakaian Olahraga", jenis: "Jersey, Sports Bra, Celana Olahraga, Baju Renang", gox: "9,00%", max: "Rp 60.000" },
+        { sub: "Alat Olahraga", jenis: "Raket, Shuttlecock, Bola, Net", gox: "9,00%", max: "Rp 60.000" },
+        { sub: "Fitness & Gym", jenis: "Dumbbell, Barbell, Resistance Band, Matras Yoga", gox: "9,00%", max: "Rp 60.000" },
+        { sub: "Camping & Hiking", jenis: "Tenda, Sleeping Bag, Kompor Portable, Senter", gox: "9,00%", max: "Rp 60.000" },
+        { sub: "Sepeda & Aksesoris", jenis: "Sepeda, Helm, Pompa Sepeda, Senter", gox: "9,00%", max: "Rp 60.000" },
+        { sub: "Aksesoris Outdoor", jenis: "Payung, Topi Olahraga, Jas Hujan", gox: "9,00%", max: "Rp 60.000" },
+        { sub: "Olahraga Lainnya", jenis: "Yoga, Pilates, Tinju, Bulu Tangkis, Tenis", gox: "9,50%", max: "Rp 60.000" }
+      ],
+      "Hobi & Koleksi": [
+        { sub: "Alat Musik", jenis: "Gitar, Keyboard, Piano, Drum, Ukulele", gox: "7,50%", max: "Rp 60.000" },
+        { sub: "Aksesoris Musik", jenis: "Pick Gitar, Cable, Stand Mic, Seat", gox: "7,50%", max: "Rp 60.000" },
+        { sub: "Photo Album", jenis: "Photo Album", gox: "7,50%", max: "Rp 60.000" },
+        { sub: "Perlengkapan Menjahit", jenis: "Mesin Jahit, Benang, Jarum, Kain", gox: "8,00%", max: "Rp 60.000" },
+        { sub: "CD, DVD & Vinyl", jenis: "CD, DVD, Blu-ray, Vinyl Record", gox: "9,00%", max: "Rp 60.000" },
+        { sub: "Souvenir & Hadiah", jenis: "Gantungan Kunci, Magnet Kulkas, Celengan", gox: "9,50%", max: "Rp 60.000" },
+        { sub: "Action Figure", jenis: "Action Figure, Funko Pop, Nendoroid", gox: "9,50%", max: "Rp 60.000" },
+        { sub: "Koleksi Lainnya", jenis: "Diecast, Koleksi Coins, Koleksi Card", gox: "9,50%", max: "Rp 60.000" },
+        { sub: "Mainan & Games", jenis: "Board Game, Puzzle, Rubik, Card Game", gox: "9,50%", max: "Rp 60.000" },
+        { sub: "Hobi & Koleksi Lainnya", jenis: "Hobi & Koleksi Lainnya", gox: "9,50%", max: "Rp 60.000" }
+      ],
+      "Hewan Peliharaan": [
+        { sub: "Makanan Kucing", jenis: "Makanan Kucing, Snack Kucing", gox: "9,50%", max: "Rp 60.000" },
+        { sub: "Makanan Anjing", jenis: "Makanan Anjing, Snack Anjing", gox: "9,50%", max: "Rp 60.000" },
+        { sub: "Makanan Hewan Lainnya", jenis: "Makanan Burung, Makanan Ikan, Snack Hewan", gox: "9,50%", max: "Rp 60.000" },
+        { sub: "Aksesoris Kucing & Anjing", jenis: "Pasir Kucing, Litter Box, Rumah Kucing, Rumah Anjing", gox: "9,50%", max: "Rp 60.000" },
+        { sub: "Aksesoris Hewan Lainnya", jenis: "Kalung, Tali, Harness, Mainan Hewan", gox: "9,50%", max: "Rp 60.000" },
+        { sub: "Perawatan Hewan", jenis: "Shampo Hewan, Vitamin Hewan, Obat Kutu", gox: "9,00%", max: "Rp 60.000" },
+        { sub: "Grooming Hewan", jenis: "Alat Grooming, Sisir, Gunting Kuku", gox: "9,00%", max: "Rp 60.000" },
+        { sub: "Hewan Peliharaan Lainnya", jenis: "Hewan Peliharaan Lainnya", gox: "7,50%", max: "Rp 60.000" }
+      ],
+      "Perlengkapan Rumah": [
+        { sub: "Furniture", jenis: "Sofa, Lemari, Meja, Kursi, Rak", gox: "9,00%", max: "Rp 60.000" },
+        { sub: "Dekorasi", jenis: "Lukisan, Vas, Jam Dinding, Karpet, Tirai", gox: "9,50%", max: "Rp 60.000" },
+        { sub: "Kamar Tidur", jenis: "Kasur, Bantal, Selimut, Sprei, Guling", gox: "9,00%", max: "Rp 60.000" },
+        { sub: "Kamar Mandi", jenis: "Shower, Closet, Bathub, Kran, Handuk", gox: "9,00%", max: "Rp 60.000" },
+        { sub: "Perlengkapan Dapur", jenis: "Panci, Wajan, Rice Cooker, Blender", gox: "9,50%", max: "Rp 60.000" },
+        { sub: "Peralatan Makan", jenis: "Piring, Gelas, Mangkuk, Sendok, Garpu", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Alat Pertukangan", jenis: "Tool Set, Kunci, Palu, Bor, Paku", gox: "9,00%", max: "Rp 60.000" },
+        { sub: "Taman", jenis: "Pot, Pupuk, Benih, Peralatan Berkebun", gox: "9,00%", max: "Rp 60.000" },
+        { sub: "Lampu", jenis: "Lampu LED, Lampu Dinding, Lampu Meja", gox: "9,00%", max: "Rp 60.000" },
+        { sub: "Organizer Rumah", jenis: "Organizer Dapur, Organizer Lemari, Rak Sepatu", gox: "9,50%", max: "Rp 60.000" },
+        { sub: "Pengharum Ruangan", jenis: "Diffuser, Essential Oil, Aromatherapy", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Alat Keamanan", jenis: "Brankas, Gembok, Kamera IP", gox: "8,00%", max: "Rp 60.000" },
+        { sub: "Perawatan Rumah", jenis: "Pembersih Lantai, Pengharum Pakaian, Deterjen", gox: "8,00%", max: "Rp 60.000" },
+        { sub: "Perlengkapan Keagamaan", jenis: "Perlengkapan Keagamaan", gox: "8,00%", max: "Rp 60.000" },
+        { sub: "Perlengkapan Pesta", jenis: "Balon, Dekorasi Pesta, Topi Pesta", gox: "9,00%", max: "Rp 60.000" },
+        { sub: "Perlengkapan Rumah Lainnya", jenis: "Perlengkapan Rumah Lainnya", gox: "9,50%", max: "Rp 60.000" }
+      ],
+      "Otomotif": [
+        { sub: "Mobil", jenis: "Mobil", gox: "9,00%", max: "Rp 60.000" },
+        { sub: "Aksesoris Mobil", jenis: "Spion, Sarung Jok, Karpet, Aksesoris Interior", gox: "9,00%", max: "Rp 60.000" },
+        { sub: "Aksesoris Eksterior Mobil", jenis: "Sticker, Emblem, Grille, Body Kit", gox: "9,00%", max: "Rp 60.000" },
+        { sub: "Oli & Pelumas", jenis: "Oli Mesin, Grease, Coolant", gox: "9,00%", max: "Rp 60.000" },
+        { sub: "Suku Cadang Mobil", jenis: "Ban, Rem, Lampu, Filter, Aki", gox: "9,00%", max: "Rp 60.000" },
+        { sub: "Perawatan Kendaraan", jenis: "Wax, Polish, Vacuum Cleaner Mobil", gox: "9,00%", max: "Rp 60.000" },
+        { sub: "Sepeda Motor", jenis: "Sepeda Motor", gox: "9,00%", max: "Rp 60.000" },
+        { sub: "Aksesoris Motor", jenis: "Helm, Sarung Tangan, Jaket Motor", gox: "9,00%", max: "Rp 60.000" },
+        { sub: "Suku Cadang Motor", jenis: "Oli Motor, Ban Motor, Rem Motor", gox: "9,00%", max: "Rp 60.000" }
+      ],
+      "Tiket, Voucher & Layanan": [
+        { sub: "Pulsa & Paket Data", jenis: "Pulsa, Paket Data, Token Listrik", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Voucher Game", jenis: "Voucher Game Online, Voucher Streaming", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Tiket Event", jenis: "Tiket Konser, Tiket Bioskop, Tiket Travel", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Layanan", jenis: "Layanan Laundry, Layanan Kebersihan, Jasa Service", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "E-Money & Top Up", jenis: "E-Wallet, GoPay, OVO, Dana, ShopeePay", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Travel & Tour", jenis: "Tiket Pesawat, Tiket Kereta, Voucher Hotel", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Makanan & Minuman", jenis: "Voucher Makanan, Gift Card Restoran", gox: "7,00%", max: "Rp 60.000" },
+        { sub: "Ritel", jenis: "Voucher Belanja, Gift Card", gox: "7,00%", max: "Rp 60.000" }
+      ]
+    };
+
+    const CAT_ICONS = {
+      'Fashion': 'checkroom',
+      'Handphone, Tablet & Aksesoris': 'smartphone',
+      'Komputer & Laptop': 'computer',
+      'Elektronik': 'electrical_services',
+      'Audio': 'headphones',
+      'Kamera & Drone': 'photo_camera',
+      'Gaming & Konsol': 'sports_esports',
+      'Ibu & Bayi': 'child_care',
+      'Kesehatan': 'health_and_safety',
+      'Makanan & Minuman': 'restaurant',
+      'Perawatan & Kecantikan': 'face_retouching_natural',
+      'Buku & Alat Tulis': 'menu_book',
+      'Olahraga & Outdoor': 'sports_soccer',
+      'Hobi & Koleksi': 'extension',
+      'Hewan Peliharaan': 'pets',
+      'Perlengkapan Rumah': 'home',
+      'Otomotif': 'directions_car',
+      'Tiket, Voucher & Layanan': 'confirmation_number',
+    };
+
+    function parseRate(str) {
+      return parseFloat(str.replace(',', '.').replace('%', '').trim()) || 0;
+    }
+
+    function getRateClass(rateStr, type) {
+      const r = parseRate(rateStr);
+      const suffix = type === 'normal' ? 'star-pill' : 'mall-pill';
+      if (r >= 9) return suffix + ' high-rate';
+      if (r <= 3) return suffix + ' low-rate';
+      return suffix;
+    }
+
+    function getRateRange(items) {
+      const rates = items.map(i => parseRate(i.gox));
+      const mn = Math.min(...rates), mx = Math.max(...rates);
+      if (mn === mx) return mn.toFixed(2).replace('.', ',') + '%';
+      return mn.toFixed(2).replace('.', ',') + '% – ' + mx.toFixed(2).replace('.', ',') + '%';
+    }
+
+    function buildAllCards(type) {
+      const data = type === 'normal' ? NORMAL_DATA : SPECIAL_DATA;
+      const container = document.getElementById(`accordion-${type}`);
+      const cats = Object.keys(data).sort();
+      
+      container.innerHTML = cats.map(cat => {
+        const items = data[cat];
+        const iconName = CAT_ICONS[cat] || 'category';
+        return `
+          <div class="cat-card ${type}-card">
+            <div class="cat-header" onclick="toggleCard(this)">
+              <div class="cat-left">
+                <div class="cat-icon"><span class="material-symbols-outlined" aria-hidden="true">${iconName}</span></div>
+                <div>
+                  <div class="cat-name">${cat}</div>
+                  <div class="cat-count">${items.length} sub kategori</div>
+                </div>
+              </div>
+              <div class="cat-right">
+                <span class="rate-range">${getRateRange(items)}</span>
+                <span class="material-symbols-outlined expand-icon" aria-hidden="true">expand_more</span>
+              </div>
+            </div>
+            <div class="cat-body">
+              <table class="sub-table">
+                <thead>
+                  <tr>
+                    <th>Sub Kategori</th>
+                    <th>Jenis Produk</th>
+                    <th style="text-align: right;">Biaya GOX</th>
+                    <th style="text-align: center;">Maks</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${items.map(item => `
+                    <tr>
+                      <td><strong>${item.sub}</strong></td>
+                      <td style="color:#5A5A7A;font-size:12px;">${item.jenis}</td>
+                      <td style="text-align: right;"><span class="admin-pill ${getRateClass(item.gox, type)}">${item.gox}</span></td>
+                      <td style="color:#5A5A7A;font-size:11px;text-align:center;">${item.max}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleCard(header) {
+      const card = header.parentElement;
+      const body = card.querySelector('.cat-body');
+      const icon = header.querySelector('.expand-icon');
+      const isOpen = card.classList.contains('open');
+      
+      if (isOpen) {
+        card.classList.remove('open');
+        body.style.display = 'none';
+        icon.style.transform = 'rotate(0deg)';
+      } else {
+        card.classList.add('open');
+        body.style.display = 'block';
+        icon.style.transform = 'rotate(180deg)';
+      }
+    }
+
+    function filterAll(type) {
+      const q = document.getElementById(`search-${type}`).value.toLowerCase();
+      const data = type === 'normal' ? NORMAL_DATA : SPECIAL_DATA;
+      const container = document.getElementById(`accordion-${type}`);
+      const cats = Object.keys(data).sort();
+
+      if (!q) {
+        buildAllCards(type);
+        return;
+      }
+
+      let html = '';
+      let hasResults = false;
+
+      cats.forEach(cat => {
+        const items = data[cat];
+        const filtered = items.filter(i =>
+          i.sub.toLowerCase().includes(q) ||
+          i.jenis.toLowerCase().includes(q) ||
+          i.gox.toLowerCase().includes(q)
+        );
+
+        if (filtered.length > 0) {
+          hasResults = true;
+          const iconName = CAT_ICONS[cat] || 'category';
+          html += `
+            <div class="cat-card ${type}-card open">
+              <div class="cat-header" style="cursor: default;">
+                <div class="cat-left">
+                  <div class="cat-icon"><span class="material-symbols-outlined" aria-hidden="true">${iconName}</span></div>
+                  <div>
+                    <div class="cat-name">${cat}</div>
+                    <div class="cat-count">${filtered.length} dari ${items.length} sub kategori</div>
+                  </div>
+                </div>
+                <div class="cat-right">
+                  <span class="rate-range">${getRateRange(filtered)}</span>
+                </div>
+              </div>
+              <div class="cat-body" style="display: block;">
+                <table class="sub-table">
+                  <thead>
+                    <tr>
+                      <th>Sub Kategori</th>
+                      <th>Jenis Produk</th>
+                      <th style="text-align: right;">Biaya GOX</th>
+<th style="text-align: center;" class="hide-mobile">Maks</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${filtered.map(item => `
+                      <tr>
+                        <td><strong>${item.sub}</strong></td>
+                        <td style="color:#5A5A7A;font-size:12px;">${item.jenis}</td>
+                        <td style="text-align: right;"><span class="admin-pill ${getRateClass(item.gox, type)}">${item.gox}</span></td>
+<td style="color:#5A5A7A;font-size:11px;text-align:center;" class="hide-mobile">${item.max}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }
+      });
+
+      if (!hasResults) {
+        container.innerHTML = '<div class="no-results"><span class="material-symbols-outlined icon">search_off</span><div>Tidak ada hasil ditemukan</div></div>';
+        return;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function switchTab(type) {
+      document.querySelectorAll('.pill-btn').forEach((b, i) => b.classList.toggle('active', (i === 0 && type === 'normal') || (i === 1 && type === 'special')));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`panel-${type}`).classList.add('active');
+    }
+
+    buildAllCards('normal');
+    buildAllCards('special');
+
+    document.getElementById('normal-count').textContent = Object.keys(NORMAL_DATA).length;
+    document.getElementById('special-count').textContent = Object.keys(SPECIAL_DATA).length;
+  </script>
+  <script>
+    const headerNav = document.getElementById('headerNav');
+    const backBtn = document.querySelector('.back-btn');
+    const appsBtn = document.querySelector('.apps-btn');
+    const headerLogo = document.querySelector('.header-logo');
+    
+    function handleScroll() {
+        if (window.scrollY > 10) {
+            headerNav.style.background = 'rgba(255,255,255,0.80)';
+            headerNav.style.borderBottomColor = 'var(--border)';
+            backBtn.style.backgroundColor = 'rgba(255,255,255,0.9)';
+            backBtn.style.borderColor = 'var(--border)';
+            backBtn.style.color = 'var(--orange)';
+            appsBtn.style.backgroundColor = 'rgba(255,255,255,0.9)';
+            appsBtn.style.borderColor = 'var(--border)';
+            appsBtn.style.color = 'var(--orange)';
+            headerLogo.src = 'ginmarginoren.png';
+        } else {
+            headerNav.style.background = 'transparent';
+            headerNav.style.borderBottomColor = 'transparent';
+            backBtn.style.backgroundColor = 'rgba(255,255,255,0.2)';
+            backBtn.style.borderColor = 'rgba(255,255,255,0.4)';
+            backBtn.style.color = 'white';
+            appsBtn.style.backgroundColor = 'rgba(255,255,255,0.2)';
+            appsBtn.style.borderColor = 'rgba(255,255,255,0.4)';
+            appsBtn.style.color = 'white';
+            headerLogo.src = 'ginmargin.png';
+        }
+    }
+    
+    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+  </script>
+  <footer class="site-footer">
+    
+    <a href="https://rgdigilabs.com" target="_blank" rel="noopener"><img src="rgdigilabs.png" alt="rgdigilabs" height="25"></a>
+  </footer>
+  <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#EE4D2D">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GinMargin">
+<title>GinMargin - Shopee Profit Calculator</title>
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="ginmargin.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+<style>
+  :root {
+    --orange: #EE4D2D;
+    --orange2: #FF6B47;
+    --dark: #1A1A2E;
+    --dark2: #F5F5F7;
+    --mid: #6B6B80;
+    --white: #FFFFFF;
+    --border: #E8E8F0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { height: 100%; overflow: hidden; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--white);
+    color: var(--dark);
+  }
+
+  .glow-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .glow-orb-1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(238,77,45,0.08) 0%, transparent 70%);
+    top: -150px; left: -100px;
+  }
+  .glow-orb-2 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(255,107,71,0.05) 0%, transparent 70%);
+    bottom: 50px; right: -50px;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 40px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .nav-logo img { height: 48px; }
+
+  .main-content {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+    min-height: 0;
+  }
+
+  .left-panel {
+    padding: 40px 0;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(238,77,45,0.1);
+    border: 1px solid rgba(238,77,45,0.25);
+    border-radius: 100px;
+    padding: 6px 14px 6px 10px;
+    font-size: 12px;
+    color: var(--orange);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+  .hero-eyebrow .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--orange);
+    box-shadow: 0 0 6px var(--orange);
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    color: var(--dark);
+    margin-bottom: 16px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--orange);
+  }
+  .hero h1 .accent {
+    position: relative;
+    display: inline-block;
+  }
+  .hero h1 .accent::after {
+    content: '';
+    position: absolute;
+    bottom: 2px; left: 0; right: 0;
+    height: 4px;
+    background: var(--orange);
+    border-radius: 2px;
+    opacity: 0.6;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--mid);
+    line-height: 1.7;
+    max-width: 360px;
+  }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .tool-card {
+    position: relative;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    overflow: hidden;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .tool-card:hover {
+    transform: translateY(-3px);
+    background-color: #FFF3F0;
+    border-color: #EE4D2D;
+    box-shadow: 0 16px 40px #ee4d2d25;
+  }
+
+  .card-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .card-icon .material-symbols-outlined {
+    font-size: 24px;
+    font-variation-settings: 'FILL' 1, 'wght' 400;
+  }
+
+  .icon-profit {
+    background: linear-gradient(135deg, rgba(238,77,45,0.15), rgba(255,107,71,0.08));
+    border: 1px solid rgba(238,77,45,0.2);
+    color: #FF8060;
+  }
+  .icon-price {
+    background: linear-gradient(135deg, rgba(0,200,150,0.12), rgba(0,180,120,0.06));
+    border: 1px solid rgba(0,200,150,0.18);
+    color: #00C896;
+  }
+  .icon-admin {
+    background: linear-gradient(135deg, rgba(100,100,255,0.12), rgba(80,80,220,0.06));
+    border: 1px solid rgba(100,100,255,0.18);
+    color: #8080FF;
+  }
+  .icon-gox {
+    background: linear-gradient(135deg, rgba(255,180,0,0.12), rgba(255,150,0,0.06));
+    border: 1px solid rgba(255,180,0,0.18);
+    color: #FFB800;
+  }
+  .icon-roas {
+    background: linear-gradient(135deg, rgba(238,77,45,0.12), rgba(238,77,45,0.06));
+    border: 1px solid rgba(238,77,45,0.18);
+    color: #EE4D2D;
+  }
+
+  .card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: -0.3px;
+  }
+
+  .card-big-num {
+    position: absolute;
+    bottom: -8px;
+    right: 16px;
+    font-size: 80px;
+    font-weight: 800;
+    color: rgba(0,0,0,0.03);
+    line-height: 1;
+    letter-spacing: -4px;
+    pointer-events: none;
+  }
+  .tool-card:hover .card-big-num { color: rgba(238,77,45,0.06); }
+
+  .info-panel {
+    background: var(--dark2);
+    border-radius: 24px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+  }
+
+  .info-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .info-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: -0.5px;
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+
+  .info-desc {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .info-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--orange);
+    color: white;
+    box-shadow: 0 4px 12px rgba(238,77,45,0.3);
+  }
+  .btn-primary:hover {
+    background: var(--orange2);
+    transform: translateY(-1px);
+  }
+  .btn-secondary {
+    background: var(--white);
+    color: var(--dark);
+    border: 1.5px solid var(--border);
+  }
+  .btn-secondary:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+  }
+  .btn .material-symbols-outlined { font-size: 18px; }
+
+  footer {
+    flex-shrink: 0;
+    padding: 16px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--mid);
+  }
+
+  @media (max-width: 640px) {
+    footer {
+      margin-top: 40px;
+    }
+  }
+  footer strong { color: var(--dark); font-weight: 600; }
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .footer-brand img { height: 14px; }
+
+  @media (max-width: 1024px) {
+    html, body { overflow: auto; }
+    .wrapper { height: auto; min-height: 100vh; }
+    .main-content { grid-template-columns: 1fr; gap: 32px; }
+    .left-panel { order: 1; }
+    .tools-grid { order: 2; }
+    .info-panel { order: 0; padding: 24px; }
+  }
+
+  @media (max-width: 640px) {
+    .wrapper { padding: 16px 20px; }
+    .left-panel { text-align: center; }
+    .hero-eyebrow { justify-content: center; }
+    .hero h1 { letter-spacing: -1px; }
+    .hero-sub { margin-left: auto; margin-right: auto; margin-bottom: 8px; }
+    .main-content { display: flex; flex-direction: column; gap: 20px; align-items: stretch; }
+    .tools-grid { grid-template-columns: 1fr; width: 100%; }
+    .tool-card { width: 100%; max-width: 100%; }
+    .card-title { font-size: 16px; }
+    .info-buttons { flex-direction: column; }
+    .btn { justify-content: center; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="glow-orb glow-orb-1"></div>
+<div class="glow-orb glow-orb-2"></div>
+
+<div class="wrapper">
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <img src="ginmarginoren.png" alt="GinMargin">
+    </a>
+  </nav>
+
+  <div class="main-content">
+
+    <div class="left-panel">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        Tools Anti Boncos 2026
+      </div>
+      <div class="hero">
+        <h1>Panduan untuk<br>Seller Online</h1>
+      </div>
+      <p class="hero-sub">Tools lengkap untuk Seller Online mulai dari kalkulasi profit, menentukan harga jual, hingga referensi biaya admin terbaru.</p>
+    </div>
+
+    <div class="tools-grid">
+      <a href="kalkulator.html" class="tool-card">
+        <div class="card-icon icon-profit">
+          <span class="material-symbols-outlined">calculate</span>
+        </div>
+        <div class="card-title">Kalkulator Profit</div>
+      </a>
+
+      <a href="beroas.html" class="tool-card">
+        <div class="card-icon icon-roas">
+          <span class="material-symbols-outlined">trending_up</span>
+        </div>
+        <div class="card-title">Break Even ROAS</div>
+      </a>
+
+      <a href="hargajual.html" class="tool-card">
+        <div class="card-icon icon-price">
+          <span class="material-symbols-outlined">payments</span>
+        </div>
+        <div class="card-title">Cari Harga Jual</div>
+      </a>
+
+      <a href="adminfee.html" class="tool-card">
+        <div class="card-icon icon-admin">
+          <span class="material-symbols-outlined">receipt_long</span>
+        </div>
+        <div class="card-title">List Biaya Admin</div>
+      </a>
+
+      <a href="gox.html" class="tool-card">
+        <div class="card-icon icon-gox">
+          <span class="material-symbols-outlined">local_shipping</span>
+        </div>
+        <div class="card-title">Biaya GOX (2 Mei 2026)</div>
+      </a>
+    </div>
+
+  </div>
+
+  <footer>
+    <a href="https://rgdigilabs.com" target="_blank" rel="noopener" style="text-decoration: none;">
+      <div class="footer-brand">
+        <img src="rgdigilabs.png" alt="rgdigilabs" style="height: 24px; position: relative; top: -1px;">
+      </div>
+    </a>
+  </footer>
+
+</div>
+
+</body>
+</html>
