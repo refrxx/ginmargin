@@ -5,9 +5,14 @@
   "description": "Local sandbox auth-URL generator for Shopee Open Platform v2",
   "scripts": {
     "test": "node --test",
-    "shopee:auth-url": "node --env-file=.env.local scripts/shopee-auth-url.js"
+    "build": "node scripts/check-syntax.js",
+    "shopee:auth-url": "node --env-file=.env.local scripts/shopee-auth-url.js",
+    "db:migrate": "node --env-file=.env.local scripts/db-migrate.js"
   },
   "engines": {
     "node": ">=20.6.0"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.1"
   }
 }

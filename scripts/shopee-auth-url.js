@@ -16,6 +16,10 @@ function readRequired(name) {
 }
 
 try {
+  if (process.env.SHOPEE_ENV && process.env.SHOPEE_ENV !== 'sandbox') {
+    throw new Error('SHOPEE_ENV must be "sandbox"');
+  }
+
   const url = buildShopeeAuthUrl({
     partnerId: readRequired('SHOPEE_PARTNER_ID'),
     partnerKey: readRequired('SHOPEE_PARTNER_KEY'),

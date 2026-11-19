@@ -1,76 +1,135 @@
-# Shopee Open Platform v2 — Sandbox (terbatas)
+# Shopee Open Platform v2 — Sandbox
 
-## Ruang lingkup saat ini
+Integrasi ini khusus **sandbox**. Tidak memakai host produksi, tidak melakukan
+API write ke Shopee, dan tidak mengajukan Go-Live.
 
-Hanya pembuat **URL otorisasi sandbox bertanda tangan** yang berjalan lokal.
-Sesuai keputusan saat ini:
+## Arsitektur
 
-- Belum ada endpoint `/api/shopee/callback`.
-- Belum ada pertukaran kode otorisasi menjadi token.
-- Belum ada penyimpanan token.
-- Tidak menyentuh produksi dan tidak mengajukan Go-Live.
+- Website HTML tetap statis.
+- Vercel Function: `api/shopee/callback.js` → `/api/shopee/callback`
+- Database: Neon Postgres (`shopee_tokens`)
+- Token disimpan terenkripsi AES-256-GCM memakai `node:crypto`.
+- Refresh token dilakukan internal oleh `lib/token-store.js` saat access token
+  mendekati kedaluwarsa. Tidak ada endpoint refresh publik.
 
-Endpoint yang dipakai:
+## Endpoint Shopee yang dipakai
 
-```text
-https://openplatform.sandbox.test-stable.shopee.sg/api/v2/shop/auth_partner
-```
-
-Signature:
+Sandbox host:
 
 ```text
-HMAC-SHA256(partner_key, `${partner_id}/api/v2/shop/auth_partner${timestamp}`)
+https://openplatform.sandbox.test-stable.shopee.sg
 ```
 
-Hash lowercase hexadecimal. `timestamp` adalah Unix seconds dan URL hanya valid
-5 menit. Parameter query: `partner_id`, `timestamp`, `sign`, `redirect`.
-Domain `redirect` divalidasi terhadap `ginmargin.web.id`.
+| Fungsi | Path | Sign base string |
+|---|---|---|
+| Authorization | `/api/v2/shop/auth_partner` | `${partner_id}${path}${timestamp}` |
+| Tukar kode | `/api/v2/auth/token/get` | `${partner_id}${path}${timestamp}` |
+| Refresh token | `/api/v2/auth/access_token/get` | `${partner_id}${path}${timestamp}` |
+
+Signature: HMAC-SHA256, lowercase hexadecimal, timestamp Unix seconds.
+Kode otorisasi sekali pakai dan berlaku 10 menit.
+
+Redirect callback:
+
+```text
+https://ginmargin.web.id/api/shopee/callback
+```
+
+Domain ini cocok dengan Test Redirect URL Domain `https://ginmargin.web.id/`
+karena Shopee memvalidasi domain, bukan path penuh.
 
 ## Environment variables
 
-Salin `.env.example` menjadi `.env.local` lalu isi sendiri:
+Salin `.env.example` menjadi `.env.local`, lalu isi sendiri:
 
 ```text
+SHOPEE_ENV=sandbox
 SHOPEE_PARTNER_ID=...
 SHOPEE_PARTNER_KEY=...
 SHOPEE_REDIRECT_URL=https://ginmargin.web.id/api/shopee/callback
+DATABASE_URL=postgresql://...
+TOKEN_ENCRYPTION_KEY=...
 ```
 
-`.env.local` dan `.shopee-auth-url.txt` sudah masuk `.gitignore`.
+`TOKEN_ENCRYPTION_KEY` adalah base64 dari 32 byte acak. Buat lokal:
 
-Untuk Vercel, isi variabel dengan nama sama **hanya di environment Preview/Sandbox**
-ketika endpoint callback dan storage sudah disetujui. Jangan isi di Production.
+```powershell
+node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"
+```
 
-## Menjalankan tes
+Salin hasilnya langsung ke `.env.local` dan Vercel. Jangan tempel di chat, log,
+issue, atau commit.
 
-```bash
+`.env`, `.env.local`, `.env.*.local`, `.shopee-auth-url.txt`, dan `node_modules/`
+sudah masuk `.gitignore`.
+
+## Setup Neon
+
+1. Buat project/branch Neon khusus Sandbox/Preview.
+2. Salin connection string ke `DATABASE_URL` di `.env.local`.
+3. Jalankan migrasi lewat Neon SQL editor dengan isi
+   `db/migrations/001_shopee_tokens.sql`, atau:
+
+   ```powershell
+   npm run db:migrate
+   ```
+
+Migrasi membuat tabel `shopee_tokens` dengan ciphertext, IV, auth tag, waktu
+kedaluwarsa access token, dan waktu kedaluwarsa refresh token.
+
+## Setup Vercel
+
+Di Vercel → Project Settings → Environment Variables, isi untuk **Preview only**:
+
+```text
+SHOPEE_ENV=sandbox
+SHOPEE_PARTNER_ID
+SHOPEE_PARTNER_KEY
+SHOPEE_REDIRECT_URL=https://ginmargin.web.id/api/shopee/callback
+DATABASE_URL
+TOKEN_ENCRYPTION_KEY
+```
+
+Tandai sebagai sensitive/encrypted. Jangan isi di Production. Jangan deploy
+sebelum database dan env var siap.
+
+## Menjalankan tes dan build
+
+```powershell
 npm test
+npm run build
 ```
 
-Tes memakai partner key palsu dan nilai tetap. Tidak ada credential asli yang
-dibaca, dicetak, atau dikirim ke jaringan.
+`npm test` memakai mock untuk Shopee dan database. Tidak ada credential asli,
+tidak ada network, dan tidak ada token yang dicetak.
 
-## Mencoba alur tanpa mempublikasikan credential
+`npm run build` hanya melakukan syntax check karena website tetap statis.
 
-```bash
+## Membuat URL otorisasi
+
+```powershell
 npm run shopee:auth-url
 ```
 
-Script:
+Script membaca credential dari `.env.local`, menghitung signature server-side,
+lalu menulis URL ke `.shopee-auth-url.txt`. Terminal hanya menampilkan status
+aman. Buka file secara lokal, jangan tempel isinya ke log/chat, dan hapus file
+setelah selesai.
 
-- membaca credential hanya dari `.env.local` di proses lokal;
-- menghitung signature di server-side (Node);
-- menulis URL ke `.shopee-auth-url.txt`;
-- hanya mencetak status aman ke terminal — tidak mencetak partner key maupun URL.
+## Perilaku callback
 
-Buka file tersebut secara lokal untuk memeriksa host, path, dan parameter, lalu hapus
-file tersebut setelah selesai. Jangan tempel isi file ke log, chat, issue, atau
-dokumen. Jangan jalankan otorisasi sungguhan sampai callback dan storage token
-disetujui.
+- Hanya menerima `GET`.
+- Memvalidasi `code` dan tepat satu dari `shop_id` / `main_account_id`.
+- Menukar kode ke Shopee sandbox.
+- Menyimpan semua shop yang diotorisasi ke Neon dalam bentuk terenkripsi.
+- Mengembalikan halaman statis aman tanpa code/token.
+- Error upstream dikembalikan sebagai pesan generik.
 
-## Catatan redirect
+## Langkah manual yang masih diperlukan
 
-`https://ginmargin.web.id/api/shopee/callback` tetap cocok dengan Test Redirect
-URL Domain `https://ginmargin.web.id/` karena aturan Shopee memvalidasi domain,
-bukan path penuh. Endpoint callback belum ada, jadi jangan mengirim otorisasi
-nyata ke URL tersebut saat ini.
+1. Rotasi Partner Key jika nilai lama pernah terekspos.
+2. Buat Neon project/branch Sandbox.
+3. Jalankan migrasi.
+4. Isi env var di Vercel Preview/Sandbox.
+5. Deploy setelah disetujui.
+6. Uji otorisasi sandbox dengan akun test.
