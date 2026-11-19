@@ -1,0 +1,13 @@
+{
+  "name": "ginmargin-shopee-sandbox",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local sandbox auth-URL generator for Shopee Open Platform v2",
+  "scripts": {
+    "test": "node --test",
+    "shopee:auth-url": "node --env-file=.env.local scripts/shopee-auth-url.js"
+  },
+  "engines": {
+    "node": ">=20.6.0"
+  }
+}
