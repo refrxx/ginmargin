@@ -5,7 +5,7 @@
   "description": "Local sandbox auth-URL generator for Shopee Open Platform v2",
   "scripts": {
     "test": "node --test",
-    "build": "node scripts/check-syntax.js",
+    "build": "node scripts/build.js",
     "shopee:auth-url": "node --env-file=.env.local scripts/shopee-auth-url.js",
     "db:migrate": "node --env-file=.env.local scripts/db-migrate.js"
   },
