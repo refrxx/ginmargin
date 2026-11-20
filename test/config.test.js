@@ -46,6 +46,30 @@ test('redirect URL must stay on the registered domain', () => {
   );
 });
 
+test('redirect URL accepts the test subdomain', () => {
+  const config = getShopeeSandboxConfig({
+    ...BASE_ENV,
+    SHOPEE_REDIRECT_URL: 'https://test.ginmargin.web.id/api/shopee/callback',
+  });
+
+  assert.equal(
+    config.redirectUrl,
+    'https://test.ginmargin.web.id/api/shopee/callback',
+  );
+});
+
+test('other subdomains are still refused', () => {
+  assert.throws(
+    () =>
+      getShopeeSandboxConfig({
+        ...BASE_ENV,
+        SHOPEE_REDIRECT_URL:
+          'https://preview.ginmargin.web.id/api/shopee/callback',
+      }),
+    /domain/i,
+  );
+});
+
 test('database URL must be a Postgres connection string', () => {
   assert.equal(
     getDatabaseUrl({

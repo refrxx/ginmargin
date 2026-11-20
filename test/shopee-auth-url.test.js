@@ -44,6 +44,14 @@ test('authorization URL uses sandbox legacy signed endpoint and expected params'
   );
 });
 
+test('authorization URL accepts the test subdomain', () => {
+  const redirectUrl = 'https://test.ginmargin.web.id/api/shopee/callback';
+  const url = new URL(buildShopeeAuthUrl({ ...FIXTURE, redirectUrl }));
+
+  assert.equal(url.searchParams.get('redirect'), redirectUrl);
+  assert.equal(url.searchParams.get('sign'), EXPECTED_SIGNATURE);
+});
+
 test('authorization URL never contains the partner key', () => {
   const url = buildShopeeAuthUrl(FIXTURE);
   assert.equal(url.includes(FIXTURE.partnerKey), false);

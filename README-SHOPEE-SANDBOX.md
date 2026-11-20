@@ -38,6 +38,18 @@ https://ginmargin.web.id/api/shopee/callback
 Domain ini cocok dengan Test Redirect URL Domain `https://ginmargin.web.id/`
 karena Shopee memvalidasi domain, bukan path penuh.
 
+Host yang diizinkan oleh validasi lokal:
+
+```text
+ginmargin.web.id
+test.ginmargin.web.id
+```
+
+Untuk menguji branch `test`, gunakan
+`https://test.ginmargin.web.id/api/shopee/callback` **dan** daftarkan domain
+`test.ginmargin.web.id` di Shopee Console → Test Redirect URL Domain. Shopee
+membandingkan domain secara persis, jadi mengubah env var saja tidak cukup.
+
 ## Environment variables
 
 Salin `.env.example` menjadi `.env.local`, lalu isi sendiri:
