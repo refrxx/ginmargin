@@ -59,6 +59,7 @@
     close.addEventListener('click', function () {
       markSeen();
       banner.remove();
+      document.documentElement.classList.remove('has-changelog');
     });
 
     banner.appendChild(icon);
@@ -74,6 +75,7 @@
     var anchor = document.querySelector('.header-hero') || document.querySelector('nav');
     if (!anchor) return;
 
+    document.documentElement.classList.add('has-changelog');
     anchor.insertAdjacentElement('afterend', buildBanner());
   }
 
