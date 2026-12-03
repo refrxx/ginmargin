@@ -137,8 +137,8 @@
                                     <span class="material-symbols-outlined">sell</span>
                                 </div>
                                 <div>
-                                    <span class="toggle-name">Ads 3%</span>
-                                    <span style="display: block; font-size: 10px; color: #A0AEC0;">Diskon Gratis Ongkir 1,5%</span>
+                                    <span class="toggle-name">Promo Pengguna Iklan</span>
+                                    <span style="display: block; font-size: 10px; color: #A0AEC0;">Diskon Biaya Gratis Ongkir</span>
                                 </div>
                                 <button type="button" class="tooltip-info-btn" onclick="openAdsGuide()" title="Cara cek Ads Take Rate">
                                     <span class="material-symbols-outlined" style="font-size: 15px;">help</span>
@@ -294,7 +294,7 @@
             </div>
 
             <!-- Right: Results -->
-            <div class="card-stack" style="position: sticky; top: 80px;">
+            <div class="card-stack">
                 <!-- Main Result Card -->
                 <div class="settlement-card">
                     <div
@@ -406,7 +406,7 @@
             preOrder: 0.03,
             promoXtra: { rate: 0.045, cap: 60000 },
             promoXtraPlus: { rate: 0.065, cap: 80000 },
-            freeShipping: { cap: 40000 },
+            freeShipping: { cap: 60000 },
             liveVideo: {
                 standard: { rate: 0.03, cap: 20000 },
                 combo: { rate: 0.02, cap: 20000 }
@@ -415,7 +415,7 @@
         };
 
         // Batas biaya GOX per transaksi
-        const GOX_CAPS = { normal: 40000, special: 60000 };
+        const GOX_CAPS = { normal: 60000, special: 80000 };
 
         function formatIDR(amount) {
             return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(amount);

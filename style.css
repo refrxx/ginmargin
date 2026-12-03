@@ -143,6 +143,13 @@
     grid-template-columns: 1fr 1fr;
     align-items: start;
   }
+
+  /* Right column sticks below fixed header (84px) + 16px gap */
+  .grid-2 > .card-stack:last-child {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+  }
 }
 
 .card-stack {
