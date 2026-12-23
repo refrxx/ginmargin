@@ -1,0 +1,56 @@
+---
+// Bar hasil melayang di mobile: menampilkan profit dan margin saat kartu hasil asli
+// belum terlihat. Hanya membaca #netProfit dan #margin; logika kalkulator tidak disentuh.
+---
+
+<div class="gm-rbar" id="gm-rbar" hidden aria-live="polite">
+  <div><span>Profit bersih</span><strong id="gm-rbar-profit">Rp 0</strong></div>
+  <div><span>Margin</span><strong id="gm-rbar-margin">0%</strong></div>
+</div>
+
+<script>
+  const bar = document.getElementById('gm-rbar');
+  const profit = document.getElementById('netProfit');
+  const margin = document.getElementById('margin');
+  const card = document.querySelector('.settlement-card');
+  if (bar && profit && margin && card) {
+    const outP = document.getElementById('gm-rbar-profit')!;
+    const outM = document.getElementById('gm-rbar-margin')!;
+    const sync = () => {
+      outP.textContent = profit.textContent;
+      outM.textContent = margin.textContent;
+      bar.classList.toggle('neg', /-/.test(profit.textContent ?? ''));
+    };
+    new MutationObserver(sync).observe(profit, { childList: true, characterData: true, subtree: true });
+    new MutationObserver(sync).observe(margin, { childList: true, characterData: true, subtree: true });
+    sync();
+    const mq = matchMedia('(max-width: 991px)');
+    let cardVisible = false;
+    const render = () => {
+      bar.hidden = !mq.matches || cardVisible;
+    };
+    new IntersectionObserver(([e]) => {
+      cardVisible = e.isIntersecting;
+      render();
+    }).observe(card);
+    mq.addEventListener('change', render);
+    render();
+  }
+</script>
+
+<script>
+  // Beri tanda untung/rugi pada kartu hasil (hijau/merah) tanpa mengubah logika hitung.
+  const profit = document.getElementById('netProfit');
+  const chip = profit?.closest('.result-chip');
+  if (profit && chip) {
+    const mark = () => {
+      const t = profit.textContent ?? '';
+      const neg = /-/.test(t);
+      const zero = /^\s*Rp\s*0\s*$/.test(t);
+      chip.classList.toggle('neg', neg);
+      chip.classList.toggle('pos', !neg && !zero);
+    };
+    new MutationObserver(mark).observe(profit, { childList: true, characterData: true, subtree: true });
+    mark();
+  }
+</script>

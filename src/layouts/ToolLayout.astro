@@ -3,6 +3,7 @@ import Base from './Base.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import ChangelogBanner from '../components/ChangelogBanner.astro';
+import ResultBar from '../components/ResultBar.astro';
 
 interface Props {
   slug: string;
@@ -33,5 +34,6 @@ const { slug, title, heading, em, lead, icon } = Astro.props;
     </header>
     <slot />
   </main>
+  <ResultBar />
   <Footer />
 </Base>

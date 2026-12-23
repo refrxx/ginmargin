@@ -934,3 +934,148 @@ body {
   line-height: 1.2;
   text-wrap: initial;
 }
+
+/* ==========================================================
+   Penyempurnaan: hero ringkas, kartu hasil, keterbacaan input
+   ========================================================== */
+
+/* 2. Hero alat lebih ringkas supaya form cepat terlihat */
+.gm-tool .gm-top {
+  padding: clamp(100px, 11vw, 124px) 0 20px;
+}
+.gm-tool .gm-ico {
+  width: 52px;
+  height: 52px;
+  margin-top: 18px;
+  border-radius: 18px;
+}
+.gm-tool .gm-ico .material-symbols-outlined {
+  font-size: 26px;
+}
+.gm-tool .gm-top h1 {
+  margin-top: 14px;
+  font-size: clamp(34px, 4.6vw, 54px);
+}
+.gm-tool .gm-lead {
+  margin-top: 10px;
+  font-size: 16px;
+}
+.gm-tool .gm-changelog {
+  margin-top: 18px;
+  padding-block: 8px;
+}
+
+/* 1. Kartu hasil: angka besar, warna sesuai untung/rugi */
+.gm-tool .settlement-card h3 {
+  font-size: clamp(40px, 5vw, 56px);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 22px;
+}
+.gm-tool .result-chip {
+  padding: 14px 16px;
+}
+.gm-tool .result-chip span {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.gm-tool .result-chip strong {
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+.gm-tool .result-chip.pos {
+  background: #fff;
+  backdrop-filter: none;
+}
+.gm-tool .result-chip.pos span {
+  color: #4d6b5a;
+}
+.gm-tool .result-chip.pos strong {
+  color: #0a8a47;
+}
+.gm-tool .result-chip.neg {
+  background: rgba(20, 0, 0, 0.38);
+  box-shadow: inset 0 0 0 1px rgba(255, 170, 170, 0.6);
+}
+.gm-tool .result-chip.neg strong {
+  color: #ffd2d2;
+}
+
+.gm-rbar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 40;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--gm-ink);
+  color: #fff;
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.5);
+}
+.gm-rbar[hidden] {
+  display: none;
+}
+.gm-rbar div {
+  display: grid;
+}
+.gm-rbar div:last-child {
+  text-align: right;
+}
+.gm-rbar span {
+  font-size: 12px;
+  opacity: 0.7;
+}
+.gm-rbar strong {
+  font-size: 18px;
+  font-weight: 700;
+}
+.gm-rbar.neg strong:first-of-type,
+.gm-rbar.neg div:first-child strong {
+  color: #ff9a9a;
+}
+.gm-rbar:not(.neg) div:first-child strong {
+  color: #8ff0b8;
+}
+
+/* 3. Skala teks lebih nyaman: tidak ada teks bantu di bawah 12px */
+.gm-tool .main [style*='font-size: 9px'],
+.gm-tool .main [style*='font-size: 10px'],
+.gm-tool .main [style*='font-size: 11px'],
+.gm-tool .main .rate-max {
+  font-size: 12px !important;
+}
+.gm-tool .main [style*='font-size: 13px'] {
+  font-size: 13.5px !important;
+}
+.gm-tool .main [style*='#A0AEC0'],
+.gm-tool .main [style*='#a0aec0'],
+.gm-tool .main [style*='#CBD5E0'] {
+  color: #85706a !important;
+}
+.gm-tool .input-label {
+  font-size: 14px;
+}
+.gm-tool .section-heading {
+  font-size: 12px;
+}
+.gm-tool .toggle-name {
+  font-size: 15px;
+}
+.gm-tool .breakdown-row {
+  font-size: 15px;
+}
+@media (max-width: 640px) {
+  /* 16px mencegah iOS melakukan zoom saat input difokus */
+  .gm-tool .input-field,
+  .gm-tool .search-wrap input,
+  .gm-tool .sort-select {
+    font-size: 16px;
+  }
+  .gm-tool .main {
+    padding-bottom: 96px;
+  }
+}
