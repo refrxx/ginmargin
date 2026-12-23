@@ -1,0 +1,43 @@
+---
+import { changelog } from '../data/changelog';
+---
+
+<div class="gm-changelog" role="status" aria-live="polite" data-version={changelog.version} hidden>
+  <span class="material-symbols-outlined" aria-hidden="true">campaign</span>
+  <div class="gm-changelog-body">
+    <strong class="gm-changelog-tag">Changelog</strong>
+    <span>{changelog.message}</span>
+    <a href={changelog.link.href}>{changelog.link.label} →</a>
+  </div>
+  <button type="button" aria-label="Tutup notifikasi changelog">
+    <span class="material-symbols-outlined" aria-hidden="true">close</span>
+  </button>
+</div>
+
+<script>
+  const KEY = 'ginmargin-changelog-seen';
+  const banner = document.querySelector<HTMLElement>('.gm-changelog');
+  if (banner) {
+    const version = banner.dataset.version ?? '';
+    const read = () => {
+      try {
+        return localStorage.getItem(KEY) ?? '';
+      } catch {
+        return '';
+      }
+    };
+    const markSeen = () => {
+      try {
+        localStorage.setItem(KEY, version);
+      } catch {
+        // localStorage bisa diblokir; banner tetap bisa ditutup untuk sesi ini.
+      }
+    };
+    if (read() !== version) banner.hidden = false;
+    banner.querySelector('a')?.addEventListener('click', markSeen);
+    banner.querySelector('button')?.addEventListener('click', () => {
+      markSeen();
+      banner.remove();
+    });
+  }
+</script>

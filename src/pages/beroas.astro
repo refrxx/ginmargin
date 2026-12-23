@@ -1,68 +1,23 @@
-<!DOCTYPE html>
-<html lang="id">
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+---
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="favicon.ico">
-  <link rel="apple-touch-icon" href="ginmargin.png">
-  <meta name="theme-color" content="#EE4D2D">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="GinMargin">
-  <title>Break Even ROAS Calculator</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="changelog.css">
-  <style>
-    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+<ToolLayout
+  slug="beroas"
+  title="Break Even ROAS Calculator Shopee | GinMargin"
+  heading="Break Even"
+  em="ROAS"
+  lead="Hitung titik impas iklan Shopee berdasarkan HPP, fee marketplace, dan target profit."
+  icon="trending_up"
+>
+
+  <style is:global slot="head">
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
     @media (max-width: 480px) { .grid2, .grid3, .result-grid { grid-template-columns: 1fr; } }
   </style>
-</head>
 
-<body>
-    <div class="header-nav" style="position: fixed; top: 0; left: 0; right: 0; bottom: 60; overflow: visible; justify-content: space-between; backdrop-filter: blur(10px); z-index: 1000; margin: 0px; padding: 24px 24px; border-bottom: 1px solid transparent; transition: background 0.3s ease, border-color 0.3s ease;" id="headerNav">
-        <div style="max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; width: 100%; position: relative;">
-                    <a href="./" class="back-btn" style="transition: background-color 0.3s, border-color 0.3s, color 0.3s;">
-                        <span class="material-symbols-outlined">arrow_back</span>
-                    </a>
-                    <a href="./"><img src="ginmargin.png" alt="GinMargin" class="header-logo" style="height: 36px;"></a>
-                    <a href="#" onclick="toggleMenu(); return false;" class="apps-btn" style="transition: background-color 0.3s, border-color 0.3s, color 0.3s;">
-                        <span class="material-symbols-outlined">apps</span>
-                    </a>
-            <div id="menuDropdown" style="display: none; position: absolute; top: 120%; right: 0; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); padding: 8px; min-width: 200px; z-index: 100; border: 1px solid var(--border); opacity: 1; transform: scale(1);">
-                <a href="kalkulator" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-decoration: none; color: var(--dark); border-radius: 8px;">
-                    <span class="material-symbols-outlined" style="color: #FF8060;">calculate</span>
-                    <span style="font-weight: 600; font-size: 14px;">Kalkulator Profit</span>
-                </a>
-                <a href="beroas" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-decoration: none; color: var(--dark); border-radius: 8px;">
-                    <span class="material-symbols-outlined" style="color: #EE4D2D;">trending_up</span>
-                    <span style="font-weight: 600; font-size: 14px;">Break Even ROAS</span>
-                </a>
-                <a href="hargajual" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-decoration: none; color: var(--dark); border-radius: 8px;">
-                    <span class="material-symbols-outlined" style="color: #00C896;">payments</span>
-                    <span style="font-weight: 600; font-size: 14px;">Cari Harga Jual</span>
-                </a>
-                <a href="adminfee" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-decoration: none; color: var(--dark); border-radius: 8px;">
-                    <span class="material-symbols-outlined" style="color: #8080FF;">receipt_long</span>
-                    <span style="font-weight: 600; font-size: 14px;">List Biaya Admin</span>
-                </a>
-                <a href="gox" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-decoration: none; color: var(--dark); border-radius: 8px;">
-                    <span class="material-symbols-outlined" style="color: #FFB800;">local_shipping</span>
-                    <span style="font-weight: 600; font-size: 14px;">Biaya GOX</span>
-                </a>
-            </div>
-        </div>
-    </div>
-  <div class="header-hero" style="text-align: center; background-color: #EE4D2D; color: white; margin-bottom: 10px; padding: 100px 40px 40px;">
-    <h1>Break Even ROAS Calculator</h1>
-    <p>Hitung titik impas iklan Shopee berdasarkan HPP, fee marketplace, dan target profit</p>
-  </div>
-
-  <div class="main">
+<div class="main">
     <div class="tab-nav" style="display: flex; gap: 6px; margin-bottom: 1rem; justify-content: center;">
       <button class="pill-btn active" onclick="switchTab('calc')">Kalkulator</button>
       <button class="pill-btn" onclick="switchTab('sim')">Simulasi</button>
@@ -360,8 +315,9 @@
     </div>
   </div>
 
-    <script src="fee-data.js"></script>
-  <script>
+
+    <script is:inline src="/fee-data.js"></script>
+  <script is:inline>
     var state = { hj: 0, hpp: 0, fee_admin: 2, fee_go: 0, fee_promo: 0, biaya_proses: 1250, packaging: 0, ops: 0, target_profit: 0, fee_pph: 0, fee_premi: 0 };
 
     const RATES = {
@@ -513,64 +469,11 @@
         showDropdown(scored.map(x => x[1]));
     }
 
-    const headerNav = document.getElementById('headerNav');
-    const backBtn = document.querySelector('.back-btn');
-    const appsBtn = document.querySelector('.apps-btn');
-    const headerLogo = document.querySelector('.header-logo');
+    
 
-    function handleScroll() {
-      if (window.scrollY > 10) {
-        headerNav.style.background = 'rgba(255,255,255,0.80)';
-        headerNav.style.borderBottomColor = 'var(--border)';
-        backBtn.style.backgroundColor = 'rgba(255,255,255,0.9)';
-        backBtn.style.borderColor = 'var(--border)';
-        backBtn.style.color = 'var(--orange)';
-        appsBtn.style.backgroundColor = 'rgba(255,255,255,0.9)';
-        appsBtn.style.borderColor = 'var(--border)';
-        appsBtn.style.color = 'var(--orange)';
-        headerLogo.src = 'ginmarginoren.png';
-      } else {
-        headerNav.style.background = 'transparent';
-        headerNav.style.borderBottomColor = 'transparent';
-        backBtn.style.backgroundColor = 'rgba(255,255,255,0.2)';
-        backBtn.style.borderColor = 'rgba(255,255,255,0.4)';
-        backBtn.style.color = 'white';
-        appsBtn.style.backgroundColor = 'rgba(255,255,255,0.2)';
-        appsBtn.style.borderColor = 'rgba(255,255,255,0.4)';
-        appsBtn.style.color = 'white';
-        headerLogo.src = 'ginmargin.png';
-      }
-    }
+    
 
-    window.addEventListener('scroll', handleScroll);
-    handleScroll();
-
-    function toggleMenu() {
-      const menu = document.getElementById('menuDropdown');
-      if (menu.style.display === 'none' || menu.style.display === '') {
-        menu.style.display = 'block';
-        menu.style.opacity = '0';
-        menu.style.transform = 'translateY(-8px) scale(0.95)';
-        requestAnimationFrame(() => {
-          menu.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
-          menu.style.opacity = '1';
-          menu.style.transform = 'translateY(0) scale(1)';
-        });
-      } else {
-        menu.style.opacity = '0';
-        menu.style.transform = 'translateY(-8px) scale(0.95)';
-        setTimeout(() => {
-          menu.style.display = 'none';
-        }, 200);
-      }
-    }
-
-    document.addEventListener('click', function(e) {
-      const menu = document.getElementById('menuDropdown');
-      if (menu && !e.target.closest('#menuDropdown') && !e.target.closest('.apps-btn')) {
-        menu.style.display = 'none';
-      }
-    });
+    
 
     function idr(n) { return 'Rp ' + Math.round(n).toLocaleString('id-ID'); }
     function roasStr(n) { if (!isFinite(n) || isNaN(n)) return '—'; return n.toFixed(2) + '×'; }
@@ -752,7 +655,7 @@
     calc();
   </script>
 
-  <!-- Guide Modal: Ads Take Rate -->
+  
   <div class="guide-modal-overlay" id="adsGuideModal">
     <div class="guide-modal">
       <div class="guide-modal-header">
@@ -761,7 +664,7 @@
           <span class="material-symbols-outlined" style="font-size: 18px;">close</span>
         </button>
       </div>
-      <img src="ads-takerate-guide.png" alt="Tutorial Ads Take Rate">
+      <img src="/images/ads-takerate-guide.png" alt="Tutorial Ads Take Rate">
       <p>
         <strong>Ads Take Rate (ATR)</strong> = Total biaya iklan &divide; Total nilai penjualan (omzet) pada periode tertentu.
       </p>
@@ -770,7 +673,7 @@
       </p>
     </div>
   </div>
-  <script>
+  <script is:inline>
     function openAdsGuide() {
       document.getElementById('adsGuideModal').classList.add('active');
     }
@@ -787,6 +690,6 @@
       if (e.key === 'Escape') closeAdsGuide();
     });
   </script>
-<script src="changelog.js"></script>
-</body>
-</html>
+
+
+</ToolLayout>

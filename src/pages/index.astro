@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Button from '../components/Button.astro';
+import Arrow from '../components/Arrow.astro';
+import ChangelogBanner from '../components/ChangelogBanner.astro';
+import { tools } from '../data/tools';
+
+const fakta = [
+  { ikon: 'update', judul: 'Tarif terbaru', isi: 'Mengacu pada kebijakan biaya Shopee Indonesia April 2026, plus Gratis Ongkir XTRA yang berlaku 1 Des 2026.' },
+  { ikon: 'receipt_long', judul: 'Sudah termasuk PPN', isi: 'Biaya admin dan layanan dihitung sudah termasuk PPN 11%, jadi angka di layar sama dengan potongan di saldo.' },
+  { ikon: 'bolt', judul: 'Gratis, langsung pakai', isi: 'Tanpa daftar. Buka di browser, isi HPP dan kategori, hasilnya langsung muncul.' },
+];
+---
+
+<Base
+  title="GinMargin - Kalkulator Profit & Biaya Admin Shopee"
+  description="Tools lengkap untuk seller online: kalkulasi profit, menentukan harga jual, break even ROAS, hingga referensi biaya admin dan GOX Shopee terbaru."
+>
+  <Nav />
+  <main id="konten">
+    <section class="gm-hero">
+      <div class="gm-wrap">
+        <span class="gm-eyebrow">Tools Anti Boncos 2026</span>
+        <h1>Panduan untuk <em>Seller Online</em></h1>
+        <p class="gm-lead">Tools lengkap untuk seller online, mulai dari kalkulasi profit, menentukan harga jual, hingga referensi biaya admin terbaru.</p>
+        <div class="gm-cta">
+          <Button href="/kalkulator" label="Mulai hitung profit" variant="yellow" />
+          <Button href="/adminfee" label="Lihat biaya admin" variant="ghost" />
+        </div>
+        <p class="gm-note">Gratis · tanpa daftar · langsung di browser</p>
+      </div>
+      <ChangelogBanner />
+    </section>
+
+    <section class="gm-sec" id="tools">
+      <div class="gm-wrap">
+        <div class="gm-sec-head gm-rv">
+          <span class="gm-lbl">Semua tools</span>
+          <h2 class="gm-h2">Lima alat, satu tujuan: <em>nggak boncos.</em></h2>
+        </div>
+        <div class="gm-tools">
+          {
+            tools.map((t) => (
+              <a class="gm-tool-row gm-rv" href={`/${t.slug}`}>
+                <span class="gm-tool-ico"><span class="material-symbols-outlined" aria-hidden="true">{t.ikon}</span></span>
+                <span>
+                  <h3>{t.nama}{t.baru && <span class="gm-tag">Baru</span>}</h3>
+                  <p>{t.ringkas}</p>
+                </span>
+                <span class="gm-go"><Arrow size={22} lurus /></span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="gm-sec" style="padding-top: 0;">
+      <div class="gm-wrap">
+        <div class="gm-facts">
+          {
+            fakta.map((f) => (
+              <div class="gm-fact gm-rv">
+                <span class="material-symbols-outlined" aria-hidden="true">{f.ikon}</span>
+                <h3>{f.judul}</h3>
+                <p>{f.isi}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="gm-sec" style="padding-top: 0;">
+      <div class="gm-wrap">
+        <div class="gm-band gm-rv">
+          <h2>Cek margin produkmu <em>sebelum</em> harga dipasang.</h2>
+          <p>Masukkan HPP dan kategori, GinMargin hitung semua potongan Shopee untukmu.</p>
+          <div class="gm-cta">
+            <Button href="/kalkulator" label="Buka kalkulator" variant="yellow" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>

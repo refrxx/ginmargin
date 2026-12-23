@@ -1,0 +1,22 @@
+---
+import Arrow from './Arrow.astro';
+
+interface Props {
+  href: string;
+  label: string;
+  variant?: 'dark' | 'yellow' | 'light' | 'ghost';
+}
+const { href, label, variant = 'dark' } = Astro.props;
+const cls = variant === 'dark' ? 'gm-btn' : `gm-btn ${variant}`;
+---
+
+{
+  variant === 'ghost' ? (
+    <a class={cls} {href}>{label}</a>
+  ) : (
+    <a class={cls} {href}>
+      <span class="bt" data-t={label}><span>{label}</span></span>
+      <span class="ar"><Arrow /><Arrow lurus /></span>
+    </a>
+  )
+}

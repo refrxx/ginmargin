@@ -7,7 +7,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const file = path.join(process.cwd(), 'fee-data.js');
+const file = path.join(process.cwd(), 'public', 'fee-data.js');
 const source = fs.readFileSync(file, 'utf8');
 const match = source.match(/const FEE_ITEMS = (\[[\s\S]*?\]);/);
 

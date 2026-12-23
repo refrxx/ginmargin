@@ -1,0 +1,31 @@
+---
+import { tools } from '../data/tools';
+---
+
+<footer class="gm-fx">
+  <div class="gm-wrap">
+    <div class="gm-fx-grid">
+      <div class="gm-fx-brand">
+        <img src="/images/ginmargin-orange.png" alt="GinMargin" width="356" height="168" loading="lazy" />
+        <p>Tools untuk seller online: hitung profit, tentukan harga jual, dan cek biaya admin Shopee terbaru.</p>
+      </div>
+      <nav aria-label="Tools">
+        <h4>Tools</h4>
+        <ul>
+          {tools.map((t) => <li><a href={`/${t.slug}`}>{t.nama}</a></li>)}
+        </ul>
+      </nav>
+      <nav aria-label="Info">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="/gox">Update biaya 1 Des 2026</a></li>
+          <li><a href="https://rgdigilabs.com" target="_blank" rel="noopener">rgdigilabs.com</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="gm-fx-bot">
+      <span>Dihitung berdasarkan kebijakan biaya Shopee Indonesia terbaru (April 2026). Biaya Admin &amp; Layanan sudah termasuk PPN 11%.</span>
+      <a href="https://rgdigilabs.com" target="_blank" rel="noopener" aria-label="rgdigilabs"><img src="/images/rgdigilabs.png" alt="rgdigilabs" width="554" height="131" loading="lazy" /></a>
+    </div>
+  </div>
+</footer>

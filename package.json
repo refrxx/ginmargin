@@ -2,17 +2,23 @@
   "name": "ginmargin-shopee-sandbox",
   "version": "0.1.0",
   "private": true,
-  "description": "Local sandbox auth-URL generator for Shopee Open Platform v2",
+  "description": "GinMargin: kalkulator profit Shopee (Astro) + sandbox OAuth Shopee",
   "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
     "test": "node --test",
-    "build": "node scripts/build.js",
+    "check:server": "node scripts/check-syntax.js",
     "shopee:auth-url": "node --env-file=.env.local scripts/shopee-auth-url.js",
     "db:migrate": "node --env-file=.env.local scripts/db-migrate.js"
   },
   "engines": {
-    "node": ">=20.6.0"
+    "node": ">=22.12.0"
   },
   "dependencies": {
-    "@neondatabase/serverless": "^1.2.1"
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/inter-tight": "^5.3.1",
+    "@neondatabase/serverless": "^1.2.1",
+    "astro": "^7.5.3"
   }
 }

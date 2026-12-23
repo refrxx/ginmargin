@@ -1,0 +1,68 @@
+---
+import Button from './Button.astro';
+import { tools } from '../data/tools';
+
+const { current = '' } = Astro.props;
+---
+
+<header class="gm-nav" id="gm-nav">
+  <div class="gm-nav-in">
+    <a href="/" class="gm-logo" aria-label="GinMargin, beranda">
+      <img src="/images/ginmargin-orange.png" alt="GinMargin" width="356" height="168" />
+    </a>
+
+    <nav class="gm-links" aria-label="Navigasi utama">
+      {tools.map((t) => <a href={`/${t.slug}`} aria-current={current === t.slug ? 'page' : undefined}>{t.navLabel}</a>)}
+    </nav>
+
+    <div class="gm-nav-end">
+      <span class="gm-nav-cta"><Button href="/kalkulator" label="Hitung profit" variant="yellow" /></span>
+      <button type="button" class="gm-burger" id="gm-burger" aria-expanded="false" aria-controls="gm-mob" aria-label="Buka menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <nav class="gm-mob" id="gm-mob" hidden aria-label="Navigasi seluler">
+    {
+      tools.map((t) => (
+        <a href={`/${t.slug}`} aria-current={current === t.slug ? 'page' : undefined}>
+          <span class="material-symbols-outlined" aria-hidden="true">{t.ikon}</span>
+          {t.nama}
+        </a>
+      ))
+    }
+  </nav>
+</header>
+
+<style>
+  .gm-nav-end {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+  @media (min-width: 1000px) {
+    .gm-nav-end {
+      margin-left: 0;
+    }
+  }
+</style>
+
+<script>
+  const burger = document.getElementById('gm-burger');
+  const menu = document.getElementById('gm-mob');
+  if (burger && menu) {
+    const set = (open: boolean) => {
+      menu.hidden = !open;
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+    };
+    burger.addEventListener('click', () => set(menu.hidden));
+    document.addEventListener('keydown', (e) => e.key === 'Escape' && set(false));
+    document.addEventListener('click', (e) => {
+      const t = e.target as Node;
+      if (!menu.hidden && !menu.contains(t) && !burger.contains(t)) set(false);
+    });
+  }
+</script>

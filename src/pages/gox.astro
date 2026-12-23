@@ -1,25 +1,18 @@
-<!DOCTYPE html>
-<html lang="id">
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+---
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="favicon.ico">
-<link rel="apple-touch-icon" href="ginmargin.png">
-  <meta name="theme-color" content="#EE4D2D">
-  <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="GinMargin">
-  <title>Biaya Layanan GOX Shopee - GinMargin</title>
-<link
-      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="changelog.css">
-  <style>
-    .sub-table th.col-rate,
+<ToolLayout
+  slug="gox"
+  title="Biaya Gratis Ongkir XTRA Shopee | GinMargin"
+  heading="Biaya"
+  em="GOX"
+  lead="Cari tahu biaya Gratis Ongkir XTRA Shopee untuk produk Anda."
+  icon="local_shipping"
+>
+
+  <style is:global slot="head">
+.sub-table th.col-rate,
     .sub-table td.col-rate {
       text-align: right;
       white-space: nowrap;
@@ -87,48 +80,8 @@
       }
     }
   </style>
-</head>
 
-<body>
-    <div class="header-nav" style="position: fixed; top: 0; left: 0; right: 0; bottom: 60; overflow: visible; justify-content: space-between; backdrop-filter: blur(10px); z-index: 1000; margin: 0px; padding: 24px 24px; border-bottom: 1px solid transparent; transition: background 0.3s ease, border-color 0.3s ease;" id="headerNav">
-        <div style="max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; width: 100%; position: relative;">
-                    <a href="./" class="back-btn" style="transition: background-color 0.3s, border-color 0.3s, color 0.3s;">
-                        <span class="material-symbols-outlined">arrow_back</span>
-                    </a>
-                    <a href="./"><img src="ginmargin.png" alt="GinMargin" class="header-logo" style="height: 36px;"></a>
-                    <a href="#" onclick="toggleMenu(); return false;" class="apps-btn" style="transition: background-color 0.3s, border-color 0.3s, color 0.3s;">
-                        <span class="material-symbols-outlined">apps</span>
-                    </a>
-            <div id="menuDropdown" style="display: none; position: absolute; top: 120%; right: 0; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); padding: 8px; min-width: 200px; z-index: 100; border: 1px solid var(--border); opacity: 1; transform: scale(1);">
-                <a href="kalkulator" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-decoration: none; color: var(--dark); border-radius: 8px;">
-                    <span class="material-symbols-outlined" style="color: #FF8060;">calculate</span>
-                    <span style="font-weight: 600; font-size: 14px;">Kalkulator Profit</span>
-                </a>
-                <a href="beroas" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-decoration: none; color: var(--dark); border-radius: 8px;">
-                    <span class="material-symbols-outlined" style="color: #EE4D2D;">trending_up</span>
-                    <span style="font-weight: 600; font-size: 14px;">Break Even ROAS</span>
-                </a>
-                <a href="hargajual" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-decoration: none; color: var(--dark); border-radius: 8px;">
-                    <span class="material-symbols-outlined" style="color: #00C896;">payments</span>
-                    <span style="font-weight: 600; font-size: 14px;">Cari Harga Jual</span>
-                </a>
-                <a href="adminfee" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-decoration: none; color: var(--dark); border-radius: 8px;">
-                    <span class="material-symbols-outlined" style="color: #8080FF;">receipt_long</span>
-                    <span style="font-weight: 600; font-size: 14px;">List Biaya Admin</span>
-                </a>
-                <a href="gox" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-decoration: none; color: var(--dark); border-radius: 8px;">
-                    <span class="material-symbols-outlined" style="color: #FFB800;">local_shipping</span>
-                    <span style="font-weight: 600; font-size: 14px;">Biaya GOX</span>
-                </a>
-            </div>
-        </div>
-    </div>
-  <div class="header-hero" style="text-align: center; background-color: #EE4D2D; color: white; margin-bottom: 10px; padding: 100px 40px 40px;">
-    <h1>Biaya GOX</h1>
-    <p>Cari tahu biaya pengiriman Shopee untuk produk Anda</p>
-  </div>
-
-  <div class="main" style="padding-top: 24px;">
+<div class="main" style="padding-top: 24px;">
 
     <p id="dataSummary" style="margin: 0 0 20px; text-align: center; font-size: 12px; color: var(--mid);"></p>
 
@@ -148,8 +101,9 @@
     </p>
   </div>
 
-  <script src="fee-data.js"></script>
-  <script>
+
+  <script is:inline src="/fee-data.js"></script>
+  <script is:inline>
     const CAT_ICONS = {
       'Aksesoris Fashion': 'diamond',
       'Fashion Bayi & Anak': 'child_care',
@@ -345,46 +299,10 @@
 
     buildAllCards();
   </script>
-  <script>
-    const headerNav = document.getElementById('headerNav');
-    const backBtn = document.querySelector('.back-btn');
-    const appsBtn = document.querySelector('.apps-btn');
-    const headerLogo = document.querySelector('.header-logo');
-    
-    function handleScroll() {
-        if (window.scrollY > 10) {
-            headerNav.style.background = 'rgba(255,255,255,0.80)';
-            headerNav.style.borderBottomColor = 'var(--border)';
-            backBtn.style.backgroundColor = 'rgba(255,255,255,0.9)';
-            backBtn.style.borderColor = 'var(--border)';
-            backBtn.style.color = 'var(--orange)';
-            appsBtn.style.backgroundColor = 'rgba(255,255,255,0.9)';
-            appsBtn.style.borderColor = 'var(--border)';
-            appsBtn.style.color = 'var(--orange)';
-            headerLogo.src = 'ginmarginoren.png';
-        } else {
-            headerNav.style.background = 'transparent';
-            headerNav.style.borderBottomColor = 'transparent';
-            backBtn.style.backgroundColor = 'rgba(255,255,255,0.2)';
-            backBtn.style.borderColor = 'rgba(255,255,255,0.4)';
-            backBtn.style.color = 'white';
-            appsBtn.style.backgroundColor = 'rgba(255,255,255,0.2)';
-            appsBtn.style.borderColor = 'rgba(255,255,255,0.4)';
-            appsBtn.style.color = 'white';
-            headerLogo.src = 'ginmargin.png';
-        }
-    }
-    
-    window.addEventListener('scroll', handleScroll);
-    handleScroll();
-  </script>
-  <footer class="site-footer">
-    
-    <a href="https://rgdigilabs.com" target="_blank" rel="noopener"><img src="rgdigilabs.png" alt="rgdigilabs" height="25"></a>
-  </footer>
-  <script src="script.js"></script>
-  <script src="changelog.js"></script>
+  
+  
+  
+  
 
-</body>
 
-</html>
+</ToolLayout>

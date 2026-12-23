@@ -4,4 +4,6 @@
 .env.*.local
 .shopee-auth-url.txt
 node_modules/
-/public/
+dist/
+.astro/
+.vercel/
