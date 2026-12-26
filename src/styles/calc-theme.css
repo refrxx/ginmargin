@@ -492,6 +492,17 @@ html[data-theme='dark'] .gm-tool .pill-btn.store-type.active {
 .gm-tool .main .result-grid .result-card:nth-last-child(2) {
   border-bottom: 0 !important;
 }
+/* catatan dasar perhitungan di bawah kalkulator */
+.gm-tool .gm-dasar {
+  margin: 0;
+  padding: 48px var(--gm-pad);
+  color: var(--mid);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+  text-wrap: balance;
+}
+
 /* tab Reguler / Mall: dua kotak selebar bingkai, menempel ke tabel */
 .gm-tool .main:has(> .pill-switch) {
   padding-top: 0;
