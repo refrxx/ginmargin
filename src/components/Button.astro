@@ -4,19 +4,10 @@ import Arrow from './Arrow.astro';
 interface Props {
   href: string;
   label: string;
-  variant?: 'dark' | 'yellow' | 'light' | 'ghost';
+  variant?: 'solid' | 'ghost';
+  small?: boolean;
 }
-const { href, label, variant = 'dark' } = Astro.props;
-const cls = variant === 'dark' ? 'gm-btn' : `gm-btn ${variant}`;
+const { href, label, variant = 'solid', small = false } = Astro.props;
 ---
 
-{
-  variant === 'ghost' ? (
-    <a class={cls} {href}>{label}</a>
-  ) : (
-    <a class={cls} {href}>
-      <span class="bt" data-t={label}><span>{label}</span></span>
-      <span class="ar"><Arrow /><Arrow lurus /></span>
-    </a>
-  )
-}
+<a class:list={['gm-btn', variant === 'ghost' && 'ghost', small && 'small']} {href}>{label}{variant === 'solid' && <Arrow size={16} lurus />}</a>

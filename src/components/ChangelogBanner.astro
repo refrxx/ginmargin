@@ -3,12 +3,7 @@ import { changelog } from '../data/changelog';
 ---
 
 <div class="gm-changelog" role="status" aria-live="polite" data-version={changelog.version} hidden>
-  <span class="material-symbols-outlined" aria-hidden="true">campaign</span>
-  <div class="gm-changelog-body">
-    <strong class="gm-changelog-tag">Changelog</strong>
-    <span>{changelog.message}</span>
-    <a href={changelog.link.href}>{changelog.link.label} →</a>
-  </div>
+  <p>{changelog.message} <a href={changelog.link.href}>{changelog.link.label}</a></p>
   <button type="button" aria-label="Tutup notifikasi changelog">
     <span class="material-symbols-outlined" aria-hidden="true">close</span>
   </button>

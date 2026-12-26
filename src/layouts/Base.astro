@@ -1,6 +1,7 @@
 ---
 import '../styles/tools.css';
-import '../styles/global.css';
+import '../styles/site.css';
+import '../styles/calc-theme.css';
 
 interface Props {
   title: string;
@@ -17,7 +18,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script is:inline>document.documentElement.classList.add('js');try{var t=localStorage.getItem('gm-tema');if(t==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+    <script is:inline>try{var t=localStorage.getItem('gm-tema');if(t==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -46,25 +47,5 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
   <body class="gm">
     <a href="#konten" class="sr-only">Lewati ke konten</a>
     <slot />
-    <script>
-      // Animasi masuk halus untuk elemen bertanda .gm-rv
-      const els = document.querySelectorAll('.gm-rv');
-      if ('IntersectionObserver' in window && els.length) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            for (const e of entries) {
-              if (e.isIntersecting) {
-                e.target.classList.add('in');
-                io.unobserve(e.target);
-              }
-            }
-          },
-          { rootMargin: '0px 0px -8% 0px' },
-        );
-        els.forEach((el) => io.observe(el));
-      } else {
-        els.forEach((el) => el.classList.add('in'));
-      }
-    </script>
   </body>
 </html>

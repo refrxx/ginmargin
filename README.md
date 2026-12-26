@@ -20,7 +20,8 @@ npm test          # tes fungsi server (lib/)
 - `src/layouts/Base.astro` kerangka HTML, `ToolLayout.astro` kepala halaman + footer untuk tiap alat.
 - `src/components/` Nav, Footer, Button, banner changelog.
 - `src/data/tools.ts` daftar alat (dipakai nav, footer, beranda). `src/data/changelog.ts` isi banner changelog.
-- `src/styles/global.css` gaya situs (nav, hero, tombol, footer) + lapisan tema untuk kalkulator.
+- `src/styles/site.css` gaya situs (nav, hero, tombol, footer), `src/styles/calc-theme.css` tema kalkulator.
+- `src/scripts/ribbon.ts` pita gradien WebGL di hero.
 - `src/styles/tools.css` gaya komponen kalkulator (kartu, input, tabel).
 - `public/fee-data.js` data tarif biaya admin/GOX yang dibaca semua kalkulator. Edit di sini saat tarif berubah.
 

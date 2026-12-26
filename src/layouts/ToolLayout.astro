@@ -3,6 +3,7 @@ import Base from './Base.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import ChangelogBanner from '../components/ChangelogBanner.astro';
+import Ribbon from '../components/Ribbon.astro';
 import ResultBar from '../components/ResultBar.astro';
 
 interface Props {
@@ -11,26 +12,22 @@ interface Props {
   heading: string;
   em: string;
   lead: string;
-  icon: string;
 }
 
-const { slug, title, heading, em, lead, icon } = Astro.props;
+const { slug, title, heading, em, lead } = Astro.props;
 ---
 
 <Base title={title} description={lead}>
   <slot name="head" slot="head" />
+  <ChangelogBanner />
   <Nav current={slug} />
-  <main id="konten" class="gm-tool">
+  <main id="konten" class="gm-tool gm-frame">
     <header class="gm-top">
-      <div class="gm-wrap">
-        <nav class="gm-crumb" aria-label="Breadcrumb">
-          <a href="/">Beranda</a><i aria-hidden="true">/</i><b>{heading} {em}</b>
-        </nav>
-        <div class="gm-ico" aria-hidden="true"><span class="material-symbols-outlined">{icon}</span></div>
-        <h1>{heading} <em>{em}</em></h1>
+      <Ribbon diam />
+      <div class="gm-top-in">
+        <h1>{heading} {em}</h1>
         <p class="gm-lead">{lead}</p>
       </div>
-      <ChangelogBanner />
     </header>
     <slot />
   </main>

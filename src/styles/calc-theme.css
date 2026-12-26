@@ -1,0 +1,365 @@
+/* ==========================================================
+   Lapisan tema untuk komponen kalkulator (tools.css):
+   sudut lebih besar, input pil, bayangan lembut.
+   ========================================================== */
+.gm-tool {
+  font-family: var(--font-sans);
+}
+.gm-tool .glass-card,
+.gm-tool .result-card {
+  border-radius: 8px;
+  border: 1px solid var(--gm-line);
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(35, 18, 45, 0.05);
+}
+.gm-tool .settlement-card {
+  border-radius: 8px;
+  background: linear-gradient(115deg, #b92f10 0%, #d63a17 55%, #ef6a1f 100%);
+  box-shadow: none;
+}
+.gm-tool .input-field,
+.gm-tool .search-wrap input,
+.gm-tool .sort-select {
+  border: 1px solid var(--gm-line);
+  border-radius: 6px;
+  min-height: 48px;
+  font-family: var(--font-sans);
+  background: #fff;
+}
+.gm-tool .input-field:focus,
+.gm-tool .search-wrap input:focus,
+.gm-tool .sort-select:focus {
+  border-color: var(--gm-brand);
+  box-shadow: 0 0 0 4px rgba(238, 77, 45, 0.14);
+}
+.gm-tool .input-label {
+  font-weight: 600;
+  color: var(--gm-head);
+}
+.gm-tool .toggle-item,
+.gm-tool .stat-chip,
+.gm-tool .cat-card {
+  border: 1px solid var(--gm-line);
+  border-radius: 6px;
+}
+.gm-tool .cat-card {
+  border-radius: 8px;
+}
+.gm-tool .pill-btn {
+  border: 1px solid var(--gm-line);
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+.gm-tool .pill-btn.store-type {
+  border: 1px solid var(--gm-line);
+  border-radius: 6px;
+}
+.gm-tool .pill-btn.active,
+.gm-tool .pill-btn.store-type.active {
+  box-shadow: none;
+}
+.gm-tool .dropdown-list,
+.gm-tool #adminDropdown {
+  border: 1px solid var(--gm-line);
+  border-radius: 6px;
+  box-shadow: 0 24px 60px -20px rgba(60, 20, 8, 0.35);
+}
+.gm-tool .insight-card {
+  border-radius: 6px;
+}
+.gm-tool .sub-table thead tr {
+  background: var(--gm-soft);
+}
+.gm-tool .guide-modal {
+  border-radius: 8px;
+}
+.gm-tool .main button:not(.pill-btn):not(.guide-modal-close):not(.tooltip-info-btn) {
+  font-family: var(--font-sans);
+}
+
+/* Judul di dalam kalkulator mengikuti warna kartunya (mis. teks putih di kartu oranye) */
+.gm-tool .main {
+  color: var(--dark);
+}
+.gm-tool .main :where(h1, h2, h3, h4) {
+  color: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-wrap: initial;
+}
+
+/* ==========================================================
+   Penyempurnaan: hero ringkas, kartu hasil, keterbacaan input
+   ========================================================== */
+
+/* 1. Kartu hasil: angka besar, warna sesuai untung/rugi */
+.gm-tool .settlement-card h3 {
+  font-size: clamp(40px, 5vw, 56px);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 22px;
+}
+.gm-tool .result-chip {
+  padding: 14px 16px;
+}
+.gm-tool .result-chip span {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.gm-tool .result-chip strong {
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+.gm-tool .result-chip.pos {
+  background: #fff;
+  backdrop-filter: none;
+}
+.gm-tool .result-chip.pos span {
+  color: #4d6b5a;
+}
+.gm-tool .result-chip.pos strong {
+  color: #0a8a47;
+}
+.gm-tool .result-chip.neg {
+  background: rgba(20, 0, 0, 0.38);
+  box-shadow: inset 0 0 0 1px rgba(255, 170, 170, 0.6);
+}
+.gm-tool .result-chip.neg strong {
+  color: #ffd2d2;
+}
+
+.gm-rbar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 40;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  border-radius: 6px;
+  background: var(--gm-ink);
+  color: #fff;
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.5);
+}
+.gm-rbar[hidden] {
+  display: none;
+}
+.gm-rbar div {
+  display: grid;
+}
+.gm-rbar div:last-child {
+  text-align: right;
+}
+.gm-rbar span {
+  font-size: 12px;
+  opacity: 0.7;
+}
+.gm-rbar strong {
+  font-size: 18px;
+  font-weight: 700;
+}
+.gm-rbar.neg strong:first-of-type,
+.gm-rbar.neg div:first-child strong {
+  color: #ff9a9a;
+}
+.gm-rbar:not(.neg) div:first-child strong {
+  color: #8ff0b8;
+}
+
+/* 3. Skala teks lebih nyaman: tidak ada teks bantu di bawah 12px */
+.gm-tool .main [style*='font-size: 9px'],
+.gm-tool .main [style*='font-size: 10px'],
+.gm-tool .main [style*='font-size: 11px'],
+.gm-tool .main .rate-max {
+  font-size: 12px !important;
+}
+.gm-tool .main [style*='font-size: 13px'] {
+  font-size: 13.5px !important;
+}
+.gm-tool .main [style*='#A0AEC0'],
+.gm-tool .main [style*='#a0aec0'],
+.gm-tool .main [style*='#CBD5E0'] {
+  color: #756b7d !important;
+}
+.gm-tool .input-label {
+  font-size: 14px;
+}
+.gm-tool .section-heading {
+  font-size: 12px;
+}
+.gm-tool .toggle-name {
+  font-size: 15px;
+}
+.gm-tool .breakdown-row {
+  font-size: 15px;
+}
+@media (max-width: 640px) {
+  /* 16px mencegah iOS melakukan zoom saat input difokus */
+  .gm-tool .input-field,
+  .gm-tool .search-wrap input,
+  .gm-tool .sort-select {
+    font-size: 16px;
+  }
+  .gm-tool .main {
+    padding-bottom: 96px;
+  }
+}
+
+/* komponen kalkulator */
+html[data-theme='dark'] .gm-tool .glass-card,
+html[data-theme='dark'] .gm-tool .result-card,
+html[data-theme='dark'] .gm-tool .cat-card,
+html[data-theme='dark'] .gm-tool .stat-chip,
+html[data-theme='dark'] .gm-tool .guide-modal,
+html[data-theme='dark'] .gm-tool .dropdown-list,
+html[data-theme='dark'] .gm-tool #adminDropdown,
+html[data-theme='dark'] .gm-tool .input-field,
+html[data-theme='dark'] .gm-tool .search-wrap input,
+html[data-theme='dark'] .gm-tool .sort-select {
+  background: #1a1322;
+  border-color: var(--gm-line);
+  color: var(--dark);
+  box-shadow: none;
+}
+html[data-theme='dark'] .gm-tool .input-field::placeholder,
+html[data-theme='dark'] .gm-tool .search-wrap input::placeholder {
+  color: #8f849a;
+}
+html[data-theme='dark'] .gm-tool .pill-btn {
+  background: transparent;
+  color: var(--mid);
+  border-color: var(--gm-line);
+}
+html[data-theme='dark'] .gm-tool .pill-btn.store-type {
+  background: #1a1322;
+}
+html[data-theme='dark'] .gm-tool .pill-btn:hover,
+html[data-theme='dark'] .gm-tool .pill-btn.store-type:hover {
+  background: #271d31;
+}
+html[data-theme='dark'] .gm-tool .pill-btn.active,
+html[data-theme='dark'] .gm-tool .pill-btn.store-type.active {
+  background: var(--btn-color, var(--orange));
+  color: #fff;
+}
+html[data-theme='dark'] .gm-tool .toggle-item {
+  background: transparent;
+  border-color: var(--gm-line);
+}
+html[data-theme='dark'] .gm-tool .slider {
+  background-color: #4b3f58;
+}
+html[data-theme='dark'] .gm-tool .sub-table thead tr,
+html[data-theme='dark'] .gm-tool .dropdown-more,
+html[data-theme='dark'] .gm-tool #adminDropdown .dropdown-more {
+  background: #211829;
+}
+html[data-theme='dark'] .gm-tool .sub-table td {
+  border-bottom-color: #2b2136;
+}
+html[data-theme='dark'] .gm-tool .sub-table tr:hover td,
+html[data-theme='dark'] .gm-tool .dropdown-item:hover,
+html[data-theme='dark'] .gm-tool #adminDropdown .dropdown-item:hover {
+  background: #271d31;
+}
+html[data-theme='dark'] .gm-tool .cat-header:focus-visible {
+  background: #211829;
+}
+html[data-theme='dark'] .gm-tool .tooltip-info-btn,
+html[data-theme='dark'] .gm-tool .guide-modal-close {
+  background: #271d31;
+  border-color: var(--gm-line);
+  color: var(--mid);
+}
+html[data-theme='dark'] .gm-tool .admin-rate-badge,
+html[data-theme='dark'] .gm-tool #adminDropdown .dropdown-rate {
+  background: rgba(245, 166, 35, 0.16);
+  color: #f5c25a;
+}
+html[data-theme='dark'] .gm-tool .gox-rate-badge {
+  background: #271d31;
+}
+html[data-theme='dark'] .gm-tool .star-pill {
+  background: rgba(245, 166, 35, 0.16);
+  color: #f5c25a;
+}
+html[data-theme='dark'] .gm-tool .mall-pill {
+  color: #b9a1ff;
+}
+html[data-theme='dark'] .gm-tool .high-rate {
+  background: rgba(229, 62, 62, 0.18);
+  color: #ff9a9a;
+}
+html[data-theme='dark'] .gm-tool .low-rate {
+  background: rgba(56, 161, 105, 0.2);
+  color: #7fe0a8;
+}
+html[data-theme='dark'] .gm-tool .insight-rose {
+  background: rgba(229, 62, 62, 0.14);
+  border-color: rgba(229, 62, 62, 0.4);
+  color: #ffb0b0;
+}
+html[data-theme='dark'] .gm-tool .insight-amber {
+  background: rgba(214, 158, 46, 0.14);
+  border-color: rgba(214, 158, 46, 0.4);
+  color: #f5d08a;
+}
+html[data-theme='dark'] .gm-tool .insight-emerald {
+  background: rgba(56, 161, 105, 0.14);
+  border-color: rgba(56, 161, 105, 0.4);
+  color: #86e3ae;
+}
+
+/* warna pastel inline di markup kalkulator */
+html[data-theme='dark'] .gm-tool .main :is([style*='background: white'], [style*='background: #fff'], [style*='background: #FFF;'], [style*='background: #F7FAFC'], [style*='background: #f7fafc'], [style*='background: #FAFAFA'], [style*='background-color: white'], [style*='background-color: #fff']) {
+  background: #1a1322 !important;
+}
+html[data-theme='dark'] .gm-tool .main :is([style*='background: #FFF5F1'], [style*='background: #FFF1F0'], [style*='background: #FEF3C7'], [style*='background: #EBF8FF'], [style*='background: #FAF5FF'], [style*='background: #F0FFF4'], [style*='background: #F0FDF4'], [style*='background: #FFFBEB'], [style*='background: #E2E8F0'], [style*='background: #FFF3F0'], [style*='background: #FFF5F5']) {
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+html[data-theme='dark'] .gm-tool .main :is([style*='border: 1px solid #E2E8F0'], [style*='border-top: 1px solid #E2E8F0'], [style*='border-bottom: 1px solid #E2E8F0']) {
+  border-color: var(--gm-line) !important;
+}
+html[data-theme='dark'] .gm-tool .main :is([style*='color: #718096'], [style*='color: #4A5568'], [style*='color: #2D3748'], [style*='color: #1A202C']) {
+  color: var(--mid) !important;
+}
+html[data-theme='dark'] .gm-tool .main :is([style*='#A0AEC0'], [style*='#a0aec0'], [style*='#CBD5E0']) {
+  color: #aaa0b4 !important;
+}
+html[data-theme='dark'] .gm-tool .main :is([style*='color: #D69E2E'], [style*='color: #3182CE'], [style*='color: #805AD5'], [style*='color: #00B14F']) {
+  filter: brightness(1.25);
+}
+html[data-theme='dark'] .gm-tool .main table th,
+html[data-theme='dark'] .gm-tool .main table td {
+  border-color: var(--gm-line);
+}
+html[data-theme='dark'] .gm-tool .main :is([style*='color: #065F46'], [style*='color: #166534']) {
+  color: #7fe0a8 !important;
+}
+html[data-theme='dark'] .gm-tool .main :is([style*='color: #C0392B']) {
+  color: #ff9a9a !important;
+}
+html[data-theme='dark'] .gm-tool .main [style*='background: #D1FAE5'] {
+  background: rgba(56, 161, 105, 0.22) !important;
+}
+
+/* Kartu hasil polos; badge tarif kosong disembunyikan sampai kategori dipilih */
+.gm-tool .settlement-card::before,
+.gm-tool .settlement-card::after {
+  display: none;
+}
+.gm-tool :is(.admin-rate-badge, .gox-rate-badge):empty {
+  display: none;
+}
+
+.gm-tool .settlement-card > div[style*='border-radius: 50%'] {
+  display: none;
+}
+html[data-theme='dark'] .gm-tool .pill-btn.active,
+html[data-theme='dark'] .gm-tool .pill-btn.store-type.active {
+  background: var(--gm-cta);
+}

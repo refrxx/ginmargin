@@ -211,7 +211,7 @@ input:checked+.slider:before {
 
 .settlement-card h3 {
   font-size: 32px;
-  font-weight: 800;
+  font-weight: 650;
   margin-bottom: 20px;
 }
 
@@ -257,7 +257,7 @@ input:checked+.slider:before {
   border-top: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
-  font-weight: 800;
+  font-weight: 650;
   font-size: 18px;
 }
 
@@ -561,7 +561,7 @@ input:checked~.block {
 
 .stat-chip strong {
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 650;
   font-family: var(--font-sans);
 }
 
@@ -1114,7 +1114,7 @@ input:checked~.block {
 
 .guide-modal-title {
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 650;
   color: var(--dark);
 }
 

@@ -4,86 +4,196 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import Button from '../components/Button.astro';
 import Arrow from '../components/Arrow.astro';
+import Ribbon from '../components/Ribbon.astro';
 import ChangelogBanner from '../components/ChangelogBanner.astro';
 import { tools } from '../data/tools';
+import { tarif, jumlahKategori, cari } from '../data/tarif';
 
-const fakta = [
-  { ikon: 'update', judul: 'Tarif terbaru', isi: 'Mengacu pada kebijakan biaya Shopee Indonesia April 2026, plus Gratis Ongkir XTRA yang berlaku 1 Des 2026.' },
-  { ikon: 'receipt_long', judul: 'Sudah termasuk PPN', isi: 'Biaya admin dan layanan dihitung sudah termasuk PPN 11%, jadi angka di layar sama dengan potongan di saldo.' },
-  { ikon: 'bolt', judul: 'Gratis, langsung pakai', isi: 'Tanpa daftar. Buka di browser, isi HPP dan kategori, hasilnya langsung muncul.' },
+const contoh = [
+  { nama: 'Kaos pria', t: cari('Pakaian Pria', 'Kaos') },
+  { nama: 'Serum wajah', t: cari('Perawatan & Kecantikan', 'Serum & Essence Wajah') },
+  { nama: 'Snack kucing', t: cari('Hewan Peliharaan', 'Snack Kucing') },
+  { nama: 'Tas duffel', t: cari('Koper & Tas Travel', 'Tas Duffel') },
 ];
+const persen = (n: number) => `${n.toLocaleString('id-ID')}%`;
 ---
 
 <Base
   title="GinMargin - Kalkulator Profit & Biaya Admin Shopee"
   description="Tools lengkap untuk seller online: kalkulasi profit, menentukan harga jual, break even ROAS, hingga referensi biaya admin dan GOX Shopee terbaru."
 >
+  <ChangelogBanner />
   <Nav />
   <main id="konten">
     <section class="gm-hero">
-      <div class="gm-wrap">
-        <span class="gm-eyebrow">Tools Anti Boncos 2026</span>
-        <h1>Panduan untuk <em>Seller Online</em></h1>
-        <p class="gm-lead">Tools lengkap untuk seller online, mulai dari kalkulasi profit, menentukan harga jual, hingga referensi biaya admin terbaru.</p>
+      <Ribbon kontrol />
+      <div class="gm-frame gm-pad gm-hero-in">
+        <p class="gm-stat">{tarif.length.toLocaleString('id-ID')} jenis produk <span>di {jumlahKategori} kategori Shopee</span></p>
+        <h1>Tahu untung bersih sebelum pasang harga. <span>Hitung biaya admin, ongkir, dan iklan Shopee untuk tiap produk.</span></h1>
         <div class="gm-cta">
-          <Button href="/kalkulator" label="Mulai hitung profit" variant="yellow" />
+          <Button href="/kalkulator" label="Hitung profit" />
           <Button href="/adminfee" label="Lihat biaya admin" variant="ghost" />
         </div>
-        <p class="gm-note">Gratis · tanpa daftar · langsung di browser</p>
-      </div>
-      <ChangelogBanner />
-    </section>
-
-    <section class="gm-sec" id="tools">
-      <div class="gm-wrap">
-        <div class="gm-sec-head gm-rv">
-          <span class="gm-lbl">Semua tools</span>
-          <h2 class="gm-h2">Lima alat, satu tujuan: <em>nggak boncos.</em></h2>
-        </div>
-        <div class="gm-tools">
-          {
-            tools.map((t) => (
-              <a class="gm-tool-row gm-rv" href={`/${t.slug}`}>
-                <span class="gm-tool-ico"><span class="material-symbols-outlined" aria-hidden="true">{t.ikon}</span></span>
-                <span>
-                  <h3>{t.nama}{t.baru && <span class="gm-tag">Baru</span>}</h3>
-                  <p>{t.ringkas}</p>
-                </span>
-                <span class="gm-go"><Arrow size={22} lurus /></span>
-              </a>
-            ))
-          }
-        </div>
       </div>
     </section>
 
-    <section class="gm-sec" style="padding-top: 0;">
-      <div class="gm-wrap">
-        <div class="gm-facts">
-          {
-            fakta.map((f) => (
-              <div class="gm-fact gm-rv">
-                <span class="material-symbols-outlined" aria-hidden="true">{f.ikon}</span>
-                <h3>{f.judul}</h3>
-                <p>{f.isi}</p>
+    <nav class="gm-rule" aria-label="Semua alat">
+      <div class="gm-frame gm-quick">
+        {
+          tools.map((t) => (
+            <a href={`/${t.slug}`}>
+              <span class="material-symbols-outlined" aria-hidden="true">{t.ikon}</span>
+              {t.navLabel}
+            </a>
+          ))
+        }
+      </div>
+    </nav>
+
+    <section class="gm-frame">
+      <div class="gm-sec-head gm-pad">
+        <h2 class="gm-h2">Harga jual bukan untung. <span>Lihat ke mana uangnya pergi, lalu tentukan harga dengan angka yang benar.</span></h2>
+      </div>
+
+      <div class="gm-bento">
+        <article class="gm-tile wide">
+          <h3>Kalkulator profit. <span>Coba langsung di sini dengan produkmu.</span></h3>
+          <div class="gm-panel gm-mini" id="mini">
+            <div class="gm-mini-form">
+              <div>
+                <label for="m-harga">Harga jual</label>
+                <div class="gm-rp"><input id="m-harga" inputmode="numeric" autocomplete="off" value="150.000" /></div>
               </div>
-            ))
-          }
-        </div>
+              <div>
+                <label for="m-hpp">Modal (HPP)</label>
+                <div class="gm-rp"><input id="m-hpp" inputmode="numeric" autocomplete="off" value="90.000" /></div>
+              </div>
+              <div>
+                <label for="m-kat">Produk</label>
+                <select id="m-kat">
+                  {contoh.map((c) => <option value={c.t.st}>{c.nama} ({persen(c.t.st)})</option>)}
+                </select>
+              </div>
+            </div>
+            <div class="gm-mini-out" id="m-out">
+              <p>Untung bersih per produk</p>
+              <strong class="gm-profit" id="m-untung" aria-live="polite">-</strong>
+              <div class="gm-bar" aria-hidden="true">
+                <i class="gm-c1" id="b-hpp"></i><i class="gm-c2" id="b-admin"></i><i class="gm-c3" id="b-proses"></i><i class="gm-c4" id="b-untung"></i>
+              </div>
+              <dl>
+                <div><dt><i class="gm-c1"></i>Modal</dt><dd id="m-modal">-</dd></div>
+                <div><dt><i class="gm-c2"></i>Biaya admin</dt><dd id="m-admin">-</dd></div>
+                <div><dt><i class="gm-c3"></i>Proses pesanan</dt><dd id="m-proses">-</dd></div>
+                <div><dt><i class="gm-c4"></i>Margin</dt><dd id="m-margin">-</dd></div>
+              </dl>
+            </div>
+          </div>
+          <p class="gm-fine">Tarif toko Star, tanpa program promo, ongkir, atau iklan.</p>
+          <a class="gm-more" href="/kalkulator">Buka kalkulator lengkap <Arrow size={16} lurus /></a>
+        </article>
+
+        <article class="gm-tile">
+          <h3>Cari harga jual. <span>Mulai dari modal dan target margin, dapat harga yang harus dipasang.</span></h3>
+          <a class="gm-more" href="/hargajual">Cari harga <Arrow size={16} lurus /></a>
+          <div class="gm-demo">
+            <div class="gm-panel gm-eq" aria-hidden="true">
+              <div><small>Modal + target margin</small><b>HPP + 20%</b></div>
+              <Arrow size={22} lurus />
+              <div><small>Setelah potongan</small><b>Harga jual</b></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="gm-tile">
+          <h3>Break even ROAS. <span>Tahu batas iklan masih untung atau mulai rugi.</span></h3>
+          <a class="gm-more" href="/beroas">Hitung ROAS <Arrow size={16} lurus /></a>
+          <div class="gm-demo">
+            <div class="gm-panel" aria-hidden="true">
+              <svg class="gm-chart" viewBox="0 0 440 150">
+                <path d="M0 88H440" stroke="var(--gm-line)" stroke-width="1.5" />
+                <path d="M20 140C60 112 92 97 130 88" fill="none" stroke="#ee4d2d" stroke-width="3" stroke-linecap="round" />
+                <path d="M130 88C200 60 300 34 424 24" fill="none" stroke="#1f9d5b" stroke-width="3" stroke-linecap="round" />
+                <circle cx="130" cy="88" r="6" fill="var(--gm-bg)" stroke="var(--gm-head)" stroke-width="2.5" />
+                <text x="142" y="108">Titik impas</text>
+                <text x="42" y="146">Rugi</text>
+                <text x="384" y="50">Untung</text>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <article class="gm-tile">
+          <h3>List biaya admin. <span>Tarif Star dan Mall untuk semua kategori.</span></h3>
+          <a class="gm-more" href="/adminfee">Lihat tarif <Arrow size={16} lurus /></a>
+          <div class="gm-demo">
+            <div class="gm-panel">
+              <table class="gm-rates">
+                <thead><tr><th scope="col">Produk</th><th scope="col">Star</th><th scope="col">Mall</th></tr></thead>
+                <tbody>{contoh.slice(0, 3).map((c) => <tr><td>{c.nama}</td><td>{persen(c.t.st)}</td><td>{persen(c.t.ml)}</td></tr>)}</tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <article class="gm-tile">
+          <h3>Biaya GOX. <span>Tarif Gratis Ongkir XTRA yang berlaku mulai 1 Des 2026.</span></h3>
+          <a class="gm-more" href="/gox">Cek GOX <Arrow size={16} lurus /></a>
+          <div class="gm-demo">
+            <div class="gm-panel">
+              <table class="gm-rates">
+                <thead><tr><th scope="col">Produk</th><th scope="col">Reguler</th><th scope="col">Khusus</th></tr></thead>
+                <tbody>{contoh.slice(0, 3).map((c) => <tr><td>{c.nama}</td><td>{persen(c.t.goxr)}</td><td>{persen(c.t.goxk)}</td></tr>)}</tbody>
+              </table>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="gm-sec" style="padding-top: 0;">
-      <div class="gm-wrap">
-        <div class="gm-band gm-rv">
-          <h2>Cek margin produkmu <em>sebelum</em> harga dipasang.</h2>
-          <p>Masukkan HPP dan kategori, GinMargin hitung semua potongan Shopee untukmu.</p>
-          <div class="gm-cta">
-            <Button href="/kalkulator" label="Buka kalkulator" variant="yellow" />
-          </div>
-        </div>
+    <section class="gm-end">
+      <Ribbon />
+      <div class="gm-frame gm-pad" style="border-color: transparent;">
+        <h2 class="gm-h2">Cek dulu marginnya, baru pasang harganya.</h2>
+        <div class="gm-cta"><Button href="/kalkulator" label="Hitung profit" /></div>
       </div>
     </section>
   </main>
   <Footer />
 </Base>
+
+<script>
+  // Kalkulator mini: rumus dasar /kalkulator tanpa program promo.
+  const BIAYA_PROSES = 1250;
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const harga = $<HTMLInputElement>('m-harga');
+  const hpp = $<HTMLInputElement>('m-hpp');
+  const kat = $<HTMLSelectElement>('m-kat');
+  const angka = (el: HTMLInputElement) => Number(el.value.replace(/\D/g, '').slice(0, 10));
+  const rp = (n: number) => `${n < 0 ? '-' : ''}Rp ${Math.abs(Math.round(n)).toLocaleString('id-ID')}`;
+
+  const hitung = () => {
+    const h = angka(harga);
+    const m = angka(hpp);
+    const admin = (h * Number(kat.value)) / 100;
+    const proses = h > 0 ? BIAYA_PROSES : 0;
+    const untung = h - m - admin - proses;
+    $('m-untung').textContent = rp(untung);
+    $('m-modal').textContent = rp(m);
+    $('m-admin').textContent = rp(admin);
+    $('m-proses').textContent = rp(proses);
+    $('m-margin').textContent = h > 0 ? `${((untung / h) * 100).toLocaleString('id-ID', { maximumFractionDigits: 1 })}%` : '-';
+    $('m-out').classList.toggle('neg', untung < 0);
+    const bagian = { 'b-hpp': m, 'b-admin': admin, 'b-proses': proses, 'b-untung': Math.max(untung, 0) };
+    for (const [id, n] of Object.entries(bagian)) $(id).style.flexGrow = String(n);
+  };
+  for (const el of [harga, hpp]) {
+    el.addEventListener('input', () => {
+      const n = angka(el);
+      el.value = n ? n.toLocaleString('id-ID') : '';
+      hitung();
+    });
+  }
+  kat.addEventListener('change', hitung);
+  hitung();
+</script>
