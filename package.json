@@ -21,6 +21,6 @@
     "astro": "^7.5.3"
   },
   "devDependencies": {
-    "@iconify-json/radix-icons": "^1.2.6"
+    "@iconify-json/lucide": "^1.2.169"
   }
 }

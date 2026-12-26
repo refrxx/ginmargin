@@ -22,7 +22,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                     <div class="input-group" style="margin-bottom: 16px;">
                         <label class="input-label">
                             <span style="display: flex; align-items: center; gap: 4px;">
-                                <Icon nama="home" style="font-size: 16px;" />
+                                <Icon nama="store" style="font-size: 16px;" />
                                 Jenis Toko
                             </span>
                         </label>
@@ -32,7 +32,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                                 Star
                             </button>
                             <button type="button" class="pill-btn store-type" id="btn-mall" onclick="setSellerType('mall')" style="flex: 1; --btn-color: #d0011b;">
-                                <Icon nama="check-circled" style="font-size: 18px;" />
+                                <Icon nama="badge-check" style="font-size: 18px;" />
                                 Mall
                             </button>
                         </div>
@@ -42,7 +42,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                     <div class="input-group">
                         <label class="input-label" for="adminSearch" style="display: flex; justify-content: space-between; align-items: center;">
                             <span style="display: flex; align-items: center; gap: 4px;">
-                                <Icon nama="view-grid" style="font-size: 16px;" />
+                                <Icon nama="layout-grid" style="font-size: 16px;" />
                                 Kategori Produk <span style="color: #EE4D2D;">*</span>
                             </span>
                             <a href="adminfee" style="font-size: 11px; color: var(--orange); text-decoration: none; font-weight: 600;">Lihat semua</a>
@@ -70,7 +70,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                         <div class="toggle-item">
                             <div class="toggle-left">
                                 <div class="toggle-icon" style="background: #FFF5F1; color: var(--orange);">
-                                    <Icon nama="paper-plane" />
+                                    <Icon nama="truck" />
                                 </div>
                                 <div>
                                     <span class="toggle-name">Gratis Ongkir Xtra</span>
@@ -86,14 +86,14 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                         <div class="toggle-item">
                             <div class="toggle-left">
                                 <div class="toggle-icon" style="background: #FEF3C7; color: #D69E2E;">
-                                    <Icon nama="speaker-loud" />
+                                    <Icon nama="megaphone" />
                                 </div>
                                 <div>
                                     <span class="toggle-name">Promo Pengguna Iklan</span>
                                     <span style="display: block; font-size: 10px; color: #A0AEC0;">Diskon Biaya Gratis Ongkir</span>
                                 </div>
                                 <button type="button" class="tooltip-info-btn" onclick="openAdsGuide()" title="Cara cek Ads Take Rate">
-                                    <Icon nama="question-mark-circled" style="font-size: 15px;" />
+                                    <Icon nama="circle-question-mark" style="font-size: 15px;" />
                                 </button>
                             </div>
                             <label class="switch">
@@ -105,7 +105,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                         <div class="toggle-item">
                             <div class="toggle-left">
                                 <div class="toggle-icon" style="background: #EBF8FF; color: #3182CE;">
-                                    <Icon nama="scissors" />
+                                    <Icon nama="badge-percent" />
                                 </div>
                                 <span class="toggle-name">Promo XTRA</span>
                             </div>
@@ -118,7 +118,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                         <div class="toggle-item">
                             <div class="toggle-left">
                                 <div class="toggle-icon" style="background: #FAF5FF; color: #805AD5;">
-                                    <Icon nama="lightning-bolt" />
+                                    <Icon nama="zap" />
                                 </div>
                                 <span class="toggle-name">Promo XTRA+</span>
                             </div>
@@ -144,7 +144,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                         <div class="toggle-item">
                             <div class="toggle-left">
                                 <div class="toggle-icon" style="background: #EBF8FF; color: #3182CE;">
-                                    <Icon nama="calendar" />
+                                    <Icon nama="calendar-clock" />
                                 </div>
                                 <span class="toggle-name">Produk Pre-Order (3%)</span>
                             </div>
@@ -157,7 +157,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                         <div class="toggle-item">
                             <div class="toggle-left">
                                 <div class="toggle-icon" style="background: #F0FFF4; color: #00B14F;">
-                                    <Icon nama="check-circled" />
+                                    <Icon nama="badge-check" />
                                 </div>
                                 <span class="toggle-name">Premi Asuransi</span>
                             </div>
@@ -170,7 +170,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                         <div class="toggle-item">
                             <div class="toggle-left">
                                 <div class="toggle-icon" style="background: #FEF3C7; color: #D69E2E;">
-                                    <Icon nama="file-text" />
+                                    <Icon nama="landmark" />
                                 </div>
                                 <span class="toggle-name">PPh 22 (0,5%)</span>
                             </div>
@@ -202,7 +202,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
 
                     <div class="input-group">
                         <label class="input-label" for="targetMargin">
-                            <Icon nama="bar-chart" style="font-size: 16px;" />
+                            <Icon nama="trending-up" style="font-size: 16px;" />
                             Target Margin
                             <span style="margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--mid);">
                                 <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;">
@@ -221,7 +221,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
 
                     <div class="input-group">
                         <label class="input-label" for="affiliatePercent">
-                            <Icon nama="people" style="font-size: 16px;" />
+                            <Icon nama="users" style="font-size: 16px;" />
                             Komisi Affiliate (%)
                         </label>
                         <div class="input-with-icon">
@@ -233,7 +233,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                     <div class="toggle-item" style="border: 1px solid #E2E8F0;">
                         <div class="toggle-left">
                             <div class="toggle-icon" style="background: #F7FAFC; color: #718096;">
-                                <Icon nama="cube" />
+                                <Icon nama="package" />
                             </div>
                             <span class="toggle-name">Ukuran Khusus >5kg</span>
                         </div>
@@ -286,7 +286,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                     <div class="breakdown-row" id="rowHandling">
                         <div style="display: flex; align-items: center; gap: 4px;">
                             <span>Biaya Proses Pesanan</span>
-                            <Icon nama="question-mark-circled" style="font-size: 14px; color: #CBD5E0;"
+                            <Icon nama="circle-question-mark" style="font-size: 14px; color: #CBD5E0;"
                                 title="Biaya flat per pesanan" />
                         </div>
                         <span id="breakdownHandling" style="font-weight: 600; color: var(--dark);">Rp 0</span>
@@ -328,7 +328,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
 
                 <!-- Alert/Insights -->
                 <div id="insightCard" class="insight-card insight-emerald">
-                    <Icon nama="info-circled" id="insightIcon" />
+                    <Icon nama="info" id="insightIcon" />
                     <div class="insight-info">
                         <p class="insight-title">Insight</p>
                         <p id="insightText">Masukkan HPP, biaya ops, dan target margin untuk menghitung harga jual optimal.</p>
@@ -753,19 +753,19 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
 
             if (sellingPrice === 0) {
                 insightCard.className = "insight-card insight-emerald";
-                insightIcon.innerHTML = gmIkon('info-circled');
+                insightIcon.innerHTML = gmIkon('info');
                 insightText.innerText = "Masukkan HPP, biaya ops, dan target margin untuk menghitung harga jual optimal.";
             } else if (netProfit < hpp * 0.05) {
                 insightCard.className = "insight-card insight-rose";
-                insightIcon.innerHTML = gmIkon('exclamation-triangle');
+                insightIcon.innerHTML = gmIkon('triangle-exclamation-point');
                 insightText.innerText = "Margin tipis! Perhatikan biaya admin dan promo. Pertimbangkan untuk kurangi fitur promo.";
             } else if (netProfit < hpp * 0.15) {
                 insightCard.className = "insight-card insight-amber";
-                insightIcon.innerHTML = gmIkon('info-circled');
+                insightIcon.innerHTML = gmIkon('info');
                 insightText.innerText = "Margin moderat. Pastikan volume penjualan cukup tinggi untuk profit total yang memadai.";
             } else {
                 insightCard.className = "insight-card insight-emerald";
-                insightIcon.innerHTML = gmIkon('bar-chart');
+                insightIcon.innerHTML = gmIkon('trending-up');
                 insightText.innerText = "Harga jual optimal! Margin bagus dan kompetitif. Siap jual dengan profit ideal.";
             }
         }
@@ -904,7 +904,7 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
             <div class="guide-modal-header">
                 <span class="guide-modal-title">Cara Cek Ads Take Rate</span>
                 <button type="button" class="guide-modal-close" onclick="closeAdsGuide()">
-                    <Icon nama="cross-2" style="font-size: 18px;" />
+                    <Icon nama="x" style="font-size: 18px;" />
                 </button>
             </div>
             <img src="/images/ads-takerate-guide.png" alt="Tutorial Ads Take Rate">
@@ -922,7 +922,7 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
             <div class="guide-modal-header">
                 <span class="guide-modal-title">Export JPG</span>
                 <button type="button" class="guide-modal-close" onclick="closeProductNameModal()">
-                    <Icon nama="cross-2" style="font-size: 18px;" />
+                    <Icon nama="x" style="font-size: 18px;" />
                 </button>
             </div>
             <p style="margin-bottom: 8px; font-size: 13px; color: var(--mid);">Masukkan nama produk untuk ditampilkan di gambar:</p>

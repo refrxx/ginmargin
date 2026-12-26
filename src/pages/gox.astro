@@ -87,7 +87,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
 
     <div class="toolbar">
       <div class="search-wrap">
-        <Icon nama="magnifying-glass" class="search-icon" />
+        <Icon nama="search" class="search-icon" />
         <input type="text" id="search-all" placeholder="Cari sub kategori atau produk..."
           oninput="filterAll()" aria-label="Cari sub kategori atau produk">
       </div>
@@ -105,36 +105,36 @@ import ToolLayout from '../layouts/ToolLayout.astro';
   <script is:inline src="/fee-data.js"></script>
   <script is:inline>
     const CAT_ICONS = {
-      'Aksesoris Fashion': 'sketch-logo',
-      'Fashion Bayi & Anak': 'face',
-      'Fashion Muslim': 'moon',
-      'Jam Tangan': 'clock',
-      'Koper & Tas Travel': 'globe',
-      'Pakaian Pria': 'person',
-      'Pakaian Wanita': 'person',
-      'Sepatu Pria': 'ruler-horizontal',
-      'Sepatu Wanita': 'ruler-horizontal',
-      'Tas Pria': 'archive',
-      'Tas Wanita': 'backpack',
-      'Ibu & Bayi': 'face',
-      'Kesehatan': 'plus-circled',
-      'Makanan & Minuman': 'cookie',
-      'Perawatan & Kecantikan': 'magic-wand',
-      'Audio': 'speaker-loud',
-      'Elektronik': 'lightning-bolt',
-      'Gaming & Konsol': 'rocket',
-      'Handphone & Aksesoris': 'mobile',
+      'Aksesoris Fashion': 'gem',
+      'Fashion Bayi & Anak': 'baby',
+      'Fashion Muslim': 'mosque',
+      'Jam Tangan': 'watch',
+      'Koper & Tas Travel': 'luggage',
+      'Pakaian Pria': 'shirt',
+      'Pakaian Wanita': 'shirt',
+      'Sepatu Pria': 'footprints',
+      'Sepatu Wanita': 'footprints',
+      'Tas Pria': 'briefcase',
+      'Tas Wanita': 'handbag',
+      'Ibu & Bayi': 'baby',
+      'Kesehatan': 'heart-pulse',
+      'Makanan & Minuman': 'utensils',
+      'Perawatan & Kecantikan': 'sparkles',
+      'Audio': 'headphones',
+      'Elektronik': 'plug',
+      'Gaming & Konsol': 'gamepad-2',
+      'Handphone & Aksesoris': 'smartphone',
       'Kamera & Drone': 'camera',
       'Komputer & Aksesoris': 'laptop',
-      'Buku & Alat Tulis': 'pencil-1',
-      'Buku & Majalah': 'reader',
-      'Hewan Peliharaan': 'heart',
-      'Hobi & Koleksi': 'star',
-      'Mobil': 'gear',
-      'Olahraga & Outdoor': 'lap-timer',
-      'Perlengkapan Rumah': 'home',
-      'Sepeda Motor': 'timer',
-      'Tiket, Voucher, & Layanan': 'bookmark',
+      'Buku & Alat Tulis': 'notebook-pen',
+      'Buku & Majalah': 'book-open',
+      'Hewan Peliharaan': 'paw-print',
+      'Hobi & Koleksi': 'puzzle',
+      'Mobil': 'car',
+      'Olahraga & Outdoor': 'volleyball',
+      'Perlengkapan Rumah': 'sofa',
+      'Sepeda Motor': 'motorbike',
+      'Tiket, Voucher, & Layanan': 'ticket',
     };
 
     function fmtRate(v) {
@@ -189,7 +189,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
     }
 
     function cardHtml(cat, items, opts) {
-      const iconName = CAT_ICONS[cat] || 'view-grid';
+      const iconName = CAT_ICONS[cat] || 'layout-grid';
       const isOpen = !!(opts && opts.open);
       const countLabel = isOpen
         ? items.length + ' dari ' + opts.total + ' jenis'
@@ -290,7 +290,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
       });
 
       if (!hasResults) {
-        container.innerHTML = '<div class="no-results"><span class="ik icon">' + gmIkon('circle-backslash') + '</span><div>Tidak ada hasil ditemukan</div></div>';
+        container.innerHTML = '<div class="no-results"><span class="ik icon">' + gmIkon('search-x') + '</span><div>Tidak ada hasil ditemukan</div></div>';
         return;
       }
 
