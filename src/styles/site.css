@@ -861,9 +861,12 @@ html[data-theme='dark'] .gm-mini-out.neg .gm-profit {
   width: auto;
   height: 22px;
 }
-html[data-theme='dark'] .gm-fx-bot img {
-  filter: brightness(0) invert(1);
-  opacity: 0.8;
+.gm-fx-bot .lg-gelap,
+html[data-theme='dark'] .gm-fx-bot .lg-terang {
+  display: none;
+}
+html[data-theme='dark'] .gm-fx-bot .lg-gelap {
+  display: block;
 }
 @media (min-width: 760px) {
   .gm-fx-grid {
