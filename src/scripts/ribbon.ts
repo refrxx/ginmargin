@@ -41,7 +41,8 @@ void main(){
 `;
 
 interface Pita {
-  gambar: (t: number) => void;
+  gambar: (t: number, gelap?: boolean) => void;
+  buang: () => void;
   tampak: boolean;
 }
 
@@ -72,7 +73,8 @@ function buat(host: HTMLElement): Pita | null {
   const uG = gl.getUniformLocation(prog, 'g');
   return {
     tampak: true,
-    gambar(t) {
+    buang: () => gl.getExtension('WEBGL_lose_context')?.loseContext(),
+    gambar(t, gelap = document.documentElement.dataset.theme === 'dark') {
       const skala = Math.min(devicePixelRatio || 1, 1.5);
       const w = Math.round(host.clientWidth * skala);
       const h = Math.round(host.clientHeight * skala);
@@ -83,10 +85,26 @@ function buat(host: HTMLElement): Pita | null {
       }
       gl.uniform2f(uR, w, h);
       gl.uniform1f(uT, t);
-      gl.uniform1f(uG, document.documentElement.dataset.theme === 'dark' ? 1 : 0);
+      gl.uniform1f(uG, gelap ? 1 : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
   };
+}
+
+/** Pita versi terang sebagai data URL PNG, untuk ekspor JPG. Kosong kalau WebGL tidak ada. */
+export function pitaPNG(lebar: number, tinggi: number): string {
+  const host = document.createElement('div');
+  const canvas = document.createElement('canvas');
+  // digambar 2x karena ekspornya juga berskala 2
+  host.style.cssText = `position:fixed;left:-9999px;top:0;width:${lebar * 2}px;height:${tinggi * 2}px`;
+  host.append(canvas);
+  document.body.append(host);
+  const p = buat(host);
+  p?.gambar(8, false);
+  const url = p ? canvas.toDataURL('image/png') : '';
+  p?.buang();
+  host.remove();
+  return url;
 }
 
 let terpasang = false;

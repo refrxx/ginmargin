@@ -20,6 +20,8 @@ const { kontrol = false, diam = false } = Astro.props;
 }
 
 <script>
-  import { pasangPita } from '../scripts/ribbon';
+  import { pasangPita, pitaPNG } from '../scripts/ribbon';
   pasangPita();
+  // dipakai skrip inline ekspor JPG di /hargajual
+  Object.assign(window, { gmPita: pitaPNG });
 </script>

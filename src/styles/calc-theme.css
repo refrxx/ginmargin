@@ -545,10 +545,128 @@ html[data-theme='dark'] .gm-tool .main .sub-table thead tr {
 html[data-theme='dark'] .gm-tool .main .sub-table td[style*='#5A5A7A'] {
   color: var(--mid) !important;
 }
-/* dipakai juga oleh ekspor JPG, yang dirender di luar .gm-tool */
-.settlement-card h3 {
-  color: #fff;
-}
 html[data-theme='dark'] .gm-tool .switch input:checked + .slider {
   background-color: var(--gm-cta);
+}
+/* garis kedua di blok total disamakan dengan garis lain */
+.breakdown-total + .breakdown-total {
+  margin-top: 14px !important;
+  padding-top: 14px !important;
+  border-top: 1px solid var(--border) !important;
+}
+
+/* ==========================================================
+   Gambar ekspor JPG (/hargajual). Dirender di luar .gm-tool dan
+   selalu terang, jadi tokennya ditetapkan ulang di sini.
+   Hindari color-mix(): html2canvas tidak mendukungnya.
+   ========================================================== */
+.gm-ekspor {
+  --dark: #23122d;
+  --mid: #56495f;
+  --border: #e9e1ec;
+  --orange: #d63a17;
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 480px;
+  background: #fff;
+  color: var(--dark);
+  font-family: var(--font-sans);
+}
+.gm-ekspor-kepala {
+  position: relative;
+  min-height: 190px;
+  padding: 28px 32px;
+  overflow: hidden;
+}
+.gm-ekspor-pita {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+.gm-ekspor-logo {
+  position: relative;
+  display: block;
+  width: auto;
+  height: 38px;
+}
+.gm-ekspor-kepala h1 {
+  position: relative;
+  max-width: 270px;
+  margin-top: 22px;
+  color: var(--dark);
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.gm-ekspor-kepala p {
+  position: relative;
+  margin-top: 8px;
+  color: var(--mid);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.gm-ekspor .settlement-card {
+  padding: 28px 32px;
+  border-radius: 0;
+  background: var(--gm-result) !important;
+  box-shadow: none !important;
+}
+.gm-ekspor .settlement-card > div[style*='border-radius: 50%'],
+.gm-ekspor .result-card .material-symbols-outlined {
+  display: none;
+}
+.gm-ekspor .settlement-card h3 {
+  margin-bottom: 20px;
+  color: #fff;
+  font-size: 52px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.gm-ekspor .result-grid {
+  gap: 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+.gm-ekspor .result-chip {
+  padding: 0;
+  border-radius: 0;
+  background: none !important;
+  backdrop-filter: none;
+}
+.gm-ekspor .result-chip + .result-chip {
+  padding-left: 20px;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+.gm-ekspor .result-chip span {
+  color: #fff;
+  font-size: 13px;
+}
+.gm-ekspor .result-chip strong {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 600;
+}
+.gm-ekspor .result-card {
+  padding: 28px 32px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+}
+.gm-ekspor .section-heading {
+  color: var(--dark);
+}
+.gm-ekspor .breakdown-row {
+  font-size: 15px;
+}
+.gm-ekspor .insight-card {
+  padding: 20px 32px;
+  border-width: 1px 0 0;
+  border-radius: 0;
+  font-size: 14px;
 }
