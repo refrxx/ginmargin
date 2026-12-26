@@ -16,7 +16,7 @@
     "node": ">=22.12.0"
   },
   "dependencies": {
-    "@fontsource-variable/hanken-grotesk": "^6.0.0",
+    "@fontsource-variable/inter-tight": "^6.0.0",
     "@neondatabase/serverless": "^1.2.1",
     "astro": "^7.5.3"
   }

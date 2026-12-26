@@ -85,7 +85,7 @@
 .gm-tool .main :where(h1, h2, h3, h4) {
   color: inherit;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   line-height: 1.2;
   text-wrap: initial;
 }
@@ -97,7 +97,7 @@
 /* 1. Kartu hasil: angka besar, warna sesuai untung/rugi */
 .gm-tool .settlement-card h3 {
   font-size: clamp(40px, 5vw, 56px);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
   line-height: 1.05;
   margin-bottom: 22px;
 }
@@ -110,7 +110,7 @@
 }
 .gm-tool .result-chip strong {
   font-size: 20px;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 .gm-tool .result-chip.pos {
   background: #fff;
@@ -168,7 +168,7 @@
 .gm-rbar strong {
   font-size: 26px;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
 }
@@ -599,7 +599,7 @@ html[data-theme='dark'] .gm-tool .switch input:checked + .slider {
   color: var(--dark);
   font-size: 32px;
   font-weight: 500;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   line-height: 1.15;
   overflow-wrap: anywhere;
 }
@@ -625,7 +625,7 @@ html[data-theme='dark'] .gm-tool .switch input:checked + .slider {
   color: #fff;
   font-size: 52px;
   font-weight: 600;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
   line-height: 1.1;
 }
 .gm-ekspor .result-grid {
