@@ -16,6 +16,7 @@
   --gm-brand: #d63a17;
   --gm-cta: #d63a17;
   --gm-cta-hover: #b52c0d;
+  --gm-result: linear-gradient(115deg, #b92f10 0%, #d63a17 55%, #ef6a1f 100%);
   --gm-soft: #fbf7f9;
   --gm-line: #e9e1ec;
   --gm-ease: cubic-bezier(0.2, 0.7, 0.2, 1);

@@ -1,9 +1,9 @@
 ---
-// Bar hasil melayang di mobile: menampilkan profit dan margin saat kartu hasil asli
-// belum terlihat. Hanya membaca #netProfit dan #margin; logika kalkulator tidak disentuh.
+// Bar hasil di mobile, menempel di tepi bawah layar. Muncul kalau profit sudah terhitung dan
+// box hasil asli belum terlihat. Hanya membaca #netProfit dan #margin; logika kalkulator tidak disentuh.
 ---
 
-<div class="gm-rbar" id="gm-rbar" hidden aria-live="polite">
+<div class="gm-rbar" id="gm-rbar" aria-live="polite">
   <div><span>Profit bersih</span><strong id="gm-rbar-profit">Rp 0</strong></div>
   <div><span>Margin</span><strong id="gm-rbar-margin">0%</strong></div>
 </div>
@@ -12,29 +12,36 @@
   const bar = document.getElementById('gm-rbar');
   const profit = document.getElementById('netProfit');
   const margin = document.getElementById('margin');
-  const card = document.querySelector('.settlement-card');
+  const card = document.querySelector<HTMLElement>('.settlement-card');
   if (bar && profit && margin && card) {
     const outP = document.getElementById('gm-rbar-profit')!;
     const outM = document.getElementById('gm-rbar-margin')!;
     const sync = () => {
       outP.textContent = profit.textContent;
       outM.textContent = margin.textContent;
-      bar.classList.toggle('neg', /-/.test(profit.textContent ?? ''));
+      render();
     };
+    // terhalang = box hasil atau footer sedang terlihat, jadi bar tidak diperlukan
+    const terlihat = new Set<Element>();
+    const render = () => {
+      bar.classList.toggle('on', /\d/.test(profit.textContent ?? '') && !terlihat.size);
+    };
+    // Mall memakai warna merah sendiri lewat style inline di box; bar ikut
+    const warna = () => (bar.style.background = card.style.background);
+    new MutationObserver(warna).observe(card, { attributeFilter: ['style'] });
+    warna();
     new MutationObserver(sync).observe(profit, { childList: true, characterData: true, subtree: true });
     new MutationObserver(sync).observe(margin, { childList: true, characterData: true, subtree: true });
-    sync();
-    const mq = matchMedia('(max-width: 991px)');
-    let cardVisible = false;
-    const render = () => {
-      bar.hidden = !mq.matches || cardVisible;
-    };
-    new IntersectionObserver(([e]) => {
-      cardVisible = e.isIntersecting;
-      render();
-    }).observe(card);
-    mq.addEventListener('change', render);
-    render();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) terlihat[e.isIntersecting ? 'add' : 'delete'](e.target);
+        sync();
+      },
+      { rootMargin: '0px 0px -90px' },
+    );
+    io.observe(card);
+    const footer = document.querySelector('footer');
+    if (footer) io.observe(footer);
   }
 </script>
 
