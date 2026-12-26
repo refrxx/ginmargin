@@ -492,17 +492,28 @@ html[data-theme='dark'] .gm-tool .pill-btn.store-type.active {
 .gm-tool .main .result-grid .result-card:nth-last-child(2) {
   border-bottom: 0 !important;
 }
-@media (max-width: 600px) {
-  .gm-tool .main .gox-table :is(th, td) {
-    min-width: 0;
-  }
-  .gm-tool .main .gox-table :is(th, td):not(.col-rate) {
-    padding-left: 0;
-    width: auto;
-  }
+/* daftar biaya: satu tabel selebar bingkai, sudut kotak, sel dipisah garis */
+.gm-tool .main :is(.toolbar, .accordion) {
+  --kol-ikon: 72px;
+  --kol-biaya: 152px;
+  --kol-panah: 56px;
+  --sel: 20px;
+  gap: 0;
+  margin: 0 calc(var(--gm-pad) * -1);
 }
-
-/* daftar kategori jadi baris */
+.gm-tool .main .toolbar .search-wrap input {
+  height: 60px;
+  padding-left: var(--kol-ikon);
+  border-width: 1px 0;
+  border-radius: 0;
+}
+.gm-tool .main .toolbar .search-wrap input:focus {
+  box-shadow: inset 0 0 0 2px var(--orange);
+}
+.gm-tool .main .toolbar .search-icon {
+  left: calc(var(--kol-ikon) / 2);
+  translate: -50% 0;
+}
 .gm-tool .main .cat-card {
   border: 0;
   border-bottom: 1px solid var(--gm-line);
@@ -510,21 +521,119 @@ html[data-theme='dark'] .gm-tool .pill-btn.store-type.active {
   background: none;
   box-shadow: none;
 }
-.gm-tool .main :has(> .cat-card) {
-  gap: 0;
-}
 .gm-tool .main .cat-header {
-  padding-inline: 0;
+  align-items: stretch;
+  gap: 0;
+  min-height: 72px;
+  padding: 0;
 }
-.gm-tool .main .sub-table thead tr {
+.gm-tool .main .cat-header:hover,
+.gm-tool .main .cat-card.open > .cat-header {
+  background: var(--gm-soft);
+}
+.gm-tool .main .cat-left {
+  align-items: stretch;
+  gap: 0;
+  min-width: 0;
+}
+.gm-tool .main .cat-left > div:last-child {
+  align-self: center;
+  min-width: 0;
+  padding: 12px var(--sel);
+}
+.gm-tool .main .cat-icon {
+  width: var(--kol-ikon);
+  height: auto;
+  border-right: 1px solid var(--gm-line);
+  border-radius: 0;
   background: none;
+  color: var(--orange);
 }
-.gm-tool .main .sub-table:not(.gox-table) :is(th, td):first-child,
-.gm-tool .main .gox-table .col-sub {
-  padding-left: 0;
+.gm-tool .main .cat-right {
+  align-items: stretch;
+  gap: 0;
+  width: calc(var(--kol-biaya) + var(--kol-panah));
+  flex-shrink: 0;
+  border-left: 1px solid var(--gm-line);
+}
+.gm-tool .main .rate-range {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 var(--sel);
+  border-radius: 0;
+  background: none;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.gm-tool .main .cat-right .expand-icon {
+  width: var(--kol-panah);
+  align-items: center;
+  justify-content: center;
+}
+.gm-tool .main .cat-body {
+  padding: 0;
+}
+.gm-tool .main .sub-table {
+  font-size: 14px;
+}
+.gm-tool .main .sub-table :is(th, td) {
+  padding: 12px var(--sel);
+  border-right: 1px solid var(--gm-line);
+  border-bottom-color: var(--gm-line);
 }
 .gm-tool .main .sub-table :is(th, td):last-child {
-  padding-right: 0;
+  border-right: 0;
+}
+.gm-tool .main .sub-table th {
+  background: var(--gm-soft);
+}
+.gm-tool .main .sub-table:not(.gox-table) :is(th, td):last-child {
+  width: calc(var(--kol-biaya) + var(--kol-panah));
+}
+.gm-tool .main .sub-table td {
+  vertical-align: baseline;
+}
+.gm-tool .main .gox-table .col-rate {
+  width: calc(var(--kol-biaya) + var(--kol-panah));
+}
+/* sel sub kategori memakai rowspan, jadi jenis produk kadang jadi anak pertama */
+.gm-tool .main .gox-table td:not(.col-sub, .col-rate) {
+  width: auto;
+  font-weight: 400;
+}
+.gm-tool .main .sub-table .admin-pill {
+  min-width: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.gm-tool .main .sub-table .admin-pill:not(.high-rate, .low-rate) {
+  color: var(--dark);
+}
+@media (max-width: 600px) {
+  .gm-tool .main :is(.toolbar, .accordion) {
+    --kol-ikon: 52px;
+    --kol-biaya: 112px;
+    --kol-panah: 36px;
+    --sel: 12px;
+  }
+  .gm-tool .main .rate-range {
+    padding-right: 0;
+    font-size: 13px;
+  }
+  .gm-tool .main .gox-table :is(th, td) {
+    min-width: 0;
+  }
+  .gm-tool .main .gox-table :is(th, td):not(.col-rate) {
+    width: auto;
+  }
+  .gm-tool .main .gox-table .col-rate {
+    width: 1%;
+  }
 }
 
 @media (min-width: 992px) {
@@ -538,8 +647,7 @@ html[data-theme='dark'] .gm-tool .pill-btn.store-type.active {
 
 /* mode gelap: bidang di dalam bingkai tetap polos */
 html[data-theme='dark'] .gm-tool .main :is(.glass-card, .result-card, .cat-card, .toggle-item, .result-grid .result-card),
-html[data-theme='dark'] .gm-tool .main .result-grid .result-card[style],
-html[data-theme='dark'] .gm-tool .main .sub-table thead tr {
+html[data-theme='dark'] .gm-tool .main .result-grid .result-card[style] {
   background: none !important;
 }
 html[data-theme='dark'] .gm-tool .main .sub-table td[style*='#5A5A7A'] {

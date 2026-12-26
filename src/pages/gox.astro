@@ -195,7 +195,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
         ? items.length + ' dari ' + opts.total + ' jenis'
         : items.length + ' jenis';
       return `
-          <div class="cat-card">
+          <div class="cat-card${isOpen ? ' open' : ''}">
             <div class="cat-header" onclick="toggleCard(this)">
               <div class="cat-left">
                 <div class="cat-icon"><span class="ik">${gmIkon(iconName)}</span></div>
