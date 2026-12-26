@@ -58,7 +58,7 @@ const persen = (n: number) => `${n.toLocaleString('id-ID')}%`;
       <div class="gm-bento">
         <article class="gm-tile wide">
           <h3>Kalkulator profit. <span>Coba langsung di sini dengan produkmu.</span></h3>
-          <div class="gm-panel gm-mini" id="mini">
+          <div class="gm-mini" id="mini">
             <div class="gm-mini-form">
               <div>
                 <label for="m-harga">Harga jual</label>
@@ -97,7 +97,7 @@ const persen = (n: number) => `${n.toLocaleString('id-ID')}%`;
           <h3>Cari harga jual. <span>Mulai dari modal dan target margin, dapat harga yang harus dipasang.</span></h3>
           <a class="gm-more" href="/hargajual">Cari harga <Arrow size={16} lurus /></a>
           <div class="gm-demo">
-            <div class="gm-panel gm-eq" aria-hidden="true">
+            <div class="gm-eq" aria-hidden="true">
               <div><small>Modal + target margin</small><b>HPP + 20%</b></div>
               <Arrow size={22} lurus />
               <div><small>Setelah potongan</small><b>Harga jual</b></div>
@@ -109,7 +109,7 @@ const persen = (n: number) => `${n.toLocaleString('id-ID')}%`;
           <h3>Break even ROAS. <span>Tahu batas iklan masih untung atau mulai rugi.</span></h3>
           <a class="gm-more" href="/beroas">Hitung ROAS <Arrow size={16} lurus /></a>
           <div class="gm-demo">
-            <div class="gm-panel" aria-hidden="true">
+            <div aria-hidden="true">
               <svg class="gm-chart" viewBox="0 0 440 150">
                 <path d="M0 88H440" stroke="var(--gm-line)" stroke-width="1.5" />
                 <path d="M20 140C60 112 92 97 130 88" fill="none" stroke="#ee4d2d" stroke-width="3" stroke-linecap="round" />
@@ -127,7 +127,7 @@ const persen = (n: number) => `${n.toLocaleString('id-ID')}%`;
           <h3>List biaya admin. <span>Tarif Star dan Mall untuk semua kategori.</span></h3>
           <a class="gm-more" href="/adminfee">Lihat tarif <Arrow size={16} lurus /></a>
           <div class="gm-demo">
-            <div class="gm-panel">
+            <div>
               <table class="gm-rates">
                 <thead><tr><th scope="col">Produk</th><th scope="col">Star</th><th scope="col">Mall</th></tr></thead>
                 <tbody>{contoh.slice(0, 3).map((c) => <tr><td>{c.nama}</td><td>{persen(c.t.st)}</td><td>{persen(c.t.ml)}</td></tr>)}</tbody>
@@ -140,7 +140,7 @@ const persen = (n: number) => `${n.toLocaleString('id-ID')}%`;
           <h3>Biaya GOX. <span>Tarif Gratis Ongkir XTRA yang berlaku mulai 1 Des 2026.</span></h3>
           <a class="gm-more" href="/gox">Cek GOX <Arrow size={16} lurus /></a>
           <div class="gm-demo">
-            <div class="gm-panel">
+            <div>
               <table class="gm-rates">
                 <thead><tr><th scope="col">Produk</th><th scope="col">Reguler</th><th scope="col">Khusus</th></tr></thead>
                 <tbody>{contoh.slice(0, 3).map((c) => <tr><td>{c.nama}</td><td>{persen(c.t.goxr)}</td><td>{persen(c.t.goxk)}</td></tr>)}</tbody>

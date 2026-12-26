@@ -363,3 +363,175 @@ html[data-theme='dark'] .gm-tool .pill-btn.active,
 html[data-theme='dark'] .gm-tool .pill-btn.store-type.active {
   background: var(--gm-cta);
 }
+
+/* ==========================================================
+   Tanpa kartu di dalam kartu: isi duduk langsung di bingkai halaman,
+   bagian dipisah garis yang menyambung ke bingkai.
+   !important hanya untuk mengalahkan style inline di markup kalkulator.
+   ========================================================== */
+.gm-tool .main .glass-card,
+.gm-tool .main .result-card {
+  margin: 0 calc(var(--gm-pad) * -1) !important;
+  padding: 28px var(--gm-pad) !important;
+  border: 0 !important;
+  border-radius: 0;
+  background: none !important;
+  box-shadow: none;
+}
+.gm-tool .main .glass-card + .glass-card,
+.gm-tool .main .result-card + .result-card,
+.gm-tool .main .glass-card + #sim_result:not(:empty) {
+  border-top: 1px solid var(--gm-line) !important;
+}
+.gm-tool .main:has(> .grid-2) {
+  padding: 0;
+}
+.gm-tool .grid-2 {
+  gap: 0;
+}
+.gm-tool .grid-2 > .card-stack {
+  gap: 0;
+  min-width: 0;
+  padding: 0 var(--gm-pad);
+}
+
+/* sakelar jadi baris daftar */
+.gm-tool .main .toggle-item {
+  margin: 0;
+  padding: 14px 0;
+  border: 0 !important;
+  border-bottom: 1px solid var(--gm-line) !important;
+  border-radius: 0;
+  background: none;
+}
+.gm-tool .main .toggle-item:last-child {
+  border-bottom: 0 !important;
+}
+
+/* hasil: satu bidang warna penuh selebar kolom, angka di dalamnya dipisah garis */
+.gm-tool .main .settlement-card {
+  margin-inline: calc(var(--gm-pad) * -1);
+  padding: 32px var(--gm-pad);
+  border-radius: 0;
+  box-shadow: none !important;
+}
+.gm-tool .main .settlement-card .result-grid {
+  gap: 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+.gm-tool .main .result-chip {
+  padding: 0;
+  border-radius: 0;
+  background: none !important;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.gm-tool .main .result-chip + .result-chip {
+  padding-left: 20px;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+.gm-tool .main .result-chip span {
+  color: rgba(255, 255, 255, 0.92);
+}
+.gm-tool .main .result-chip strong {
+  color: #fff;
+  font-size: 22px;
+}
+
+/* catatan: pita tipis selebar kolom */
+.gm-tool .main .insight-card {
+  margin-inline: calc(var(--gm-pad) * -1);
+  padding: 18px var(--gm-pad);
+  border-width: 1px 0;
+  border-radius: 0;
+}
+
+/* angka ringkasan di halaman ROAS */
+.gm-tool .main .glass-card .result-grid {
+  gap: 0 !important;
+  border-top: 1px solid var(--gm-line);
+}
+.gm-tool .main .result-grid .result-card {
+  margin: 0 !important;
+  padding: 18px 12px 18px 0 !important;
+  border-top: 0 !important;
+  border-bottom: 1px solid var(--gm-line) !important;
+}
+.gm-tool .main .result-grid .result-card :is(span, strong) {
+  color: var(--mid) !important;
+}
+.gm-tool .main .result-grid .result-card strong {
+  color: var(--dark) !important;
+}
+.gm-tool .main .result-grid .result-card:nth-child(even) {
+  padding-left: 24px !important;
+  border-left: 1px solid var(--gm-line) !important;
+}
+
+.gm-tool .main .result-grid .result-card:last-child {
+  border-bottom: 0 !important;
+}
+.gm-tool .main .result-grid + .insight-card {
+  margin-top: 0 !important;
+}
+.gm-tool .main .result-grid .result-card:nth-last-child(2) {
+  border-bottom: 0 !important;
+}
+@media (max-width: 600px) {
+  .gm-tool .main .gox-table :is(th, td) {
+    min-width: 0;
+  }
+  .gm-tool .main .gox-table :is(th, td):not(.col-rate) {
+    padding-left: 0;
+    width: auto;
+  }
+}
+
+/* daftar kategori jadi baris */
+.gm-tool .main .cat-card {
+  border: 0;
+  border-bottom: 1px solid var(--gm-line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.gm-tool .main :has(> .cat-card) {
+  gap: 0;
+}
+.gm-tool .main .cat-header {
+  padding-inline: 0;
+}
+.gm-tool .main .sub-table thead tr {
+  background: none;
+}
+.gm-tool .main .sub-table:not(.gox-table) :is(th, td):first-child,
+.gm-tool .main .gox-table .col-sub {
+  padding-left: 0;
+}
+.gm-tool .main .sub-table :is(th, td):last-child {
+  padding-right: 0;
+}
+
+@media (min-width: 992px) {
+  .gm-tool .grid-2 {
+    background: linear-gradient(var(--gm-line), var(--gm-line)) 50% 0 / 1px 100% no-repeat;
+  }
+  .gm-tool .grid-2 > .card-stack:last-child {
+    top: var(--gm-nav-h);
+  }
+}
+
+/* mode gelap: bidang di dalam bingkai tetap polos */
+html[data-theme='dark'] .gm-tool .main :is(.glass-card, .result-card, .cat-card, .toggle-item, .result-grid .result-card),
+html[data-theme='dark'] .gm-tool .main .result-grid .result-card[style],
+html[data-theme='dark'] .gm-tool .main .sub-table thead tr {
+  background: none !important;
+}
+html[data-theme='dark'] .gm-tool .main .sub-table td[style*='#5A5A7A'] {
+  color: var(--mid) !important;
+}
+/* dipakai juga oleh ekspor JPG, yang dirender di luar .gm-tool */
+.settlement-card h3 {
+  color: #fff;
+}

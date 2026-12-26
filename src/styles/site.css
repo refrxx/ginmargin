@@ -20,6 +20,7 @@
   --gm-line: #e9e1ec;
   --gm-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --gm-nav-h: 68px;
+  --gm-pad: clamp(20px, 6vw, 48px);
 
   /* token yang dibaca tools.css */
   --orange: var(--gm-brand);
@@ -122,7 +123,7 @@ img {
   border-inline: 1px solid var(--gm-line);
 }
 .gm-pad {
-  padding-inline: clamp(20px, 6vw, 88px);
+  padding-inline: var(--gm-pad);
 }
 
 /* ---------- Tombol ---------- */
@@ -455,7 +456,7 @@ html[data-theme='dark'] .gm-theme .ic-sun {
   }
 }
 
-/* ---------- Bento alat ---------- */
+/* ---------- Alat: sel yang dibagi garis bingkai, tanpa kartu ---------- */
 .gm-sec-head {
   max-width: 980px;
   padding-block: clamp(56px, 8vw, 96px) clamp(28px, 4vw, 44px);
@@ -470,8 +471,7 @@ html[data-theme='dark'] .gm-theme .ic-sun {
 .gm-bento {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  gap: 16px;
-  padding: 0 clamp(12px, 2vw, 24px) clamp(56px, 8vw, 96px);
+  border-top: 1px solid var(--gm-line);
 }
 .gm-tile {
   position: relative;
@@ -480,11 +480,19 @@ html[data-theme='dark'] .gm-theme .ic-sun {
   flex-direction: column;
   grid-column: span 6;
   min-width: 0;
-  padding: clamp(20px, 2.6vw, 32px);
-  border: 1px solid var(--gm-line);
-  border-radius: 8px;
-  background: var(--gm-soft);
-  overflow: hidden;
+  padding: clamp(32px, 4vw, 56px) var(--gm-pad);
+  border-bottom: 1px solid var(--gm-line);
+}
+.gm-tile:nth-child(even) {
+  border-right: 1px solid var(--gm-line);
+}
+@media (min-width: 861px) {
+  .gm-tile:nth-last-child(2) {
+    border-bottom: 0;
+  }
+}
+.gm-tile:last-child {
+  border-bottom: 0;
 }
 .gm-tile.wide {
   grid-column: 1 / -1;
@@ -518,24 +526,19 @@ html[data-theme='dark'] .gm-theme .ic-sun {
   inset: 0;
 }
 .gm-tile:not(.wide) {
-  transition: border-color 0.2s;
+  transition: background 0.2s;
 }
 .gm-tile:not(.wide):hover {
-  border-color: var(--gm-brand);
+  background: var(--gm-soft);
 }
 .gm-demo {
   margin-top: auto;
   padding-top: 32px;
 }
-.gm-panel {
-  border: 1px solid var(--gm-line);
-  border-radius: 6px;
-  background: var(--gm-bg);
-  box-shadow: 0 18px 36px -24px rgba(35, 18, 45, 0.35);
-}
 @media (max-width: 860px) {
   .gm-tile {
     grid-column: 1 / -1;
+    border-right: 0 !important;
   }
 }
 
@@ -549,7 +552,7 @@ html[data-theme='dark'] .gm-theme .ic-sun {
   display: grid;
   align-content: start;
   gap: 18px;
-  padding: clamp(18px, 2.4vw, 28px);
+  padding-right: var(--gm-pad);
   border-right: 1px solid var(--gm-line);
 }
 .gm-mini label {
@@ -589,7 +592,7 @@ html[data-theme='dark'] .gm-theme .ic-sun {
   padding-left: 42px;
 }
 .gm-mini-out {
-  padding: clamp(18px, 2.4vw, 28px);
+  padding-left: var(--gm-pad);
   font-variant-numeric: tabular-nums;
 }
 .gm-mini-out > p {
@@ -671,8 +674,13 @@ html[data-theme='dark'] .gm-mini-out.neg .gm-profit {
     grid-template-columns: minmax(0, 1fr);
   }
   .gm-mini-form {
+    padding: 0 0 28px;
     border-right: 0;
-    border-bottom: 1px solid var(--gm-line);
+  }
+  .gm-mini-out {
+    margin-inline: calc(var(--gm-pad) * -1);
+    padding: 24px var(--gm-pad) 0;
+    border-top: 1px solid var(--gm-line);
   }
 }
 
@@ -684,7 +692,7 @@ html[data-theme='dark'] .gm-mini-out.neg .gm-profit {
   font-variant-numeric: tabular-nums;
 }
 .gm-rates :is(th, td) {
-  padding: 11px 16px;
+  padding: 11px 0;
   border-top: 1px solid var(--gm-line);
   text-align: right;
   font-weight: 500;
@@ -704,7 +712,6 @@ html[data-theme='dark'] .gm-mini-out.neg .gm-profit {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding: 22px 20px;
   font-variant-numeric: tabular-nums;
 }
 .gm-eq small {
@@ -731,7 +738,6 @@ html[data-theme='dark'] .gm-mini-out.neg .gm-profit {
   display: block;
   width: 100%;
   height: auto;
-  padding: 14px 16px 10px;
 }
 .gm-chart text {
   fill: var(--gm-text);
@@ -774,7 +780,7 @@ html[data-theme='dark'] .gm-mini-out.neg .gm-profit {
   border-bottom: 1px solid var(--gm-line);
 }
 .gm-top-in {
-  padding: clamp(28px, 4vw, 48px) clamp(16px, 5vw, 66px);
+  padding: clamp(28px, 4vw, 48px) var(--gm-pad);
 }
 .gm-top h1 {
   font-size: clamp(32px, 4.2vw, 48px);
@@ -788,7 +794,7 @@ html[data-theme='dark'] .gm-mini-out.neg .gm-profit {
 .gm-tool .main {
   max-width: none;
   margin: 0;
-  padding: 32px clamp(14px, 5vw, 66px) 72px;
+  padding: 32px var(--gm-pad) 72px;
   background: transparent;
 }
 @media (max-width: 700px) {
