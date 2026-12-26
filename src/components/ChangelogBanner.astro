@@ -1,11 +1,12 @@
 ---
+import Icon from './Icon.astro';
 import { changelog } from '../data/changelog';
 ---
 
 <div class="gm-changelog" role="status" aria-live="polite" data-version={changelog.version} hidden>
   <p>{changelog.message} <a href={changelog.link.href}>{changelog.link.label}</a></p>
   <button type="button" aria-label="Tutup notifikasi changelog">
-    <span class="material-symbols-outlined" aria-hidden="true">close</span>
+    <Icon nama="cross-2" />
   </button>
 </div>
 

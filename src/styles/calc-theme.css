@@ -617,7 +617,7 @@ html[data-theme='dark'] .gm-tool .switch input:checked + .slider {
   box-shadow: none !important;
 }
 .gm-ekspor .settlement-card > div[style*='border-radius: 50%'],
-.gm-ekspor .result-card .material-symbols-outlined {
+.gm-ekspor .result-card .ik {
   display: none;
 }
 .gm-ekspor .settlement-card h3 {

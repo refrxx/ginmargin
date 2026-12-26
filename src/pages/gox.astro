@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import ToolLayout from '../layouts/ToolLayout.astro';
 ---
 
@@ -86,7 +87,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
 
     <div class="toolbar">
       <div class="search-wrap">
-        <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+        <Icon nama="magnifying-glass" class="search-icon" />
         <input type="text" id="search-all" placeholder="Cari sub kategori atau produk..."
           oninput="filterAll()" aria-label="Cari sub kategori atau produk">
       </div>
@@ -104,36 +105,36 @@ import ToolLayout from '../layouts/ToolLayout.astro';
   <script is:inline src="/fee-data.js"></script>
   <script is:inline>
     const CAT_ICONS = {
-      'Aksesoris Fashion': 'diamond',
-      'Fashion Bayi & Anak': 'child_care',
-      'Fashion Muslim': 'mosque',
-      'Jam Tangan': 'watch',
-      'Koper & Tas Travel': 'luggage',
-      'Pakaian Pria': 'man',
-      'Pakaian Wanita': 'woman',
-      'Sepatu Pria': 'footprint',
-      'Sepatu Wanita': 'footprint',
-      'Tas Pria': 'work',
-      'Tas Wanita': 'shopping_bag',
-      'Ibu & Bayi': 'baby_changing_station',
-      'Kesehatan': 'health_and_safety',
-      'Makanan & Minuman': 'restaurant',
-      'Perawatan & Kecantikan': 'face_retouching_natural',
-      'Audio': 'headphones',
-      'Elektronik': 'electrical_services',
-      'Gaming & Konsol': 'sports_esports',
-      'Handphone & Aksesoris': 'smartphone',
-      'Kamera & Drone': 'photo_camera',
-      'Komputer & Aksesoris': 'computer',
-      'Buku & Alat Tulis': 'menu_book',
-      'Buku & Majalah': 'auto_stories',
-      'Hewan Peliharaan': 'pets',
-      'Hobi & Koleksi': 'extension',
-      'Mobil': 'directions_car',
-      'Olahraga & Outdoor': 'sports_soccer',
+      'Aksesoris Fashion': 'sketch-logo',
+      'Fashion Bayi & Anak': 'face',
+      'Fashion Muslim': 'moon',
+      'Jam Tangan': 'clock',
+      'Koper & Tas Travel': 'globe',
+      'Pakaian Pria': 'person',
+      'Pakaian Wanita': 'person',
+      'Sepatu Pria': 'ruler-horizontal',
+      'Sepatu Wanita': 'ruler-horizontal',
+      'Tas Pria': 'archive',
+      'Tas Wanita': 'backpack',
+      'Ibu & Bayi': 'face',
+      'Kesehatan': 'plus-circled',
+      'Makanan & Minuman': 'cookie',
+      'Perawatan & Kecantikan': 'magic-wand',
+      'Audio': 'speaker-loud',
+      'Elektronik': 'lightning-bolt',
+      'Gaming & Konsol': 'rocket',
+      'Handphone & Aksesoris': 'mobile',
+      'Kamera & Drone': 'camera',
+      'Komputer & Aksesoris': 'laptop',
+      'Buku & Alat Tulis': 'pencil-1',
+      'Buku & Majalah': 'reader',
+      'Hewan Peliharaan': 'heart',
+      'Hobi & Koleksi': 'star',
+      'Mobil': 'gear',
+      'Olahraga & Outdoor': 'lap-timer',
       'Perlengkapan Rumah': 'home',
-      'Sepeda Motor': 'two_wheeler',
-      'Tiket, Voucher, & Layanan': 'confirmation_number',
+      'Sepeda Motor': 'timer',
+      'Tiket, Voucher, & Layanan': 'bookmark',
     };
 
     function fmtRate(v) {
@@ -188,7 +189,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
     }
 
     function cardHtml(cat, items, opts) {
-      const iconName = CAT_ICONS[cat] || 'category';
+      const iconName = CAT_ICONS[cat] || 'view-grid';
       const isOpen = !!(opts && opts.open);
       const countLabel = isOpen
         ? items.length + ' dari ' + opts.total + ' jenis'
@@ -197,7 +198,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
           <div class="cat-card">
             <div class="cat-header" onclick="toggleCard(this)">
               <div class="cat-left">
-                <div class="cat-icon"><span class="material-symbols-outlined" aria-hidden="true">${iconName}</span></div>
+                <div class="cat-icon"><span class="ik">${gmIkon(iconName)}</span></div>
                 <div>
                   <div class="cat-name">${cat}</div>
                   <div class="cat-count">${countLabel}</div>
@@ -205,7 +206,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
               </div>
               <div class="cat-right">
                 <span class="rate-range">${rateRangeOf(items)}</span>
-                <span class="material-symbols-outlined expand-icon" aria-hidden="true">expand_more</span>
+                <span class="ik expand-icon">${gmIkon('chevron-down')}</span>
               </div>
             </div>
             <div class="cat-body"${isOpen ? ' style="display: block;"' : ''}>
@@ -289,7 +290,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
       });
 
       if (!hasResults) {
-        container.innerHTML = '<div class="no-results"><span class="material-symbols-outlined icon">search_off</span><div>Tidak ada hasil ditemukan</div></div>';
+        container.innerHTML = '<div class="no-results"><span class="ik icon">' + gmIkon('circle-backslash') + '</span><div>Tidak ada hasil ditemukan</div></div>';
         return;
       }
 

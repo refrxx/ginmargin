@@ -263,7 +263,7 @@ html[data-theme='dark'] .gm-theme .ic-sun {
   border-bottom: 0;
 }
 .gm-mob a[aria-current='page'],
-.gm-mob .material-symbols-outlined {
+.gm-mob .ik {
   color: var(--gm-brand);
 }
 @media (min-width: 960px) {
@@ -311,8 +311,19 @@ html[data-theme='dark'] .gm-theme .ic-sun {
   background: none;
   color: inherit;
 }
-.gm-changelog .material-symbols-outlined {
+.gm-changelog .ik {
   font-size: 20px;
+}
+
+/* ---------- Ikon Radix ---------- */
+:where(.ik) {
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 20px;
+  line-height: 1;
+}
+.ik svg {
+  display: block;
 }
 
 /* ---------- Pita gradien ---------- */
@@ -432,7 +443,7 @@ html[data-theme='dark'] .gm-theme .ic-sun {
   background: var(--gm-soft);
   color: var(--gm-brand);
 }
-.gm-quick .material-symbols-outlined {
+.gm-quick .ik {
   font-size: 21px;
   color: var(--gm-brand);
 }

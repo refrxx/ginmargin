@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import Button from './Button.astro';
 import { tools } from '../data/tools';
 
@@ -17,12 +18,12 @@ const { current = '' } = Astro.props;
 
     <div class="gm-nav-end">
       <button type="button" class="gm-iconbtn gm-theme" id="gm-theme" aria-pressed="false" aria-label="Aktifkan mode gelap">
-        <svg class="ic-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"></path></svg>
-        <svg class="ic-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        <Icon nama="moon" class="ic-moon" />
+        <Icon nama="sun" class="ic-sun" />
       </button>
       <span class="gm-nav-cta"><Button href="/kalkulator" label="Hitung profit" small /></span>
       <button type="button" class="gm-iconbtn gm-burger" id="gm-burger" aria-expanded="false" aria-controls="gm-mob" aria-label="Buka menu">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg>
+        <Icon nama="hamburger-menu" />
       </button>
     </div>
   </div>
@@ -31,7 +32,7 @@ const { current = '' } = Astro.props;
     {
       tools.map((t) => (
         <a href={`/${t.slug}`} aria-current={current === t.slug ? 'page' : undefined}>
-          <span class="material-symbols-outlined" aria-hidden="true">{t.ikon}</span>
+          <Icon nama={t.ikon} />
           {t.nama}
         </a>
       ))

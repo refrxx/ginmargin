@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
@@ -42,7 +43,7 @@ const persen = (n: number) => `${n.toLocaleString('id-ID')}%`;
         {
           tools.map((t) => (
             <a href={`/${t.slug}`}>
-              <span class="material-symbols-outlined" aria-hidden="true">{t.ikon}</span>
+              <Icon nama={t.ikon} />
               {t.navLabel}
             </a>
           ))

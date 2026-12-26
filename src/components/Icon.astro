@@ -1,0 +1,7 @@
+---
+import { svgIkon } from '../data/ikon';
+// nama = nama ikon Radix; ukurannya mengikuti font-size
+const { nama, class: kelas, ...sisa } = Astro.props;
+---
+
+<span class:list={['ik', kelas]} {...sisa} set:html={svgIkon(nama)} />
