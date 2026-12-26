@@ -299,14 +299,14 @@ import ToolLayout from '../layouts/ToolLayout.astro';
     </div>
 
     <div id="pane-table" class="panel">
-      <div class="glass-card" style="padding: 0; overflow-x: auto;">
-        <table class="roas-table" style="width: 100%; border-collapse: collapse; font-size: 13px;">
+      <div class="tabel-penuh">
+        <table class="sub-table roas-table">
           <thead>
-            <tr style="background: var(--light); border-bottom: 1px solid var(--border);">
-              <th style="padding: 12px; text-align: left; font-size: 11px; font-weight: 700; color: var(--mid); text-transform: uppercase; letter-spacing: 0.5px;">ROAS</th>
-              <th style="padding: 12px; text-align: right; font-size: 11px; font-weight: 700; color: var(--mid); text-transform: uppercase; letter-spacing: 0.5px;">Biaya Iklan/Unit (incl. PPN 11%)</th>
-              <th style="padding: 12px; text-align: right; font-size: 11px; font-weight: 700; color: var(--mid); text-transform: uppercase; letter-spacing: 0.5px;">Profit Bersih/Unit</th>
-              <th style="padding: 12px; text-align: center; font-size: 11px; font-weight: 700; color: var(--mid); text-transform: uppercase; letter-spacing: 0.5px;">Status</th>
+            <tr>
+              <th>ROAS</th>
+              <th>Biaya Iklan/Unit <span>(incl. PPN 11%)</span></th>
+              <th>Profit Bersih/Unit</th>
+              <th>Status</th>
             </tr>
           </thead>
           <tbody id="roas_table"></tbody>
@@ -626,14 +626,14 @@ import ToolLayout from '../layouts/ToolLayout.astro';
       for (var i = 1; i <= 20; i++) {
         var biaya = (v.hj / i) * 1.11;
         var profit = cm - biaya;
-        var rowCls = profit > 0 ? 'background: #F0FDF4;' : (i === Math.ceil(bep) ? 'background: #FFFBEB;' : '');
+        var rowCls = profit > 0 ? 'untung' : (i === Math.ceil(bep) ? 'impas' : '');
         var badge = profit >= 0 ? '<span class="admin-pill low-rate">Untung</span>' : '<span class="admin-pill high-rate">Rugi</span>';
 
-        html += '<tr style="' + rowCls + '">'
-              + '<td style="padding: 12px; border-bottom: 1px solid var(--border);"><strong>' + i + '×</strong></td>'
-              + '<td style="padding: 12px; border-bottom: 1px solid var(--border); text-align: right;">' + idr(biaya) + '</td>'
-              + '<td style="padding: 12px; border-bottom: 1px solid var(--border); text-align: right;' + (profit >= 0 ? 'color: #065F46;' : 'color: #C0392B;') + ' font-weight: 600;">' + idr(profit) + '</td>'
-              + '<td style="padding: 12px; border-bottom: 1px solid var(--border); text-align: center;">' + badge + '</td>'
+        html += '<tr class="' + rowCls + '">'
+              + '<td><strong>' + i + '×</strong></td>'
+              + '<td>' + idr(biaya) + '</td>'
+              + '<td class="' + (profit >= 0 ? 'naik' : 'turun') + '">' + idr(profit) + '</td>'
+              + '<td>' + badge + '</td>'
               + '</tr>';
       }
 
