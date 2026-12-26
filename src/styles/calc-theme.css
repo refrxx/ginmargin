@@ -492,6 +492,34 @@ html[data-theme='dark'] .gm-tool .pill-btn.store-type.active {
 .gm-tool .main .result-grid .result-card:nth-last-child(2) {
   border-bottom: 0 !important;
 }
+/* tab Reguler / Mall: dua kotak selebar bingkai, menempel ke tabel */
+.gm-tool .main:has(> .pill-switch) {
+  padding-top: 0;
+}
+.gm-tool .main .pill-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin: 0 calc(var(--gm-pad) * -1);
+  padding: 0;
+  border-radius: 0;
+}
+.gm-tool .main .pill-switch .pill-btn {
+  justify-content: center;
+  width: 100%;
+  min-height: 60px;
+  border: 0;
+  border-radius: 0;
+  font-size: 15px;
+}
+.gm-tool .main .pill-switch .pill-btn:focus-visible {
+  outline: 2px solid var(--gm-ink);
+  outline-offset: -4px;
+}
+.gm-tool .main .pill-switch .pill-badge {
+  border-radius: 0;
+}
+
 /* daftar biaya: satu tabel selebar bingkai, sudut kotak, sel dipisah garis */
 .gm-tool .main :is(.toolbar, .accordion) {
   --kol-ikon: 72px;
