@@ -148,7 +148,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                 <tbody>
                   ${items.map(item => `
                     <tr>
-                      <td><strong>${item.sub}</strong></td>
+                      <td class="sel-sub">${item.sub}</td>
                       <td style="color:#5A5A7A;font-size:12px;">${item.jenis}</td>
                       <td style="text-align: right;"><span class="admin-pill ${getRateClass(item.admin, type)}">${item.admin}</span></td>
                     </tr>
@@ -229,7 +229,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                   <tbody>
                     ${filtered.map(item => `
                       <tr>
-                        <td><strong>${item.sub}</strong></td>
+                        <td class="sel-sub">${item.sub}</td>
                         <td style="color:#5A5A7A;font-size:12px;">${item.jenis}</td>
                         <td style="text-align: right;"><span class="admin-pill ${getRateClass(item.admin, type)}">${item.admin}</span></td>
                       </tr>
