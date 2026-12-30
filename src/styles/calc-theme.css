@@ -1088,3 +1088,11 @@ html[data-theme='dark'] .gm-tool .switch input:checked + .slider {
   font-size: 16px;
   font-weight: 700;
 }
+
+/* Harga Jual: Modal dan Packing berdampingan; mode massal menyisakan Packing selebar penuh */
+.gm-tool .dua-kolom {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 16px;
+}

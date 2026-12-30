@@ -184,23 +184,38 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                             </label>
                         </div>
                     </div>
+                    <div style="margin-top: 20px;">
+                        <label class="input-label">
+                            <span style="display: flex; align-items: center; gap: 4px;">
+                                <Icon nama="circle-plus" style="font-size: 16px;" />
+                                Tambah Biaya Custom
+                            </span>
+                        </label>
+                        <div id="customCostList" style="margin-top: 8px;"></div>
+                        <button type="button" class="pill-btn" onclick="addCustomCost()" style="margin-top: 4px;">
+                            <Icon nama="plus" style="font-size: 16px;" />
+                            Add
+                        </button>
+                    </div>
                 </div>
                                 <!-- Basic Info -->
                 <div class="glass-card" style="padding: 24px;">
 
-                    <div class="input-group hanya-satuan">
-                        <label class="input-label" for="hpp">HPP (Harga Pokok Penjualan)</label>
-                        <div class="input-with-icon">
-                            <span class="prefix">Rp</span>
-                            <input type="number" id="hpp" class="input-field" oninput="calculate()" placeholder="0">
+                    <div class="dua-kolom">
+                        <div class="input-group hanya-satuan">
+                            <label class="input-label" for="hpp">Modal / COGS</label>
+                            <div class="input-with-icon">
+                                <span class="prefix">Rp</span>
+                                <input type="number" id="hpp" class="input-field" oninput="calculate()" placeholder="0">
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="input-group">
-                        <label class="input-label" for="ops">Biaya Ops / Packing</label>
-                        <div class="input-with-icon">
-                            <span class="prefix">Rp</span>
-                            <input type="number" id="ops" class="input-field" oninput="calculate()" placeholder="0">
+                        <div class="input-group">
+                            <label class="input-label" for="ops">Packing & Ops</label>
+                            <div class="input-with-icon">
+                                <span class="prefix">Rp</span>
+                                <input type="number" id="ops" class="input-field" oninput="calculate()" placeholder="0">
+                            </div>
                         </div>
                     </div>
 
@@ -231,6 +246,25 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                         <div class="input-with-icon">
                             <span class="prefix" aria-hidden="true">%</span>
                             <input type="number" id="affiliatePercent" class="input-field" oninput="calculate()" placeholder="0.00">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label" for="storeVoucher">
+                            <Icon nama="tag" style="font-size: 16px;" />
+                            Voucher Toko
+                            <span style="margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--mid);">
+                                <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;">
+                                    <input type="radio" name="voucherType" value="nominal" checked onchange="toggleVoucherType()"> Nominal
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;">
+                                    <input type="radio" name="voucherType" value="percent" onchange="toggleVoucherType()"> Persen
+                                </label>
+                            </span>
+                        </label>
+                        <div class="input-with-icon">
+                            <span class="prefix" id="voucherPrefix">Rp</span>
+                            <input type="number" id="storeVoucher" class="input-field" oninput="calculate()" placeholder="0">
                         </div>
                     </div>
 
@@ -296,11 +330,11 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                 <div class="result-card">
                     <h2 class="section-heading" style="margin-bottom: 16px;">Rincian Breakdown</h2>
                     <div class="breakdown-row">
-                        <span>HPP (Harga Pokok)</span>
+                        <span>Modal / COGS</span>
                         <span id="breakdownHpp" style="font-weight: 600; color: var(--dark);">Rp 0</span>
                     </div>
                     <div class="breakdown-row">
-                        <span>Biaya Ops / Packing</span>
+                        <span>Packing & Ops</span>
                         <span id="breakdownOps" style="font-weight: 600; color: var(--dark);">Rp 0</span>
                     </div>
                     <div class="breakdown-row">
@@ -344,9 +378,15 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                         <span id="breakdownPph" style="font-weight: 600; color: var(--dark);">Rp 0</span>
                     </div>
 
+                    <div id="rowCustomWrap"></div>
+
                     <div class="breakdown-total">
                         <span style="color: var(--dark);">Total Biaya Platform</span>
                         <span id="totalFees" style="color: var(--red);">Rp 0</span>
+                    </div>
+                    <div id="rowVoucher" class="breakdown-row hidden">
+                        <span>Voucher Toko</span>
+                        <span id="breakdownVoucher" style="font-weight: 600; color: var(--dark);">Rp 0</span>
                     </div>
                     <div class="breakdown-total" style="border-top: 2px solid #E2E8F0; margin-top: 8px; padding-top: 8px;">
                         <span style="color: var(--dark); font-weight: 700;">Total (Harga Jual)</span>
@@ -559,6 +599,18 @@ import ToolLayout from '../layouts/ToolLayout.astro';
         // Rumus harga jual; pengaturan selain HPP dan target dibaca dari form
         function hitungHarga(hpp, targetMarginInput) {
             const ops = parseFloat(document.getElementById('ops').value) || 0;
+            const biayaCustom = [...document.querySelectorAll('#customCostList .custom-cost-row')].map(function(row) {
+                return {
+                    nama: row.querySelector('input[type=text]').value.trim(),
+                    nilai: parseFloat(row.querySelector('input[type=number]').value) || 0
+                };
+            }).filter(c => c.nama || c.nilai);
+            const customTotal = biayaCustom.reduce((jumlah, c) => jumlah + c.nilai, 0);
+            const voucherInput = parseFloat(document.getElementById('storeVoucher').value) || 0;
+            const isVoucherPercent = document.querySelector('input[name="voucherType"]:checked').value === 'percent';
+            const voucherRate = isVoucherPercent ? voucherInput / 100 : 0;
+            const voucherNominal = isVoucherPercent ? 0 : voucherInput;
+            let voucher = 0;
             const isMarginPercent = document.querySelector('input[name="marginType"]:checked').value === 'percent';
 
             const adminPercent = parseFloat(document.getElementById('adminPercent').value) || 0;
@@ -629,10 +681,10 @@ import ToolLayout from '../layouts/ToolLayout.astro';
 
                 const fixedFeesPercent = promoRate + liveRate + preOrderRate;
                 const pphRate = isPph ? 0.005 : 0;
-                const percentageFeesPercent = adminRate + goxRateForCalc + (affiliatePercent / 100) + pphRate;
+                const percentageFeesPercent = adminRate + goxRateForCalc + (affiliatePercent / 100) + pphRate + voucherRate;
                 const handling = RATES.handling;
 
-                const costBasis = hpp + ops;
+                const costBasis = hpp + ops + customTotal;
                 let targetMarginNominal;
                 if (isMarginPercent) {
                     targetMarginNominal = targetMarginInput;
@@ -640,7 +692,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                     targetMarginNominal = targetMarginInput;
                 }
 
-                const totalCosts = costBasis + targetMarginNominal + handling;
+                const totalCosts = costBasis + targetMarginNominal + handling + voucherNominal;
 
                 const denominator = 1 - (percentageFeesPercent + fixedFeesPercent);
                 
@@ -661,7 +713,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                         preOrderFee = sellingPrice * preOrderRate;
                         premiFee = isPremi ? RATES.premi : 0;
                         pphFee = sellingPrice * pphRate;
-                        goxFee = isFreeShipping ? Math.min(sellingPrice * goxRateForCalc, GOX_CAPS.normal) : 0;
+                        goxFee = isFreeShipping ? Math.min(sellingPrice * goxRateForCalc, isSpecialSize ? GOX_CAPS.special : GOX_CAPS.normal) : 0;
 
                         let calculatedMargin;
                         if (isMarginPercent) {
@@ -671,7 +723,8 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                         }
 
 const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + premiFee + goxFee + pphFee + affiliateFee;
-                        const settlement = sellingPrice - totalFees;
+                        voucher = voucherNominal + sellingPrice * voucherRate;
+                        const settlement = sellingPrice - totalFees - voucher;
                         const calculatedProfit = settlement - costBasis;
                         
                         netProfit = calculatedProfit;
@@ -699,10 +752,11 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
                 preOrderFee = sellingPrice * preOrderRate;
                 premiFee = isPremi ? RATES.premi : 0;
                 pphFee = sellingPrice * pphRate;
-                goxFee = isFreeShipping ? Math.min(sellingPrice * goxRateForCalc, GOX_CAPS.normal) : 0;
+                goxFee = isFreeShipping ? Math.min(sellingPrice * goxRateForCalc, isSpecialSize ? GOX_CAPS.special : GOX_CAPS.normal) : 0;
 
                 const totalFees = adminFee + handlingFee + affiliateFee + promoFee + liveFee + preOrderFee + premiFee + pphFee + goxFee;
-                const settlement = sellingPrice - totalFees;
+                voucher = voucherNominal + sellingPrice * voucherRate;
+                const settlement = sellingPrice - totalFees - voucher;
                 netProfit = settlement - costBasis;
 
                 if (isMarginPercent) {
@@ -712,13 +766,13 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
                 }
             }
 
-            return { ops, adminPercent, sellingPrice, targetMarginValue, netProfit, adminFee, handlingFee, promoFee, liveFee, preOrderFee, premiFee, goxFee, pphFee, affiliateFee: sellingPrice * (affiliatePercent / 100), goxPercent, goxPercentNormal, isGoxDisc };
+            return { ops, adminPercent, sellingPrice, targetMarginValue, netProfit, adminFee, handlingFee, promoFee, liveFee, preOrderFee, premiFee, goxFee, pphFee, affiliateFee: sellingPrice * (affiliatePercent / 100), goxPercent, goxPercentNormal, isGoxDisc, voucher, biayaCustom };
         }
 
         function calculate() {
             const hpp = parseFloat(document.getElementById('hpp').value) || 0;
             const targetMarginInput = parseFloat(document.getElementById('targetMargin').value) || 0;
-            const { ops, adminPercent, sellingPrice, targetMarginValue, netProfit, adminFee, handlingFee, promoFee, liveFee, preOrderFee, premiFee, goxFee, pphFee, affiliateFee, goxPercent, goxPercentNormal, isGoxDisc } = hitungHarga(hpp, targetMarginInput);
+            const { ops, adminPercent, sellingPrice, targetMarginValue, netProfit, adminFee, handlingFee, promoFee, liveFee, preOrderFee, premiFee, goxFee, pphFee, affiliateFee, goxPercent, goxPercentNormal, isGoxDisc, voucher, biayaCustom } = hitungHarga(hpp, targetMarginInput);
 
             document.getElementById('sellingPrice').innerText = adminPercent > 0 ? formatIDR(sellingPrice) : 'Pilih kategori';
             document.getElementById('targetMarginDisplay').innerText = adminPercent > 0 ? formatIDR(targetMarginValue) : '-';
@@ -773,6 +827,12 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
 
             document.getElementById('rowAffiliate').classList.toggle('hidden', !(affiliateFee > 0));
 
+            document.getElementById('rowCustomWrap').innerHTML = adminPercent > 0 ? biayaCustom.map(c =>
+                '<div class="breakdown-row"><span>' + escapeHTML(c.nama || 'Biaya Lainnya') + '</span><span style="font-weight: 600; color: var(--dark);">' + formatIDR(c.nilai) + '</span></div>'
+            ).join('') : '';
+            document.getElementById('rowVoucher').classList.toggle('hidden', !(adminPercent > 0 && voucher > 0));
+            document.getElementById('breakdownVoucher').innerText = formatIDR(voucher);
+
             const rowPph = document.getElementById('rowPph');
             if (pphFee > 0) rowPph.classList.remove('hidden');
             else rowPph.classList.add('hidden');
@@ -809,6 +869,40 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
             }
 
             hitungMassal();
+        }
+
+        function toggleVoucherType() {
+            const isPercent = document.querySelector('input[name="voucherType"]:checked').value === 'percent';
+            document.getElementById('voucherPrefix').textContent = isPercent ? '%' : 'Rp';
+            calculate();
+        }
+
+        function renderCustomCostRow() {
+            const row = document.createElement('div');
+            row.className = 'custom-cost-row';
+            row.style.cssText = 'display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-bottom: 8px;';
+            row.innerHTML =
+                '<input type="text" class="input-field" placeholder="Jenis biaya" oninput="calculate()">' +
+                '<div class="input-with-icon">' +
+                    '<span class="prefix">Rp</span>' +
+                    '<input type="number" class="input-field" oninput="calculate()" placeholder="0" min="0">' +
+                '</div>' +
+                '<button type="button" onclick="removeCustomCost(this)" title="Hapus biaya ini" style="border: none; background: #FFF1F0; color: var(--red); border-radius: 10px; cursor: pointer; width: 44px; display: flex; align-items: center; justify-content: center;">' +
+                    '<span class="ik" style="font-size: 18px;">' + gmIkon('trash') + '</span>' +
+                '</button>';
+            return row;
+        }
+
+        function addCustomCost() {
+            const list = document.getElementById('customCostList');
+            const row = renderCustomCostRow();
+            list.appendChild(row);
+            row.querySelector('input[type=text]').focus();
+        }
+
+        function removeCustomCost(btn) {
+            btn.closest('.custom-cost-row').remove();
+            calculate();
         }
 
         /* ---------- Mode massal ---------- */
@@ -944,6 +1038,7 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
         }
 
         for (let i = 0; i < 5; i++) tambahBaris();
+        document.getElementById('customCostList').appendChild(renderCustomCostRow());
 
         calculate();
     </script>
@@ -1060,6 +1155,12 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
             const affiliate = parseFloat(document.getElementById('affiliatePercent').value) || 0;
             if (ops > 0) aktif.push('Packing ' + formatIDR(ops));
             if (affiliate > 0) aktif.push('Affiliate ' + String(affiliate).replace('.', ',') + '%');
+            const nilaiVoucher = parseFloat(document.getElementById('storeVoucher').value) || 0;
+            if (nilaiVoucher > 0) {
+                const persenVoucher = document.querySelector('input[name="voucherType"]:checked').value === 'percent';
+                aktif.push('Voucher ' + (persenVoucher ? String(nilaiVoucher).replace('.', ',') + '%' : formatIDR(nilaiVoucher)));
+            }
+            hitungHarga(0, 0).biayaCustom.forEach(c => aktif.push((c.nama || 'Biaya lain') + ' ' + formatIDR(c.nilai)));
 
             const info = document.createElement('div');
             info.className = 'gm-ekspor-info';
