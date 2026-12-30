@@ -745,6 +745,141 @@ html[data-theme='dark'] .gm-tool .main .roas-table :is(.turun, .high-rate) {
   }
 }
 
+/* Harga Jual mode massal */
+.gm-tool .main > .pill-switch:has(+ .grid-2) {
+  margin: 0;
+}
+.gm-tool .grid-2:not(.mode-massal) > .hanya-massal,
+.gm-tool .grid-2.mode-massal > .hanya-satuan,
+.gm-tool .mode-massal .input-group.hanya-satuan,
+.gm-tool .mode-massal .input-with-icon.hanya-satuan {
+  display: none;
+}
+.gm-tool .main .grid-2.mode-massal > .card-stack {
+  position: static;
+}
+.gm-tool .grid-2 > .card-stack.hanya-massal {
+  padding: 0;
+}
+.gm-tool .massal-atas {
+  padding: 24px 16px 16px;
+  border-bottom: 1px solid var(--gm-line);
+}
+.gm-tool .massal-atas p {
+  margin-top: 4px;
+  color: var(--mid);
+  font-size: 13px;
+}
+.gm-tool .massal-baris {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr) 36px;
+  border-bottom: 1px solid var(--gm-line);
+}
+.gm-tool .massal-baris > * + * {
+  border-left: 1px solid var(--gm-line);
+}
+.gm-tool .massal-kepala {
+  background: var(--gm-soft);
+  color: var(--mid);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.gm-tool .massal-kepala span {
+  padding: 10px 8px;
+}
+.gm-tool .massal-baris input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--dark);
+  font: inherit;
+  font-size: 14px;
+}
+.gm-tool .massal-baris input:focus {
+  outline: 2px solid var(--orange);
+  outline-offset: -2px;
+}
+.gm-tool .massal-baris output {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 6px 8px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.gm-tool .massal-baris output small {
+  color: var(--mid);
+  font-size: 11px;
+}
+.gm-tool .massal-baris output.pesan {
+  color: var(--mid);
+  font-size: 12px;
+}
+.gm-tool .massal-baris button {
+  border: 0;
+  background: none;
+  color: var(--mid);
+  font-size: 18px;
+  cursor: pointer;
+}
+.gm-tool .massal-aksi {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--gm-line);
+}
+.gm-tool .massal-aksi button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 52px;
+  border: 0;
+  background: none;
+  color: var(--dark);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.gm-tool .massal-aksi button + button {
+  border-left: 1px solid var(--gm-line);
+}
+.gm-tool .massal-aksi button:hover {
+  background: var(--gm-soft);
+}
+@media (max-width: 600px) {
+  /* nama di baris sendiri, angka di bawahnya */
+  .gm-tool .massal-baris {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr) 36px;
+  }
+  .gm-tool .massal-baris > :first-child {
+    grid-column: 1 / 4;
+    border-bottom: 1px solid var(--gm-line);
+    font-weight: 600;
+  }
+  .gm-tool .massal-baris > :last-child {
+    grid-column: 4;
+    grid-row: 1;
+    border-bottom: 1px solid var(--gm-line);
+  }
+  .gm-tool .massal-baris > :nth-child(2) {
+    border-left: 0;
+  }
+  .gm-tool .massal-kepala > :first-child,
+  .gm-tool .massal-kepala > :last-child {
+    display: none;
+  }
+  /* 16px mencegah iOS melakukan zoom saat input difokus */
+  .gm-tool .massal-baris input {
+    font-size: 16px;
+  }
+}
+
 @media (min-width: 992px) {
   .gm-tool .grid-2 {
     background: linear-gradient(var(--gm-line), var(--gm-line)) 50% 0 / 1px 100% no-repeat;
