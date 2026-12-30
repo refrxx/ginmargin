@@ -830,7 +830,7 @@ html[data-theme='dark'] .gm-tool .main .roas-table :is(.turun, .high-rate) {
 }
 .gm-tool .massal-aksi {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border-bottom: 1px solid var(--gm-line);
 }
 .gm-tool .massal-aksi button {
@@ -853,6 +853,15 @@ html[data-theme='dark'] .gm-tool .main .roas-table :is(.turun, .high-rate) {
   background: var(--gm-soft);
 }
 @media (max-width: 600px) {
+  .gm-tool .massal-aksi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gm-tool .massal-aksi button:nth-child(3) {
+    border-left: 0;
+  }
+  .gm-tool .massal-aksi button:nth-child(n + 3) {
+    border-top: 1px solid var(--gm-line);
+  }
   /* nama di baris sendiri, angka di bawahnya */
   .gm-tool .massal-baris {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr) 36px;
@@ -1021,4 +1030,53 @@ html[data-theme='dark'] .gm-tool .switch input:checked + .slider {
   border-width: 1px 0 0;
   border-radius: 0;
   font-size: 14px;
+}
+
+/* Export JPG mode massal: tabel lebih lebar dari kartu satuan */
+.gm-ekspor.gm-ekspor-massal {
+  width: 640px;
+}
+.gm-ekspor-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 32px;
+  background: var(--gm-result);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.gm-ekspor-info strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+.gm-ekspor-massal table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.gm-ekspor-massal th,
+.gm-ekspor-massal td {
+  padding: 11px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  vertical-align: middle;
+}
+.gm-ekspor-massal th {
+  color: var(--mid);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.gm-ekspor-massal :is(th, td):first-child {
+  padding-left: 32px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.gm-ekspor-massal :is(th, td):last-child {
+  padding-right: 32px;
+}
+.gm-ekspor-massal td:last-child {
+  color: var(--orange);
+  font-size: 16px;
+  font-weight: 700;
 }
