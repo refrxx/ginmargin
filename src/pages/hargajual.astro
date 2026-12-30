@@ -335,6 +335,10 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                         <span>Biaya Premi Asuransi</span>
                         <span id="breakdownPremi" style="font-weight: 600; color: var(--dark);">Rp 0</span>
                     </div>
+                    <div id="rowAffiliate" class="breakdown-row hidden">
+                        <span>Komisi Affiliate</span>
+                        <span id="breakdownAffiliate" style="font-weight: 600; color: var(--dark);">Rp 0</span>
+                    </div>
                     <div id="rowPph" class="breakdown-row hidden">
                         <span>PPh 22 (0,5%)</span>
                         <span id="breakdownPph" style="font-weight: 600; color: var(--dark);">Rp 0</span>
@@ -708,13 +712,13 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
                 }
             }
 
-            return { ops, adminPercent, sellingPrice, targetMarginValue, netProfit, adminFee, handlingFee, promoFee, liveFee, preOrderFee, premiFee, goxFee, pphFee, goxPercent, goxPercentNormal, isGoxDisc };
+            return { ops, adminPercent, sellingPrice, targetMarginValue, netProfit, adminFee, handlingFee, promoFee, liveFee, preOrderFee, premiFee, goxFee, pphFee, affiliateFee: sellingPrice * (affiliatePercent / 100), goxPercent, goxPercentNormal, isGoxDisc };
         }
 
         function calculate() {
             const hpp = parseFloat(document.getElementById('hpp').value) || 0;
             const targetMarginInput = parseFloat(document.getElementById('targetMargin').value) || 0;
-            const { ops, adminPercent, sellingPrice, targetMarginValue, netProfit, adminFee, handlingFee, promoFee, liveFee, preOrderFee, premiFee, goxFee, pphFee, goxPercent, goxPercentNormal, isGoxDisc } = hitungHarga(hpp, targetMarginInput);
+            const { ops, adminPercent, sellingPrice, targetMarginValue, netProfit, adminFee, handlingFee, promoFee, liveFee, preOrderFee, premiFee, goxFee, pphFee, affiliateFee, goxPercent, goxPercentNormal, isGoxDisc } = hitungHarga(hpp, targetMarginInput);
 
             document.getElementById('sellingPrice').innerText = adminPercent > 0 ? formatIDR(sellingPrice) : 'Pilih kategori';
             document.getElementById('targetMarginDisplay').innerText = adminPercent > 0 ? formatIDR(targetMarginValue) : '-';
@@ -732,7 +736,8 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
                 document.getElementById('breakdownGox').innerText = formatIDR(goxFee);
                 document.getElementById('breakdownPph').innerText = formatIDR(pphFee);
 
-                const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + premiFee + pphFee + goxFee;
+                const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + premiFee + pphFee + goxFee + affiliateFee;
+                document.getElementById('breakdownAffiliate').innerText = formatIDR(affiliateFee);
                 document.getElementById('totalFees').innerText = formatIDR(totalFees);
             } else {
                 document.getElementById('breakdownHpp').innerText = '-';
@@ -745,6 +750,7 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
                 document.getElementById('breakdownPremi').innerText = '-';
                 document.getElementById('breakdownGox').innerText = '-';
                 document.getElementById('breakdownPph').innerText = '-';
+                document.getElementById('breakdownAffiliate').innerText = '-';
                 document.getElementById('totalFees').innerText = '-';
             }
             document.getElementById('breakdownTotal').innerText = formatIDR(sellingPrice);
@@ -764,6 +770,8 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
             const rowPremi = document.getElementById('rowPremi');
             if (premiFee > 0) rowPremi.classList.remove('hidden');
             else rowPremi.classList.add('hidden');
+
+            document.getElementById('rowAffiliate').classList.toggle('hidden', !(affiliateFee > 0));
 
             const rowPph = document.getElementById('rowPph');
             if (pphFee > 0) rowPph.classList.remove('hidden');
@@ -859,6 +867,7 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
         }
 
         massalIsi.addEventListener('input', hitungMassal);
+
 
         massalIsi.addEventListener('click', function(e) {
             const tombol = e.target.closest('button');

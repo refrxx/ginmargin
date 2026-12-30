@@ -778,6 +778,9 @@ html[data-theme='dark'] .gm-tool .main .roas-table :is(.turun, .high-rate) {
 .gm-tool .massal-baris > * + * {
   border-left: 1px solid var(--gm-line);
 }
+.gm-tool .massal-baris > input + input {
+  border-left-width: 1px;
+}
 .gm-tool .massal-kepala {
   background: var(--gm-soft);
   color: var(--mid);
@@ -792,7 +795,9 @@ html[data-theme='dark'] .gm-tool .main .roas-table :is(.turun, .high-rate) {
   width: 100%;
   min-width: 0;
   padding: 12px 8px;
-  border: 0;
+  border-width: 0;
+  border-style: solid;
+  border-color: var(--gm-line);
   border-radius: 0;
   background: transparent;
   color: var(--dark);
@@ -876,8 +881,11 @@ html[data-theme='dark'] .gm-tool .main .roas-table :is(.turun, .high-rate) {
     grid-row: 1;
     border-bottom: 1px solid var(--gm-line);
   }
-  .gm-tool .massal-baris > :nth-child(2) {
-    border-left: 0;
+  .gm-tool .massal-baris > :first-child {
+    border-width: 0 0 1px;
+  }
+  .gm-tool .massal-baris > input:nth-child(2) {
+    border-left-width: 0;
   }
   .gm-tool .massal-kepala > :first-child,
   .gm-tool .massal-kepala > :last-child {
