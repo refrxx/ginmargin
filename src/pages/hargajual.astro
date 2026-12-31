@@ -16,6 +16,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
         <div class="pill-switch tab-nav">
             <button type="button" class="pill-btn active" id="mode-satuan" aria-pressed="true" onclick="setMode('satuan')">Satuan</button>
             <button type="button" class="pill-btn" id="mode-massal" aria-pressed="false" onclick="setMode('massal')">Massal</button>
+            <button type="button" class="pill-btn" id="mode-target" aria-pressed="false" onclick="setMode('target')">Target Bulanan</button>
         </div>
         <div class="grid-2" id="hjGrid">
             <!-- Left: Inputs -->
@@ -47,7 +48,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                         <label class="input-label" for="adminSearch" style="display: flex; justify-content: space-between; align-items: center;">
                             <span style="display: flex; align-items: center; gap: 4px;">
                                 <Icon nama="layout-grid" style="font-size: 16px;" />
-                                Kategori Produk <span style="color: #EE4D2D;">*</span>
+                                <span id="kategoriLabel">Kategori Produk</span> <span id="kategoriWajib" style="color: #EE4D2D;">*</span>
                             </span>
                             <a href="adminfee" style="font-size: 11px; color: var(--orange); text-decoration: none; font-weight: 600;">Lihat semua</a>
                         </label>
@@ -288,10 +289,16 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                 <div class="massal">
                     <div class="massal-atas">
                         <h2 class="section-heading">Daftar Produk</h2>
-                        <p>Isi per baris, atau tempel langsung dari Excel (kolom nama, HPP, target).</p>
+                        <p>Pengaturan toko di atas berlaku untuk semua baris. Kategori yang dikosongkan ikut kategori default.</p>
+                        <p>Bisa tempel dari Excel: nama, kategori, HPP, target, pcs.</p>
+                    </div>
+                    <div class="massal-total">
+                        <span>Total profit/bulan</span>
+                        <strong id="massalTotal">Rp 0</strong>
+                        <small id="massalTotalInfo">Isi pcs terjual untuk menghitung</small>
                     </div>
                     <div class="massal-baris massal-kepala" aria-hidden="true">
-                        <span>Nama Produk</span><span>HPP (Rp)</span><span id="massalTargetKepala">Target (Rp)</span><span>Harga Jual</span><span></span>
+                        <span>Nama Produk</span><span>Kategori</span><span>HPP (Rp)</span><span id="massalTargetKepala">Target (Rp)</span><span>Pcs/bulan</span><span>Harga Jual</span><span></span>
                     </div>
                     <div id="massalIsi"></div>
                     <div class="massal-aksi">
@@ -300,6 +307,36 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                         <button type="button" id="massalSalin" onclick="salinMassal()"><Icon nama="copy" /> <span>Salin tabel</span></button>
                         <button type="button" onclick="bukaExportMassal()"><Icon nama="download" /> Export JPG</button>
                     </div>
+                </div>
+            </div>
+
+            <!-- Target bulanan: memakai produk dari tabel Massal -->
+            <div class="card-stack hanya-target">
+                <div class="target">
+                    <div class="massal-atas">
+                        <h2 class="section-heading">Target Bulanan</h2>
+                        <p>Produk, harga, dan profitnya diambil dari tab Massal.</p>
+                    </div>
+                    <div class="target-input">
+                        <div class="input-group">
+                            <label class="input-label" for="tgProfit">Target profit sebulan</label>
+                            <div class="input-with-icon">
+                                <span class="prefix">Rp</span>
+                                <input type="number" id="tgProfit" class="input-field" value="4500000" min="0" oninput="hitungTarget()">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label" for="tgRoas">ROAS iklan</label>
+                            <div class="input-with-icon">
+                                <span class="prefix" aria-hidden="true">x</span>
+                                <input type="number" id="tgRoas" class="input-field" value="5" min="0" step="0.1" oninput="hitungTarget()">
+                            </div>
+                            <small>Kosongkan kalau tanpa iklan. Biaya iklan sudah ditambah PPN 11%.</small>
+                        </div>
+                    </div>
+                    <dl class="target-ringkasan" id="tgRingkasan"></dl>
+                    <p class="target-catatan" id="tgCatatan" role="status"></p>
+                    <div id="tgProduk"></div>
                 </div>
             </div>
 
@@ -561,6 +598,10 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                 adminDropdown.style.display = 'none';
                 return;
             }
+            showDropdown(cariKategori(q));
+        }
+
+        function cariKategori(q) {
             const scored = [];
             for (let idx = 0; idx < FEE_ITEMS.length; idx++) {
                 const it = FEE_ITEMS[idx];
@@ -575,7 +616,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                 if (sc > 0) scored.push([sc, idx]);
             }
             scored.sort((a, b) => b[0] - a[0]);
-            showDropdown(scored.map(x => x[1]));
+            return scored.map(x => x[1]);
         }
 
         adminSearch.addEventListener('input', updateSearchResults);
@@ -596,8 +637,9 @@ import ToolLayout from '../layouts/ToolLayout.astro';
             calculate();
         }
 
-        // Rumus harga jual; pengaturan selain HPP dan target dibaca dari form
-        function hitungHarga(hpp, targetMarginInput) {
+        // Rumus harga jual; pengaturan selain HPP dan target dibaca dari form.
+        // Tanpa `kat`, tarif kategori juga dibaca dari form.
+        function hitungHarga(hpp, targetMarginInput, kat, hargaTetap) {
             const ops = parseFloat(document.getElementById('ops').value) || 0;
             const biayaCustom = [...document.querySelectorAll('#customCostList .custom-cost-row')].map(function(row) {
                 return {
@@ -613,7 +655,8 @@ import ToolLayout from '../layouts/ToolLayout.astro';
             let voucher = 0;
             const isMarginPercent = document.querySelector('input[name="marginType"]:checked').value === 'percent';
 
-            const adminPercent = parseFloat(document.getElementById('adminPercent').value) || 0;
+            const nilaiTarif = (kunci, id) => kat ? kat[kunci] : parseFloat(document.getElementById(id).value) || 0;
+            const adminPercent = nilaiTarif('admin', 'adminPercent');
             const affiliatePercent = parseFloat(document.getElementById('affiliatePercent').value) || 0;
             const isPromoXtra = document.getElementById('promoXtra').checked;
             const isPromoXtraPlus = document.getElementById('promoXtraPlus').checked;
@@ -643,15 +686,15 @@ import ToolLayout from '../layouts/ToolLayout.astro';
 
             let preOrderRate = isPreOrder ? RATES.preOrder : 0;
 
-            let goxPercentNormal = parseFloat(document.getElementById('goxPercent').value) || 0;
+            let goxPercentNormal = nilaiTarif('goxr', 'goxPercent');
             const isFreeShipping = document.getElementById('freeShippingToggle').checked;
             const isGoxDisc = document.getElementById('goxDiscToggle').checked;
             // Rate tersimpan pada item terpilih (fee-data.js)
-            let goxPercentSpecial = parseFloat(document.getElementById('goxPercentSpecial').value) || 0;
+            let goxPercentSpecial = nilaiTarif('goxk', 'goxPercentSpecial');
             let goxPercent;
             if (isGoxDisc) {
-                const goxDiscNormal = parseFloat(document.getElementById('goxPercentDisc').value) || 0;
-                const goxDiscSpecial = parseFloat(document.getElementById('goxPercentDiscSpecial').value) || 0;
+                const goxDiscNormal = nilaiTarif('goxdcr', 'goxPercentDisc');
+                const goxDiscSpecial = nilaiTarif('goxdck', 'goxPercentDiscSpecial');
                 goxPercent = isSpecialSize ? (goxDiscSpecial || goxDiscNormal) : goxDiscNormal;
                 if (goxPercent <= 0) {
                     goxPercent = (isSpecialSize && goxPercentSpecial > 0) ? goxPercentSpecial : goxPercentNormal;
@@ -743,6 +786,9 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
                         if (sellingPrice < 0) sellingPrice = costBasis * 2;
                     }
                 }
+
+                // harga sudah ditentukan (hasil pembulatan): hitung biayanya saja
+                if (hargaTetap) sellingPrice = hargaTetap;
 
                 adminFee = sellingPrice * adminRate;
                 handlingFee = RATES.handling;
@@ -908,7 +954,8 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
         /* ---------- Mode massal ---------- */
         const massalIsi = document.getElementById('massalIsi');
         const MAKS_BARIS = 500;
-        const KOLOM = ['nama', 'hpp', 'target'];
+        let nomorBaris = 0;
+        const KOLOM = ['nama', 'kategori', 'hpp', 'target', 'pcs'];
         const targetPersen = () => document.querySelector('input[name="marginType"]:checked').value === 'percent';
 
         // Terima "50000", "50.000", atau "Rp 50.000"; untuk persen, "12,5" atau "12.5"
@@ -918,56 +965,251 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
             return parseFloat(t.replace(',', '.')) || 0;
         }
 
+        const kotak = (baris, k) => baris.querySelector('[data-kolom="' + k + '"]');
+
         function tambahBaris() {
             if (massalIsi.children.length >= MAKS_BARIS) return null;
             const baris = document.createElement('div');
             baris.className = 'massal-baris';
+            baris.dataset.id = ++nomorBaris;
             baris.innerHTML =
                 '<input type="text" data-kolom="nama" aria-label="Nama produk" placeholder="Nama produk">' +
+                '<div class="massal-kat"><input type="text" data-kolom="kategori" aria-label="Kategori" autocomplete="off"></div>' +
                 '<input type="text" data-kolom="hpp" aria-label="HPP" inputmode="decimal" placeholder="HPP">' +
                 '<input type="text" data-kolom="target" aria-label="Target profit" inputmode="decimal" placeholder="Target">' +
+                '<input type="text" data-kolom="pcs" aria-label="Pcs terjual per bulan" inputmode="numeric" placeholder="Pcs/bln">' +
                 '<output></output>' +
-                '<button type="button" aria-label="Hapus baris">&times;</button>';
+                '<button type="button" class="massal-hapus" aria-label="Hapus baris">&times;</button>';
             massalIsi.appendChild(baris);
             return baris;
         }
 
         function isiBaris(baris) {
-            const nilai = k => baris.querySelector('[data-kolom="' + k + '"]').value.trim();
-            return { nama: nilai('nama'), hpp: nilai('hpp'), target: nilai('target') };
+            const d = {};
+            KOLOM.forEach(k => { d[k] = kotak(baris, k).value.trim(); });
+            d.idx = kotak(baris, 'kategori').dataset.idx;
+            return d;
+        }
+
+        function tarifKategori(it) {
+            const mall = document.getElementById('sellerType').value === 'mall';
+            const goxr = it.goxr || 0;
+            const goxdcr = it.goxdcr || 0;
+            return { admin: (mall ? it.ml : it.st) || 0, goxr, goxk: it.goxk || goxr, goxdcr, goxdck: it.goxdck || goxdcr };
+        }
+
+        function pasangKategori(input, idx) {
+            const it = FEE_ITEMS[idx];
+            input.value = itemTitle(it);
+            input.title = it.c + ' | ' + it.s + ' | ' + it.i;
+            input.dataset.idx = idx;
+        }
+
+        // Teks ketikan atau tempelan, mis. "Buku & Majalah | Agama & Filsafat".
+        // Hanya dipasang kalau tidak meragukan.
+        function cocokkanKategori(input) {
+            const teks = input.value.toLowerCase().trim();
+            delete input.dataset.idx;
+            input.title = '';
+            if (!teks) return;
+            const bagian = teks.split(/[|>]/).map(x => x.trim()).filter(Boolean);
+            const akhir = bagian[bagian.length - 1];
+            const sama = [];
+            FEE_ITEMS.forEach(function(it, idx) {
+                const nama = [it.c, it.s, it.i].map(x => x.toLowerCase());
+                if (bagian.every(b => nama.includes(b))) sama.push(idx);
+            });
+            let pilihan = sama.filter(i => itemTitle(FEE_ITEMS[i]).toLowerCase() === akhir);
+            if (!pilihan.length) pilihan = sama;
+            if (!pilihan.length) pilihan = cariKategori(teks);
+            const tarif = new Set(pilihan.map(i => JSON.stringify(tarifKategori(FEE_ITEMS[i]))));
+            if (pilihan.length && tarif.size === 1) pasangKategori(input, pilihan[0]);
         }
 
         function hasilBaris(isi) {
             const persen = targetPersen();
             const hpp = angka(isi.hpp, false);
             if (hpp <= 0) return null;
+            if (isi.kategori && isi.idx === undefined) return { pesan: 'Pilih kategori' };
             const target = angka(isi.target, persen);
-            const h = hitungHarga(hpp, target);
+            const tarif = isi.idx === undefined ? undefined : tarifKategori(FEE_ITEMS[isi.idx]);
+            const h = hitungHarga(hpp, target, tarif);
             if (h.adminPercent <= 0) return { pesan: 'Pilih kategori' };
             const tercapai = h.sellingPrice > 0 && Math.abs(h.netProfit - h.targetMarginValue) <= 2;
             if (!tercapai) return { pesan: 'Target ketinggian' };
-            return { harga: h.sellingPrice, profit: h.netProfit };
+            const pcs = Math.round(angka(isi.pcs, false));
+            // dibulatkan ke atas kelipatan Rp100; toleransi 1 untuk sisa iterasi
+            const harga = Math.ceil((h.sellingPrice - 1) / 100) * 100;
+            const profit = hitungHarga(hpp, target, tarif, harga).netProfit;
+            return { harga, profit, pcs: pcs > 0 ? pcs : 0 };
+        }
+
+        function totalBulanan(daftar) {
+            let total = 0, produk = 0;
+            daftar.forEach(function(h) {
+                if (!h || h.pesan || !h.pcs) return;
+                total += Math.round(h.profit) * h.pcs;
+                produk++;
+            });
+            return { total, produk };
         }
 
         function hitungMassal() {
             document.getElementById('massalTargetKepala').textContent = targetPersen() ? 'Target (%)' : 'Target (Rp)';
+            const adaDefault = (parseFloat(document.getElementById('adminPercent').value) || 0) > 0;
+            const semua = [];
             for (const baris of massalIsi.children) {
+                kotak(baris, 'kategori').placeholder = adaDefault && adminSearch.value ? adminSearch.value : 'Pilih kategori';
                 const h = hasilBaris(isiBaris(baris));
+                semua.push(h);
                 const out = baris.querySelector('output');
                 out.className = h && h.pesan ? 'pesan' : '';
                 out.innerHTML = !h ? '-' : h.pesan ? h.pesan
                     : '<strong>' + formatIDR(h.harga) + '</strong><small>profit ' + formatIDR(h.profit) + '</small>';
             }
+            const t = totalBulanan(semua);
+            document.getElementById('massalTotal').textContent = formatIDR(t.total);
+            document.getElementById('massalTotalInfo').textContent = t.produk
+                ? 'dari ' + t.produk + ' produk yang diisi pcs' : 'Isi pcs terjual untuk menghitung';
+            hitungTarget();
         }
 
-        massalIsi.addEventListener('input', hitungMassal);
+        /* ---------- Target bulanan ---------- */
+        const PPN_IKLAN = 0.11;
+        const HARI_SEBULAN = 30;
+        const tgProduk = document.getElementById('tgProduk');
 
+        function hitungTarget() {
+            const target = parseFloat(document.getElementById('tgProfit').value) || 0;
+            const roas = parseFloat(document.getElementById('tgRoas').value) || 0;
+            const produk = [...massalIsi.children].map(function(baris, i) {
+                const isi = isiBaris(baris);
+                const h = hasilBaris(isi);
+                if (!h || h.pesan) return null;
+                const iklan = roas > 0 ? h.harga / roas * (1 + PPN_IKLAN) : 0;
+                return { baris, nama: isi.nama || 'Produk ' + (i + 1), harga: h.harga, kotor: h.profit, iklan, bersih: h.profit - iklan, pcs: h.pcs };
+            }).filter(Boolean);
+
+            // porsi kosong semua: ikut pcs/bulan kalau ada, kalau tidak dibagi rata
+            const manual = produk.some(p => p.baris.dataset.porsi);
+            const totalPcs = produk.reduce((n, p) => n + p.pcs, 0);
+            produk.forEach(function(p) {
+                p.otomatis = totalPcs ? p.pcs / totalPcs * 100 : 100 / produk.length;
+                p.porsi = manual ? parseFloat(p.baris.dataset.porsi) || 0 : p.otomatis;
+            });
+            const porsiTotal = produk.reduce((n, p) => n + p.porsi, 0);
+            const rata = produk.reduce((n, p) => n + p.porsi / 100 * p.bersih, 0);
+            const perlu = rata > 0 && target > 0 ? Math.ceil(target / rata - 1e-9) : 0;
+            let tercapai = 0, budget = 0;
+            produk.forEach(function(p) {
+                p.jumlah = Math.max(0, Math.ceil(perlu * p.porsi / 100 - 1e-9)) || 0;
+                tercapai += p.jumlah * p.bersih;
+                budget += p.jumlah * p.iklan;
+            });
+
+            const data = (label, nilai) => '<div><dt>' + label + '</dt><dd>' + nilai + '</dd></div>';
+            const bilangan = n => n.toLocaleString('id-ID', { maximumFractionDigits: 1 });
+            document.getElementById('tgRingkasan').innerHTML =
+                data('Pcs sebulan', perlu ? bilangan(perlu) : '-') +
+                data('Pcs per hari', perlu ? bilangan(perlu / HARI_SEBULAN) : '-') +
+                data('Budget iklan harian', perlu ? formatIDR(budget / HARI_SEBULAN) : '-') +
+                data('Budget iklan sebulan', perlu ? formatIDR(budget) : '-') +
+                data('Profit tercapai', perlu ? formatIDR(tercapai) : '-');
+
+            const catatan = document.getElementById('tgCatatan');
+            catatan.textContent = !produk.length ? 'Isi HPP dan kategori di tab Massal dulu.'
+                : manual && Math.abs(porsiTotal - 100) > 0.01 ? 'Total porsi ' + bilangan(porsiTotal) + '%, harusnya 100%.'
+                : rata <= 0 ? 'Profit setelah iklan minus. Naikkan ROAS atau target profit per produk.' : '';
+
+            // baris dibangun ulang hanya kalau daftar produknya berubah, supaya fokus input tidak hilang
+            const kunci = produk.map(p => p.baris.dataset.id).join(',');
+            if (tgProduk.dataset.kunci !== kunci) {
+                tgProduk.dataset.kunci = kunci;
+                tgProduk.innerHTML = produk.map(p =>
+                    '<div class="target-produk" data-id="' + p.baris.dataset.id + '"><div class="target-kepala"><strong></strong>' +
+                    '<label>Porsi <input type="number" min="0" max="100" inputmode="decimal"> %</label></div><dl></dl></div>').join('');
+            }
+            produk.forEach(function(p, i) {
+                const el = tgProduk.children[i];
+                el.querySelector('strong').textContent = p.nama;
+                const input = el.querySelector('input');
+                input.placeholder = manual ? '0' : bilangan(p.otomatis);
+                if (document.activeElement !== input) input.value = p.baris.dataset.porsi || '';
+                el.querySelector('dl').innerHTML =
+                    data('Harga jual', formatIDR(p.harga)) +
+                    data('Profit sebelum iklan', formatIDR(p.kotor)) +
+                    data('Iklan per pcs', formatIDR(p.iklan)) +
+                    data('Profit setelah iklan', formatIDR(p.bersih)) +
+                    data('Pcs sebulan', perlu ? bilangan(p.jumlah) : '-') +
+                    data('ROAS impas', p.kotor > 0 ? bilangan(p.harga * (1 + PPN_IKLAN) / p.kotor) : '-');
+            });
+        }
+
+        tgProduk.addEventListener('input', function(e) {
+            const id = e.target.closest('.target-produk').dataset.id;
+            const baris = massalIsi.querySelector('[data-id="' + id + '"]');
+            baris.dataset.porsi = e.target.value;
+            hitungTarget();
+        });
+
+        // Satu daftar pilihan kategori yang dipindah ke sel yang sedang diisi
+        const daftarKat = document.createElement('div');
+        daftarKat.className = 'dropdown-list massal-daftar';
+
+        function bukaDaftarKat(input) {
+            const q = input.value.toLowerCase().trim();
+            if (!q || input.dataset.idx !== undefined) { daftarKat.style.display = 'none'; return; }
+            const hasil = cariKategori(q).slice(0, 8);
+            daftarKat.innerHTML = hasil.length ? hasil.map(function(idx) {
+                const it = FEE_ITEMS[idx];
+                return '<div class="dropdown-item" data-idx="' + idx + '"><div class="dropdown-info">' +
+                    '<span class="dropdown-sub">' + itemTitle(it) + '</span>' +
+                    '<span class="dropdown-jenis">' + it.s + ' &middot; ' + it.c + '</span></div>' +
+                    '<span class="dropdown-rate">' + tarifKategori(it).admin + '%</span></div>';
+            }).join('') : '<div class="dropdown-item no-results">Tidak ada hasil</div>';
+            input.parentElement.appendChild(daftarKat);
+            daftarKat.style.display = 'block';
+        }
+
+        // mousedown dicegah supaya input tidak blur sebelum pilihan terbaca
+        daftarKat.addEventListener('mousedown', e => e.preventDefault());
+        daftarKat.addEventListener('click', function(e) {
+            const item = e.target.closest('[data-idx]');
+            if (!item) return;
+            pasangKategori(daftarKat.parentElement.querySelector('input'), item.dataset.idx);
+            daftarKat.style.display = 'none';
+            hitungMassal();
+        });
+
+        massalIsi.addEventListener('input', function(e) {
+            if (e.target.dataset.kolom === 'kategori') {
+                delete e.target.dataset.idx;
+                e.target.title = '';
+                bukaDaftarKat(e.target);
+            }
+            hitungMassal();
+        });
+
+        massalIsi.addEventListener('focusin', function(e) {
+            if (e.target.dataset.kolom === 'kategori') {
+                e.target.select();
+                bukaDaftarKat(e.target);
+            }
+        });
+
+        massalIsi.addEventListener('focusout', function(e) {
+            if (e.target.dataset.kolom !== 'kategori') return;
+            daftarKat.style.display = 'none';
+            if (e.target.dataset.idx === undefined) cocokkanKategori(e.target);
+            hitungMassal();
+        });
 
         massalIsi.addEventListener('click', function(e) {
-            const tombol = e.target.closest('button');
+            const tombol = e.target.closest('.massal-hapus');
             if (!tombol) return;
             tombol.parentElement.remove();
             if (!massalIsi.children.length) tambahBaris();
+            hitungMassal();
         });
 
         // Tempel blok sel dari Excel/Sheets mulai dari sel yang dipilih
@@ -976,15 +1218,23 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
             const kolomAwal = KOLOM.indexOf(e.target.dataset.kolom);
             if (kolomAwal < 0 || !/[\t\n]/.test(teks)) return;
             e.preventDefault();
-            let baris = e.target.parentElement;
-            teks.split('\n').forEach(function(line) {
+            let baris = e.target.closest('.massal-baris');
+            const isi = teks.split('\n').map(line => line.split('\t').map(x => x.trim()));
+            // tabel tanpa kolom kategori (nama, HPP, target): sel kedua berupa angka
+            const tanpaKategori = kolomAwal === 0 && isi.every(sel => /^(rp)?[\s\d.,]+$/i.test(sel[1] || ''));
+            const urutan = tanpaKategori ? KOLOM.filter(k => k !== 'kategori') : KOLOM;
+            isi.forEach(function(sel) {
                 if (!baris) return;
-                line.split('\t').forEach(function(sel, i) {
-                    const nama = KOLOM[kolomAwal + i];
-                    if (nama) baris.querySelector('[data-kolom="' + nama + '"]').value = sel.trim();
+                sel.forEach(function(nilai, i) {
+                    const nama = urutan[kolomAwal + i];
+                    if (!nama) return;
+                    const input = kotak(baris, nama);
+                    input.value = nilai;
+                    if (nama === 'kategori') cocokkanKategori(input);
                 });
                 baris = baris.nextElementSibling || tambahBaris();
             });
+            daftarKat.style.display = 'none';
             hitungMassal();
         });
 
@@ -993,28 +1243,37 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
             const kolom = e.target.dataset.kolom;
             if (e.key !== 'Enter' || !kolom) return;
             e.preventDefault();
-            const baris = e.target.parentElement.nextElementSibling || tambahBaris();
-            if (baris) baris.querySelector('[data-kolom="' + kolom + '"]').focus();
+            if (kolom === 'kategori' && daftarKat.style.display === 'block') {
+                const pertama = daftarKat.querySelector('[data-idx]');
+                if (pertama) pasangKategori(e.target, pertama.dataset.idx);
+            }
+            const baris = e.target.closest('.massal-baris').nextElementSibling || tambahBaris();
+            if (baris) kotak(baris, kolom).focus();
         });
 
         function kosongkanBaris() {
-            const terisi = [...massalIsi.children].some(b => Object.values(isiBaris(b)).some(Boolean));
+            const terisi = [...massalIsi.children].some(b => KOLOM.some(k => kotak(b, k).value.trim()));
             if (terisi && !confirm('Kosongkan semua baris?')) return;
             massalIsi.innerHTML = '';
             for (let i = 0; i < 5; i++) tambahBaris();
             hitungMassal();
         }
 
+        // Kategori yang dipakai baris: pilihan sendiri, atau kategori default
+        const kategoriBaris = isi => isi.idx !== undefined ? itemTitle(FEE_ITEMS[isi.idx]) : isi.kategori || adminSearch.value;
+
+        // awalan =+-@ dibuang supaya teks tidak dibaca sebagai rumus di spreadsheet
+        const amanSel = teks => teks.replace(/^[=+\-@\s]+/, '');
+
         async function salinMassal() {
             const persen = targetPersen();
-            const lines = [['Nama Produk', 'HPP', persen ? 'Target (%)' : 'Target Profit', 'Harga Jual', 'Profit'].join('\t')];
+            const lines = [['Nama Produk', 'Kategori', 'HPP', persen ? 'Target (%)' : 'Target Profit', 'Pcs/bulan', 'Harga Jual', 'Profit', 'Profit/bulan'].join('\t')];
             for (const baris of massalIsi.children) {
                 const isi = isiBaris(baris);
                 const h = hasilBaris(isi);
                 if (!h) continue;
-                // awalan =+-@ dibuang supaya nama tidak dibaca sebagai rumus di spreadsheet
-                lines.push([isi.nama.replace(/^[=+\-@\s]+/, ''), angka(isi.hpp, false), angka(isi.target, persen),
-                    h.pesan || Math.round(h.harga), h.pesan ? '' : Math.round(h.profit)].join('\t'));
+                lines.push([amanSel(isi.nama), amanSel(kategoriBaris(isi)), angka(isi.hpp, false), angka(isi.target, persen), h.pcs || '',
+                    h.pesan || Math.round(h.harga), h.pesan ? '' : Math.round(h.profit), h.pcs ? Math.round(h.profit) * h.pcs : ''].join('\t'));
             }
             const label = document.querySelector('#massalSalin span:last-child');
             if (lines.length === 1) { alert('Isi HPP minimal satu produk dulu.'); return; }
@@ -1029,11 +1288,15 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
 
         function setMode(mode) {
             const massal = mode === 'massal';
-            document.getElementById('hjGrid').classList.toggle('mode-massal', massal);
-            for (const [id, aktif] of [['mode-satuan', !massal], ['mode-massal', massal]]) {
-                const b = document.getElementById(id);
-                b.classList.toggle('active', aktif);
-                b.setAttribute('aria-pressed', String(aktif));
+            const grid = document.getElementById('hjGrid');
+            grid.classList.toggle('mode-massal', massal);
+            grid.classList.toggle('mode-target', mode === 'target');
+            document.getElementById('kategoriLabel').textContent = massal ? 'Kategori Default' : 'Kategori Produk';
+            document.getElementById('kategoriWajib').hidden = massal;
+            for (const nama of ['satuan', 'massal', 'target']) {
+                const b = document.getElementById('mode-' + nama);
+                b.classList.toggle('active', nama === mode);
+                b.setAttribute('aria-pressed', String(nama === mode));
             }
         }
 
@@ -1145,6 +1408,8 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
                 const d = isiBaris(b);
                 return { d, h: hasilBaris(d) };
             }).filter(x => x.h);
+            const adaPcs = baris.some(x => x.h.pcs);
+            const bulanan = totalBulanan(baris.map(x => x.h));
 
             const aktif = [
                 ['freeShippingToggle', 'Gratis Ongkir Xtra'], ['goxDiscToggle', 'Promo Pengguna Iklan'],
@@ -1165,26 +1430,25 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
             const info = document.createElement('div');
             info.className = 'gm-ekspor-info';
             info.innerHTML =
-                '<strong>' + (document.getElementById('sellerType').value === 'mall' ? 'Mall' : 'Star') + ' · ' +
-                escapeHTML(adminSearch.value) + ' (admin ' + escapeHTML(adminRateBadge.textContent) + ')</strong>' +
+                '<strong>' + (document.getElementById('sellerType').value === 'mall' ? 'Toko Mall' : 'Toko Star') +
+                (adaPcs ? ' · Total profit/bulan ' + formatIDR(bulanan.total) : '') + '</strong>' +
                 '<span>' + escapeHTML(aktif.join(' · ') || 'Tanpa program tambahan') + '</span>';
 
             const tabel = document.createElement('table');
-            tabel.innerHTML = '<thead><tr><th>Produk</th><th>HPP</th><th>' + (persen ? 'Target' : 'Profit') + '</th><th>Harga Jual</th></tr></thead><tbody>' +
-                baris.map(({ d, h }, i) => '<tr><td>' + escapeHTML(d.nama || 'Produk ' + (i + 1)) + '</td><td>' + formatIDR(angka(d.hpp, false)) +
+            tabel.innerHTML = '<thead><tr><th>Produk</th><th>HPP</th><th>' + (persen ? 'Target' : 'Profit') + '</th>' +
+                (adaPcs ? '<th>Pcs/bln</th>' : '') + '<th>Harga Jual</th></tr></thead><tbody>' +
+                baris.map(({ d, h }, i) => '<tr><td>' + escapeHTML(d.nama || 'Produk ' + (i + 1)) +
+                    '<small>' + escapeHTML(kategoriBaris(d)) + '</small></td><td>' + formatIDR(angka(d.hpp, false)) +
                     '</td><td>' + (persen ? String(angka(d.target, true)).replace('.', ',') + '%' : h.pesan ? formatIDR(angka(d.target, false)) : formatIDR(h.profit)) +
+                    (adaPcs ? '</td><td>' + (h.pcs || '-') : '') +
                     '</td><td>' + (h.pesan || formatIDR(h.harga)) + '</td></tr>').join('') + '</tbody>';
 
             await simpanJpg(judul, [info, tabel], 'gm-ekspor-massal');
         }
 
         function bukaExportMassal() {
-            if ((parseFloat(document.getElementById('adminPercent').value) || 0) <= 0) {
-                alert('Pilih kategori produk dulu sebelum export JPG.');
-                return;
-            }
-            if (![...massalIsi.children].some(b => hasilBaris(isiBaris(b)))) {
-                alert('Isi HPP minimal satu produk dulu.');
+            if (![...massalIsi.children].some(b => { const h = hasilBaris(isiBaris(b)); return h && !h.pesan; })) {
+                alert('Isi HPP dan kategori minimal satu produk dulu.');
                 return;
             }
             bukaModalNama(true);

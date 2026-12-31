@@ -750,6 +750,8 @@ html[data-theme='dark'] .gm-tool .main .roas-table :is(.turun, .high-rate) {
   margin: 0;
 }
 .gm-tool .grid-2:not(.mode-massal) > .hanya-massal,
+.gm-tool .grid-2:not(.mode-target) > .hanya-target,
+.gm-tool .grid-2.mode-target > .card-stack:not(.hanya-target),
 .gm-tool .grid-2.mode-massal > .hanya-satuan,
 .gm-tool .mode-massal .input-group.hanya-satuan,
 .gm-tool .mode-massal .input-with-icon.hanya-satuan {
@@ -772,7 +774,7 @@ html[data-theme='dark'] .gm-tool .main .roas-table :is(.turun, .high-rate) {
 }
 .gm-tool .massal-baris {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr) 36px;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.5fr) repeat(2, minmax(0, 0.9fr)) minmax(0, 0.7fr) minmax(0, 1.1fr) 36px;
   border-bottom: 1px solid var(--gm-line);
 }
 .gm-tool .massal-baris > * + * {
@@ -780,6 +782,44 @@ html[data-theme='dark'] .gm-tool .main .roas-table :is(.turun, .high-rate) {
 }
 .gm-tool .massal-baris > input + input {
   border-left-width: 1px;
+}
+.gm-tool .massal-kat {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+.gm-tool .massal-kat input {
+  text-overflow: ellipsis;
+}
+.gm-tool .massal-daftar {
+  display: none;
+  min-width: 260px;
+  max-height: 320px;
+  overflow-y: auto;
+  z-index: 30;
+  text-align: left;
+}
+.gm-tool .massal-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--gm-line);
+  font-weight: 600;
+}
+.gm-tool .massal-total strong {
+  margin-left: auto;
+  color: var(--orange);
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.gm-tool .massal-total small {
+  flex-basis: 100%;
+  color: var(--mid);
+  font-size: 12px;
+  font-weight: 400;
+  text-align: right;
 }
 .gm-tool .massal-kepala {
   background: var(--gm-soft);
@@ -867,29 +907,47 @@ html[data-theme='dark'] .gm-tool .main .roas-table :is(.turun, .high-rate) {
   .gm-tool .massal-aksi button:nth-child(n + 3) {
     border-top: 1px solid var(--gm-line);
   }
-  /* nama di baris sendiri, angka di bawahnya */
+}
+/* layar sempit: nama, kategori, lalu angka; hasil di baris paling bawah */
+@media (max-width: 800px) {
   .gm-tool .massal-baris {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr) 36px;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) 40px;
+    border-bottom-width: 6px;
   }
-  .gm-tool .massal-baris > :first-child {
-    grid-column: 1 / 4;
+  .gm-tool .massal-kepala {
+    display: none;
+  }
+  .gm-tool .massal-baris > :is([data-kolom='nama'], .massal-kat) {
+    grid-column: 1 / -1;
+    border-width: 0;
     border-bottom: 1px solid var(--gm-line);
+  }
+  .gm-tool .massal-baris > [data-kolom='nama'] {
+    grid-column: 1 / 4;
+    grid-row: 1;
     font-weight: 600;
   }
-  .gm-tool .massal-baris > :last-child {
+  .gm-tool .massal-baris > .massal-hapus {
     grid-column: 4;
     grid-row: 1;
     border-bottom: 1px solid var(--gm-line);
   }
-  .gm-tool .massal-baris > :first-child {
-    border-width: 0 0 1px;
-  }
-  .gm-tool .massal-baris > input:nth-child(2) {
+  .gm-tool .massal-baris > [data-kolom='hpp'] {
     border-left-width: 0;
   }
-  .gm-tool .massal-kepala > :first-child,
-  .gm-tool .massal-kepala > :last-child {
-    display: none;
+  .gm-tool .massal-baris > [data-kolom='pcs'] {
+    grid-column: 3 / -1;
+  }
+  .gm-tool .massal-baris > output {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 8px;
+    border-width: 1px 0 0;
+    border-style: solid;
+    border-color: var(--gm-line);
+    background: var(--gm-soft);
   }
   /* 16px mencegah iOS melakukan zoom saat input difokus */
   .gm-tool .massal-baris input {
@@ -897,8 +955,103 @@ html[data-theme='dark'] .gm-tool .main .roas-table :is(.turun, .high-rate) {
   }
 }
 
+/* target bulanan */
+.gm-tool .main .grid-2 > .card-stack.hanya-target {
+  position: static;
+  padding: 0;
+}
+.gm-tool .target-input {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0 16px;
+  padding: 16px 16px 0;
+}
+.gm-tool .target-input small {
+  display: block;
+  margin-top: 4px;
+  color: var(--mid);
+  font-size: 12px;
+}
+.gm-tool .target dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  margin: 0;
+}
+.gm-tool .target dl > div {
+  padding: 10px 16px;
+}
+.gm-tool .target dt {
+  color: var(--mid);
+  font-size: 12px;
+}
+.gm-tool .target dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.gm-tool .target-ringkasan {
+  background: var(--gm-soft);
+  border-block: 1px solid var(--gm-line);
+}
+.gm-tool .target-ringkasan dd {
+  color: var(--orange);
+  font-size: 20px;
+}
+.gm-tool .target-catatan:not(:empty) {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--gm-line);
+  color: var(--red);
+  font-size: 13px;
+}
+.gm-tool .target-produk {
+  border-bottom: 1px solid var(--gm-line);
+}
+.gm-tool .target-kepala {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px 4px;
+}
+.gm-tool .target-kepala label {
+  color: var(--mid);
+  font-size: 13px;
+}
+.gm-tool .target-kepala input {
+  width: 72px;
+  padding: 6px 8px;
+  border: 1px solid var(--gm-line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dark);
+  font: inherit;
+  font-size: 16px;
+  text-align: right;
+}
+
+/* massal: satu kolom, pengaturan toko di atas dan tabel selebar halaman */
+.gm-tool .grid-2.mode-massal,
+.gm-tool .grid-2.mode-target {
+  grid-template-columns: minmax(0, 1fr);
+  background: none;
+}
+.gm-tool .mode-massal #goxInfo {
+  visibility: hidden;
+}
+.gm-tool .grid-2 > .card-stack.hanya-massal {
+  border-top: 1px solid var(--gm-line);
+}
+
 @media (min-width: 992px) {
-  .gm-tool .grid-2 {
+  .gm-tool .grid-2:not(.mode-massal):not(.mode-target) {
+    background: linear-gradient(var(--gm-line), var(--gm-line)) 50% 0 / 1px 100% no-repeat;
+  }
+  .gm-tool .main .grid-2.mode-massal > .card-stack:first-child {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 56px;
+    align-items: start;
     background: linear-gradient(var(--gm-line), var(--gm-line)) 50% 0 / 1px 100% no-repeat;
   }
   .gm-tool .grid-2 > .card-stack:last-child {
@@ -1042,7 +1195,13 @@ html[data-theme='dark'] .gm-tool .switch input:checked + .slider {
 
 /* Export JPG mode massal: tabel lebih lebar dari kartu satuan */
 .gm-ekspor.gm-ekspor-massal {
-  width: 640px;
+  width: 720px;
+}
+.gm-ekspor-massal td small {
+  display: block;
+  margin-top: 2px;
+  color: var(--mid);
+  font-size: 11px;
 }
 .gm-ekspor-info {
   display: flex;
