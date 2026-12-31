@@ -1248,6 +1248,94 @@ html[data-theme='dark'] .gm-tool .switch input:checked + .slider {
   font-weight: 700;
 }
 
+/* pilihan format export */
+.export-pilihan {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.export-pilihan .pill-btn {
+  width: 100%;
+  justify-content: center;
+  border-color: #d63a17;
+  background: #d63a17;
+  color: #fff;
+}
+
+/* Lembar PDF A4 (794 x 1123 px), margin sekitar 12 mm supaya aman dicetak */
+.gm-ekspor.gm-a4 {
+  display: flex;
+  flex-direction: column;
+  width: 794px;
+  min-height: 1123px;
+  padding: 44px;
+}
+.gm-a4-kepala {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 3px solid var(--orange);
+}
+.gm-a4-kepala h1 {
+  color: var(--dark);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.gm-a4-kepala p {
+  margin-top: 4px;
+  color: var(--mid);
+  font-size: 13px;
+}
+.gm-a4-kaki {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 16px;
+  color: var(--mid);
+  font-size: 11px;
+}
+.gm-a4 .settlement-card {
+  padding: 20px 24px;
+}
+.gm-a4 .settlement-card h3 {
+  margin-bottom: 14px;
+  font-size: 44px;
+}
+.gm-a4 .result-card {
+  padding: 20px 0 16px;
+}
+.gm-a4 .breakdown-row {
+  font-size: 14px;
+}
+.gm-a4 .insight-card {
+  padding: 14px 24px;
+}
+.gm-a4 .gm-ekspor-info {
+  padding: 14px 16px;
+}
+.gm-a4.gm-ekspor-massal :is(th, td):first-child {
+  padding-left: 16px;
+}
+.gm-a4.gm-ekspor-massal :is(th, td):last-child {
+  padding-right: 16px;
+}
+
+/* lebar kolom sama di semua halaman */
+.gm-a4 table {
+  table-layout: fixed;
+}
+.gm-a4.gm-ekspor-massal th:first-child {
+  width: 36%;
+}
+.gm-a4.gm-ekspor-massal :is(th, td) {
+  overflow-wrap: anywhere;
+}
+
 /* Harga Jual: Modal dan Packing berdampingan; mode massal menyisakan Packing selebar penuh */
 .gm-tool .dua-kolom {
   display: grid;

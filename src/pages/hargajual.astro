@@ -305,7 +305,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
                         <button type="button" onclick="tambahBaris()"><Icon nama="plus" /> Tambah baris</button>
                         <button type="button" onclick="kosongkanBaris()"><Icon nama="trash" /> Kosongkan</button>
                         <button type="button" id="massalSalin" onclick="salinMassal()"><Icon nama="copy" /> <span>Salin tabel</span></button>
-                        <button type="button" onclick="bukaExportMassal()"><Icon nama="download" /> Export JPG</button>
+                        <button type="button" id="massalExport" onclick="bukaExportMassal()"><Icon nama="download" /> <span>Export</span></button>
                     </div>
                 </div>
             </div>
@@ -442,7 +442,7 @@ import ToolLayout from '../layouts/ToolLayout.astro';
 
                 <button type="button" class="pill-btn" onclick="openProductNameModal()" style="width: 100%; justify-content: center; margin-top: 16px; background: var(--orange); border-color: var(--orange); color: white; box-shadow: 0 2px 8px rgba(238, 77, 45, 0.3);">
                     <Icon nama="download" style="font-size: 18px;" />
-                    Export JPG
+                    Export
                 </button>
             </div>
         </div>
@@ -1314,10 +1314,10 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
             return String(str).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
         }
 
-        async function exportToJpg(productName) {
+        async function exportSatuan(productName, format) {
             const adminPercent = parseFloat(document.getElementById('adminPercent').value) || 0;
             if (adminPercent <= 0) {
-                alert('Pilih kategori produk dulu sebelum export JPG.');
+                alert('Pilih kategori produk dulu sebelum export.');
                 return;
             }
 
@@ -1337,16 +1337,112 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
                 return;
             }
 
-            await simpanJpg(productName, sourceEls.map(el => el.cloneNode(true)));
+            const salinan = sourceEls.map(el => el.cloneNode(true));
+            if (format === 'pdf') await simpanPdf(productName, salinan);
+            else await simpanJpg(productName, salinan);
+        }
+
+        const tanggalEkspor = () => new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
+        function namaFile(judul, akhiran) {
+            const d = new Date();
+            const cap = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+            return 'harga-jual-' + (slugify(judul) || 'produk') + '-' + cap + '.' + akhiran;
+        }
+
+        // html2canvas merender SVG terpisah, jadi currentColor harus ditulis langsung
+        async function siapkanGambar(wrap) {
+            wrap.querySelectorAll('svg').forEach(svg => { svg.style.color = getComputedStyle(svg).color; });
+            await Promise.all([...wrap.querySelectorAll('img')].map(img => img.decode().catch(() => {})));
+        }
+
+        /* ---------- PDF A4 ---------- */
+        const TINGGI_A4 = 1123; // px pada 96 dpi, lebarnya 794
+        let muatJsPdf;
+
+        // dimuat saat pertama dipakai supaya halaman tetap ringan
+        function ambilJsPdf() {
+            muatJsPdf = muatJsPdf || new Promise(function(beres, gagal) {
+                const skrip = document.createElement('script');
+                skrip.src = 'https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js';
+                skrip.onload = () => beres(window.jspdf.jsPDF);
+                skrip.onerror = function() { muatJsPdf = null; skrip.remove(); gagal(new Error('jspdf')); };
+                document.head.appendChild(skrip);
+            });
+            return muatJsPdf;
+        }
+
+        function halamanA4(judul, kelas) {
+            const wrap = document.createElement('div');
+            wrap.className = 'gm-ekspor gm-a4' + (kelas ? ' ' + kelas : '');
+            wrap.innerHTML =
+                '<div class="gm-a4-kepala"><div><h1>' + escapeHTML(judul) + '</h1><p>Rekomendasi harga jual · ' + tanggalEkspor() + '</p></div>' +
+                '<img class="gm-ekspor-logo" src="/images/ginmargin-orange.png" alt=""></div>' +
+                '<div class="gm-a4-isi"></div>' +
+                '<div class="gm-a4-kaki"><span>ginmargin.web.id</span><span></span></div>';
+            document.body.appendChild(wrap);
+            return wrap;
+        }
+
+        // `blok` masuk halaman pertama; baris `tabel` dibagi per halaman dengan kepala tabel diulang
+        async function simpanPdf(judul, blok, tabel, kelas) {
+            const halaman = [];
+            try {
+                const JsPdf = await ambilJsPdf();
+                await document.fonts.ready;
+
+                const baru = function() {
+                    const wrap = halamanA4(judul, kelas);
+                    halaman.push(wrap);
+                    return wrap;
+                };
+                let wrap = baru();
+                blok.forEach(el => wrap.querySelector('.gm-a4-isi').appendChild(el));
+                if (tabel) {
+                    const tabelBaru = function() {
+                        const t = document.createElement('table');
+                        t.innerHTML = tabel.tHead.outerHTML + '<tbody></tbody>';
+                        wrap.querySelector('.gm-a4-isi').appendChild(t);
+                        return t.tBodies[0];
+                    };
+                    let badan = tabelBaru();
+                    for (const baris of [...tabel.tBodies[0].rows]) {
+                        badan.appendChild(baris);
+                        if (wrap.offsetHeight > TINGGI_A4 && badan.rows.length > 1) {
+                            baris.remove();
+                            wrap = baru();
+                            badan = tabelBaru();
+                            badan.appendChild(baris);
+                        }
+                    }
+                }
+
+                const pdf = new JsPdf({ unit: 'mm', format: 'a4', compress: true });
+                for (let i = 0; i < halaman.length; i++) {
+                    const h = halaman[i];
+                    h.querySelector('.gm-a4-kaki span:last-child').textContent = 'Halaman ' + (i + 1) + ' dari ' + halaman.length;
+                    await siapkanGambar(h);
+                    const tinggi = h.offsetHeight;
+                    const canvas = await html2canvas(h, { backgroundColor: '#ffffff', scale: 2, useCORS: true, logging: false });
+                    // rincian satuan yang kepanjangan diperkecil supaya tetap satu lembar
+                    const skala = Math.min(1, TINGGI_A4 / tinggi);
+                    const lebar = 210 * skala;
+                    if (i) pdf.addPage();
+                    pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', (210 - lebar) / 2, 0, lebar, tinggi * 210 / 794 * skala);
+                    canvas.width = canvas.height = 0;
+                }
+                pdf.save(namaFile(judul, 'pdf'));
+            } catch (e) {
+                alert('Export gagal, coba lagi.');
+            } finally {
+                halaman.forEach(h => h.remove());
+            }
         }
 
         async function simpanJpg(judul, isi, kelas) {
             try {
                 await document.fonts.ready;
             } catch (e) { /* abaikan, lanjutkan */ }
-
-            const date = new Date();
-            const dateLabel = date.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
 
             // Gaya ada di calc-theme.css (.gm-ekspor); selalu versi terang
             const wrap = document.createElement('div');
@@ -1355,12 +1451,10 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
                 <div class="gm-ekspor-kepala">
                     <img class="gm-ekspor-logo" src="/images/ginmargin-orange.png" alt="">
                     <h1>${escapeHTML(judul)}</h1>
-                    <p>Rekomendasi harga jual<br>${dateLabel}</p>
+                    <p>Rekomendasi harga jual<br>${tanggalEkspor()}</p>
                 </div>`;
             isi.forEach(el => wrap.appendChild(el));
             document.body.appendChild(wrap);
-            // html2canvas merender SVG terpisah, jadi currentColor harus ditulis langsung
-            wrap.querySelectorAll('svg').forEach(svg => { svg.style.color = getComputedStyle(svg).color; });
 
             let canvas;
             try {
@@ -1373,7 +1467,7 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
                     img.src = pita;
                     kepala.prepend(img);
                 }
-                await Promise.all([...wrap.querySelectorAll('img')].map(img => img.decode().catch(() => {})));
+                await siapkanGambar(wrap);
                 canvas = await html2canvas(wrap, {
                     backgroundColor: '#ffffff',
                     // batas kanvas HP: daftar panjang diperkecil supaya tetap jadi satu gambar
@@ -1388,21 +1482,15 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
                 wrap.remove();
             }
 
-            const yyyy = date.getFullYear();
-            const mm = String(date.getMonth() + 1).padStart(2, '0');
-            const dd = String(date.getDate()).padStart(2, '0');
-            const slug = slugify(judul) || 'produk';
-            const filename = `harga-jual-${slug}-${yyyy}${mm}${dd}.jpg`;
-
             const a = document.createElement('a');
             a.href = canvas.toDataURL('image/jpeg', 0.95);
-            a.download = filename;
+            a.download = namaFile(judul, 'jpg');
             document.body.appendChild(a);
             a.click();
             a.remove();
         }
 
-        async function exportMassal(judul) {
+        async function exportMassal(judul, format) {
             const persen = targetPersen();
             const baris = [...massalIsi.children].map(b => {
                 const d = isiBaris(b);
@@ -1443,7 +1531,13 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
                     (adaPcs ? '</td><td>' + (h.pcs || '-') : '') +
                     '</td><td>' + (h.pesan || formatIDR(h.harga)) + '</td></tr>').join('') + '</tbody>';
 
-            await simpanJpg(judul, [info, tabel], 'gm-ekspor-massal');
+            const tombol = document.getElementById('massalExport');
+            tombol.disabled = true;
+            tombol.querySelector('span:last-child').textContent = 'Menyiapkan...';
+            if (format === 'pdf') await simpanPdf(judul, [info], tabel, 'gm-ekspor-massal');
+            else await simpanJpg(judul, [info, tabel], 'gm-ekspor-massal');
+            tombol.disabled = false;
+            tombol.querySelector('span:last-child').textContent = 'Export';
         }
 
         function bukaExportMassal() {
@@ -1457,7 +1551,7 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
         function openProductNameModal() {
             const adminPercent = parseFloat(document.getElementById('adminPercent').value) || 0;
             if (adminPercent <= 0) {
-                alert('Pilih kategori produk dulu sebelum export JPG.');
+                alert('Pilih kategori produk dulu sebelum export.');
                 return;
             }
             bukaModalNama(false);
@@ -1468,8 +1562,8 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
             document.getElementById('productNameModal').classList.add('active');
             document.getElementById('productNameModal').dataset.massal = massal ? '1' : '';
             document.getElementById('productNameHint').textContent = massal
-                ? 'Judul di gambar, misalnya nama toko (boleh dikosongkan):'
-                : 'Masukkan nama produk untuk ditampilkan di gambar:';
+                ? 'Judul, misalnya nama toko (boleh dikosongkan):'
+                : 'Masukkan nama produk untuk ditampilkan:';
             input.placeholder = massal ? 'Daftar Harga Jual' : 'Contoh: Kaos Polos Premium';
             input.value = '';
             input.focus();
@@ -1479,12 +1573,12 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
             document.getElementById('productNameModal').classList.remove('active');
         }
 
-        function confirmExport() {
+        function confirmExport(format) {
             const input = document.getElementById('productNameInput');
             const name = input.value.trim();
             if (document.getElementById('productNameModal').dataset.massal) {
                 closeProductNameModal();
-                exportMassal(name || 'Daftar Harga Jual');
+                exportMassal(name || 'Daftar Harga Jual', format);
                 return;
             }
             if (!name) {
@@ -1493,7 +1587,7 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
                 return;
             }
             closeProductNameModal();
-            exportToJpg(name);
+            exportSatuan(name, format);
         }
     </script>
     
@@ -1523,17 +1617,23 @@ const totalFees = adminFee + handlingFee + promoFee + liveFee + preOrderFee + pr
     <div class="guide-modal-overlay" id="productNameModal">
         <div class="guide-modal">
             <div class="guide-modal-header">
-                <span class="guide-modal-title">Export JPG</span>
+                <span class="guide-modal-title">Export</span>
                 <button type="button" class="guide-modal-close" onclick="closeProductNameModal()">
                     <Icon nama="x" style="font-size: 18px;" />
                 </button>
             </div>
-            <p id="productNameHint" style="margin-bottom: 8px; font-size: 13px; color: var(--mid);">Masukkan nama produk untuk ditampilkan di gambar:</p>
-            <input type="text" id="productNameInput" class="input-field" placeholder="Contoh: Kaos Polos Premium" style="margin-bottom: 12px;" onkeydown="if(event.key === 'Enter') confirmExport();">
-            <button type="button" class="pill-btn" onclick="confirmExport()" style="width: 100%; justify-content: center; background: var(--orange); border-color: var(--orange); color: white; box-shadow: 0 2px 8px rgba(238, 77, 45, 0.3);">
-                <Icon nama="download" style="font-size: 18px;" />
-                Export JPG
-            </button>
+            <p id="productNameHint" style="margin-bottom: 8px; font-size: 13px; color: var(--mid);">Masukkan nama produk untuk ditampilkan:</p>
+            <input type="text" id="productNameInput" class="input-field" placeholder="Contoh: Kaos Polos Premium" style="margin-bottom: 12px;" onkeydown="if(event.key === 'Enter') confirmExport('jpg');">
+            <div class="export-pilihan">
+                <button type="button" class="pill-btn" onclick="confirmExport('jpg')">
+                    <Icon nama="download" style="font-size: 18px;" />
+                    JPG
+                </button>
+                <button type="button" class="pill-btn" onclick="confirmExport('pdf')">
+                    <Icon nama="download" style="font-size: 18px;" />
+                    PDF (A4)
+                </button>
+            </div>
         </div>
     </div>
     <script is:inline>
