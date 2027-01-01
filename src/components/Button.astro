@@ -1,13 +1,19 @@
 ---
 import Arrow from './Arrow.astro';
+import Icon from './Icon.astro';
 
 interface Props {
   href: string;
   label: string;
   variant?: 'solid' | 'ghost';
   small?: boolean;
+  /** ikon Lucide pengganti panah */
+  ikon?: string;
+  download?: boolean;
+  target?: string;
+  rel?: string;
 }
-const { href, label, variant = 'solid', small = false } = Astro.props;
+const { href, label, variant = 'solid', small = false, ikon, ...sisa } = Astro.props;
 ---
 
-<a class:list={['gm-btn', variant === 'ghost' && 'ghost', small && 'small']} {href}>{label}{variant === 'solid' && <Arrow size={16} lurus />}</a>
+<a class:list={['gm-btn', variant === 'ghost' && 'ghost', small && 'small']} {href} {...sisa}>{label}{ikon ? <Icon nama={ikon} style="font-size: 18px" /> : variant === 'solid' && <Arrow size={16} lurus />}</a>

@@ -2,8 +2,11 @@
 import Icon from './Icon.astro';
 import Button from './Button.astro';
 import { tools } from '../data/tools';
+import { plugin } from '../data/plugin';
 
 const { current = '' } = Astro.props;
+// di halaman plugin tombolnya langsung mengunduh
+const diPlugin = current === plugin.slug;
 ---
 
 <header class="gm-nav" id="gm-nav">
@@ -21,7 +24,7 @@ const { current = '' } = Astro.props;
         <Icon nama="moon" class="ic-moon" />
         <Icon nama="sun" class="ic-sun" />
       </button>
-      <span class="gm-nav-cta"><Button href="/kalkulator" label="Hitung profit" small /></span>
+      <span class="gm-nav-cta"><Button href={diPlugin ? plugin.zip : `/${plugin.slug}`} download={diPlugin || undefined} label="Download Plugin" small /></span>
       <button type="button" class="gm-iconbtn gm-burger" id="gm-burger" aria-expanded="false" aria-controls="gm-mob" aria-label="Buka menu">
         <Icon nama="menu" />
       </button>
@@ -37,6 +40,10 @@ const { current = '' } = Astro.props;
         </a>
       ))
     }
+    <a href={`/${plugin.slug}`} aria-current={diPlugin ? 'page' : undefined}>
+      <Icon nama="puzzle" />
+      Download Plugin
+    </a>
   </nav>
 </header>
 
